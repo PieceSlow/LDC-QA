@@ -1,0 +1,1222 @@
+[
+  {
+    "url": "https://aclanthology.org/2024.emnlp-industry.66/",
+    "metadata": {
+      "citation_title": [
+        "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach"
+      ],
+      "citation_author": [
+        "Zhuowan Li",
+        "Cheng Li",
+        "Mingyang Zhang",
+        "Qiaozhu Mei",
+        "Michael Bendersky"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-industry.66.pdf"
+      ],
+      "citation_firstpage": [
+        "881"
+      ],
+      "citation_lastpage": [
+        "893"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-industry.66"
+      ]
+    },
+    "abstract": "Retrieval Augmented Generation (RAG) has been a powerful tool for Large Language Models (LLMs) to efficiently process overly lengthy contexts. However, recent LLMs like Gemini-1.5 and GPT-4 show exceptional capabilities to understand long contexts directly. We conduct a comprehensive comparison between RAG and long-context (LC) LLMs, aiming to leverage the strengths of both. We benchmark RAG and LC across various public datasets using three latest LLMs. Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG’s significantly lower cost remains a distinct advantage. Based on this observation, we propose Self-Route, a simple yet effective method that routes queries to RAG or LC based on model self-reflection. Self-Route significantly reduces the computation cost while maintaining a comparable performance to LC. Our findings provide a guideline for long-context applications of LLMs using RAG and LC.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+        "url": "https://aclanthology.org/2024.emnlp-industry.66.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-industry.66.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-industry.66.pdf"
+      },
+      {
+        "text": "2024.emnlp-industry.66.poster.pdf",
+        "url": "https://aclanthology.org/attachments/2024.emnlp-industry.66.poster.pdf"
+      },
+      {
+        "text": "2024.emnlp-industry.66.presentation.pdf",
+        "url": "https://aclanthology.org/attachments/2024.emnlp-industry.66.presentation.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-industry.66.pdf"
+      },
+      {
+        "text": "Poster",
+        "url": "https://aclanthology.org/attachments/2024.emnlp-industry.66.poster.pdf"
+      },
+      {
+        "text": "Presentation",
+        "url": "https://aclanthology.org/attachments/2024.emnlp-industry.66.presentation.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2023.emnlp-main.825/",
+    "metadata": {
+      "citation_title": [
+        "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models"
+      ],
+      "citation_author": [
+        "Huiqiang Jiang",
+        "Qianhui Wu",
+        "Chin-Yew Lin",
+        "Yuqing Yang",
+        "Lili Qiu"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2023/12"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2023.emnlp-main.825.pdf"
+      ],
+      "citation_firstpage": [
+        "13358"
+      ],
+      "citation_lastpage": [
+        "13376"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2023.emnlp-main.825"
+      ]
+    },
+    "abstract": "Large language models (LLMs) have been applied in various applications due to their astonishing capabilities. With advancements in technologies such as chain-of-thought (CoT) prompting and in-context learning (ICL), the prompts fed to LLMs are becoming increasingly lengthy, even exceeding tens of thousands of tokens. To accelerate model inference and reduce cost, this paper presents LLMLingua, a coarse-to-fine prompt compression method that involves a budget controller to maintain semantic integrity under high compression ratios, a token-level iterative compression algorithm to better model the interdependence between compressed contents, and an instruction tuning based method for distribution alignment between language models. We conduct experiments and analysis over four datasets from different scenarios, i.e., GSM8K, BBH, ShareGPT, and Arxiv-March23; showing that the proposed approach yields state-of-the-art performance and allows for up to 20x compression with little performance loss.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+        "url": "https://aclanthology.org/2023.emnlp-main.825.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2023.emnlp-main.825.pdf",
+        "url": "https://aclanthology.org/2023.emnlp-main.825.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2023.emnlp-main.825.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.acl-long.91/",
+    "metadata": {
+      "citation_title": [
+        "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression"
+      ],
+      "citation_author": [
+        "Huiqiang Jiang",
+        "Qianhui Wu",
+        "Xufang Luo",
+        "Dongsheng Li",
+        "Chin-Yew Lin",
+        "Yuqing Yang",
+        "Lili Qiu"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2024/8"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.acl-long.91.pdf"
+      ],
+      "citation_firstpage": [
+        "1658"
+      ],
+      "citation_lastpage": [
+        "1677"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.acl-long.91"
+      ]
+    },
+    "abstract": "In long context scenarios, large language models (LLMs) face three main challenges: higher computational cost, performance reduction, and position bias. Research indicates that LLM performance hinges on the density and position of key information in the input prompt. Inspired by these findings, we propose LongLLMLingua for prompt compression towards improving LLMs’ perception of the key information to simultaneously address the three challenges. Our extensive evaluation across various long context scenarios demonstrates that LongLLMLingua not only enhances performance but also significantly reduces costs and latency. For instance, in the NaturalQuestions benchmark, LongLLMLingua boosts performance by up to 21.4% with around 4x fewer tokens in GPT-3.5-Turbo, leading to substantial cost savings. It achieves a 94.0% cost reduction in the LooGLE benchmark. Moreover, when compressing prompts of about 10k tokens at ratios of 2x-6x, LongLLMLingua can accelerate end-to-end latency by 1.4x-2.6x.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression",
+        "url": "https://aclanthology.org/2024.acl-long.91.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.acl-long.91.pdf",
+        "url": "https://aclanthology.org/2024.acl-long.91.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.acl-long.91.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.tacl-1.9/",
+    "metadata": {
+      "citation_title": [
+        "Lost in the Middle: How Language Models Use Long Contexts"
+      ],
+      "citation_author": [
+        "Nelson F. Liu",
+        "Kevin Lin",
+        "John Hewitt",
+        "Ashwin Paranjape",
+        "Michele Bevilacqua",
+        "Fabio Petroni",
+        "Percy Liang"
+      ],
+      "citation_journal_title": [
+        "Transactions of the Association for Computational Linguistics"
+      ],
+      "citation_volume": [
+        "12"
+      ],
+      "citation_publication_date": [
+        "2024"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.tacl-1.9.pdf"
+      ],
+      "citation_firstpage": [
+        "157"
+      ],
+      "citation_lastpage": [
+        "173"
+      ],
+      "citation_doi": [
+        "10.1162/tacl_a_00638"
+      ]
+    },
+    "abstract": "While recent language models have the ability to take long contexts as input, relatively little is known about how well they use longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Lost in the Middle: How Language Models Use Long Contexts",
+        "url": "https://aclanthology.org/2024.tacl-1.9.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.tacl-1.9.pdf",
+        "url": "https://aclanthology.org/2024.tacl-1.9.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.tacl-1.9.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.acl-long.172/",
+    "metadata": {
+      "citation_title": [
+        "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding"
+      ],
+      "citation_author": [
+        "Yushi Bai",
+        "Xin Lv",
+        "Jiajie Zhang",
+        "Hongchang Lyu",
+        "Jiankai Tang",
+        "Zhidian Huang",
+        "Zhengxiao Du",
+        "Xiao Liu",
+        "Aohan Zeng",
+        "Lei Hou",
+        "Yuxiao Dong",
+        "Jie Tang",
+        "Juanzi Li"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2024/8"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.acl-long.172.pdf"
+      ],
+      "citation_firstpage": [
+        "3119"
+      ],
+      "citation_lastpage": [
+        "3137"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.acl-long.172"
+      ]
+    },
+    "abstract": "Although large language models (LLMs) demonstrate impressive performance for many language tasks, most of them can only handle texts a few thousand tokens long, limiting their applications on longer sequence inputs, such as books, reports, and codebases. Recent works have proposed methods to improve LLMs’ long context capabilities by extending context windows and more sophisticated memory mechanisms. However, comprehensive benchmarks tailored for evaluating long context understanding are lacking. In this paper, we introduce LongBench, the first bilingual, multi-task benchmark for long context understanding, enabling a more rigorous evaluation of long context understanding. LongBench comprises 21 datasets across 6 task categories in both English and Chinese, with an average length of 6,711 words (English) and 13,386 characters (Chinese). These tasks cover key long-text application areas including single-doc QA, multi-doc QA, summarization, few-shot learning, synthetic tasks, and code completion. All datasets in LongBench are standardized into a unified format, allowing for effortless automatic evaluation of LLMs. Upon comprehensive evaluation of 8 LLMs on LongBench, we find that: (1) Commercial model (GPT-3.5-Turbo-16k) outperforms other open-sourced models, but still struggles on longer contexts. (2) Scaled position embedding and fine-tuning on longer sequences lead to substantial improvement on long context understanding. (3) Context compression technique such as retrieval brings improvement for model with weak ability on long contexts, but the performance still lags behind models that have strong long context understanding capability.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "url": "https://aclanthology.org/2024.acl-long.172.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.acl-long.172.pdf",
+        "url": "https://aclanthology.org/2024.acl-long.172.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.acl-long.172.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2021.naacl-main.365/",
+    "metadata": {
+      "citation_title": [
+        "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers"
+      ],
+      "citation_author": [
+        "Pradeep Dasigi",
+        "Kyle Lo",
+        "Iz Beltagy",
+        "Arman Cohan",
+        "Noah A. Smith",
+        "Matt Gardner"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies"
+      ],
+      "citation_publication_date": [
+        "2021/6"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2021.naacl-main.365.pdf"
+      ],
+      "citation_firstpage": [
+        "4599"
+      ],
+      "citation_lastpage": [
+        "4610"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2021.naacl-main.365"
+      ]
+    },
+    "abstract": "Readers of academic research papers often read with the goal of answering specific questions. Question Answering systems that can answer those questions can make consumption of the content much more efficient. However, building such tools requires data that reflect the difficulty of the task arising from complex reasoning about claims made in multiple parts of a paper. In contrast, existing information-seeking question answering datasets usually contain questions about generic factoid-type information. We therefore present Qasper, a dataset of 5049 questions over 1585 Natural Language Processing papers. Each question is written by an NLP practitioner who read only the title and abstract of the corresponding paper, and the question seeks information present in the full text. The questions are then answered by a separate set of NLP practitioners who also provide supporting evidence to answers. We find that existing models that do well on other QA tasks do not perform well on answering these questions, underperforming humans by at least 27 F1 points when answering them from entire papers, motivating further research in document-grounded, information-seeking QA, which our dataset is designed to facilitate.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+        "url": "https://aclanthology.org/2021.naacl-main.365.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2021.naacl-main.365.pdf",
+        "url": "https://aclanthology.org/2021.naacl-main.365.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2021.naacl-main.365.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.emnlp-main.1194/",
+    "metadata": {
+      "citation_title": [
+        "CompAct: Compressing Retrieved Documents Actively for Question Answering"
+      ],
+      "citation_author": [
+        "Chanwoong Yoon",
+        "Taewhoo Lee",
+        "Hyeon Hwang",
+        "Minbyul Jeong",
+        "Jaewoo Kang"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.1194.pdf"
+      ],
+      "citation_firstpage": [
+        "21424"
+      ],
+      "citation_lastpage": [
+        "21439"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.1194"
+      ]
+    },
+    "abstract": "Retrieval-augmented generation supports language models to strengthen their factual groundings by providing external contexts. However, language models often face challenges when given extensive information, diminishing their effectiveness in solving questions. Context compression tackles this issue by filtering out irrelevant information, but current methods still struggle in realistic scenarios where crucial information cannot be captured with a single-step approach. To overcome this limitation, we introduce CompAct, a novel framework that employs an active strategy to condense extensive documents without losing key information. Our experiments demonstrate that CompAct brings significant improvements in both performance and compression rate on multi-hop question-answering benchmarks. CompAct flexibly operates as a cost-efficient plug-in module with various off-the-shelf retrievers or readers, achieving exceptionally high compression rates (47x).",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "CompAct: Compressing Retrieved Documents Actively for Question Answering",
+        "url": "https://aclanthology.org/2024.emnlp-main.1194.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-main.1194.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-main.1194.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-main.1194.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.emnlp-main.924/",
+    "metadata": {
+      "citation_title": [
+        "Is It Really Long Context if All You Need Is Retrieval? Towards Genuinely Difficult Long Context NLP"
+      ],
+      "citation_author": [
+        "Omer Goldman",
+        "Alon Jacovi",
+        "Aviv Slobodkin",
+        "Aviya Maimon",
+        "Ido Dagan",
+        "Reut Tsarfaty"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.924.pdf"
+      ],
+      "citation_firstpage": [
+        "16576"
+      ],
+      "citation_lastpage": [
+        "16586"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.924"
+      ]
+    },
+    "abstract": "Improvements in language models’ capabilities have pushed their applications towards longer contexts, making long-context evaluation and development an active research area. However, many disparate use-cases are grouped together under the umbrella term of “long-context”, defined simply by the total length of the model’s input, including - for example - Needle-in-a-Haystack tasks, book summarization, and information aggregation. Given their varied difficulty, in this position paper we argue that conflating different tasks by their context length is unproductive. As a community, we require a more precise vocabulary to understand what makes long-context tasks similar or different. We propose to unpack the taxonomy of long-context based on the properties that make them more difficult with longer contexts. We propose two orthogonal axes of difficulty: (I) Diffusion: How hard is it to find the necessary information in the context? (II) Scope: How much necessary information is there to find? We survey the literature on long-context, provide justification for this taxonomy as an informative descriptor, and situate the literature with respect to it. We conclude that the most difficult and interesting settings, whose necessary information is very long and highly diffused within the input, is severely under-explored. By using a descriptive vocabulary and discussing the relevant properties of difficulty in long-context, we can implement more informed research in this area. We call for a careful design of tasks and benchmarks with distinctly long context, taking into account the characteristics that make it qualitatively different from shorter context.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Is It Really Long Context if All You Need Is Retrieval? Towards Genuinely Difficult Long Context NLP",
+        "url": "https://aclanthology.org/2024.emnlp-main.924.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-main.924.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-main.924.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-main.924.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.emnlp-main.981/",
+    "metadata": {
+      "citation_title": [
+        "Searching for Best Practices in Retrieval-Augmented Generation"
+      ],
+      "citation_author": [
+        "Xiaohua Wang",
+        "Zhenghua Wang",
+        "Xuan Gao",
+        "Feiran Zhang",
+        "Yixin Wu",
+        "Zhibo Xu",
+        "Tianyuan Shi",
+        "Zhengyuan Wang",
+        "Shizheng Li",
+        "Qi Qian",
+        "Ruicheng Yin",
+        "Changze Lv",
+        "Xiaoqing Zheng",
+        "Xuan-Jing Huang (黄萱菁)"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.981.pdf"
+      ],
+      "citation_firstpage": [
+        "17716"
+      ],
+      "citation_lastpage": [
+        "17736"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.981"
+      ]
+    },
+    "abstract": "Retrieval-augmented generation (RAG) techniques have proven to be effective in integrating up-to-date information, mitigating hallucinations, and enhancing response quality, particularly in specialized domains. While many RAG approaches have been proposed to enhance large language models through query-dependent retrievals, these approaches still suffer from their complex implementation and prolonged response times. Typically, a RAG workflow involves multiple processing steps, each of which can be executed in various ways. Here, we investigate existing RAG approaches and their potential combinations to identify optimal RAG practices. Through extensive experiments, we suggest several strategies for deploying RAG that balance both performance and efficiency. Moreover, we demonstrate that multimodal retrieval techniques can significantly enhance question-answering capabilities about visual inputs and accelerate the generation of multimodal content using a “retrieval as generation” strategy.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Searching for Best Practices in Retrieval-Augmented Generation",
+        "url": "https://aclanthology.org/2024.emnlp-main.981.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-main.981.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-main.981.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-main.981.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.acl-long.183/",
+    "metadata": {
+      "citation_title": [
+        "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks"
+      ],
+      "citation_author": [
+        "Yushi Bai",
+        "Shangqing Tu",
+        "Jiajie Zhang",
+        "Hao Peng",
+        "Xiaozhi Wang",
+        "Xin Lv",
+        "Shulin Cao",
+        "Jiazheng Xu",
+        "Lei Hou",
+        "Yuxiao Dong",
+        "Jie Tang",
+        "Juanzi Li"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2025/7"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.acl-long.183.pdf"
+      ],
+      "citation_firstpage": [
+        "3639"
+      ],
+      "citation_lastpage": [
+        "3664"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.acl-long.183"
+      ]
+    },
+    "abstract": "This paper introduces LongBench v2, a benchmark designed to assess the ability of LLMs to handle long-context problems requiring deep understanding and reasoning across real-world multitasks. LongBench v2 consists of 503 challenging multiple-choice questions, with contexts ranging from 8k to 2M words, across six major task categories: single-document QA, multi-document QA, long in-context learning, long-dialogue history understanding, code repository understanding, and long structured data understanding. To ensure the breadth and the practicality, we collect data from nearly 100 highly educated individuals with diverse professional backgrounds. We employ both automated and manual review processes to maintain high quality and difficulty, resulting in human experts achieving only 53.7% accuracy under a 15-minute time constraint. Our evaluation reveals that the best-performing model, when directly answers the questions, achieves only 50.1% accuracy. In contrast, the o1-preview model, which includes longer reasoning, achieves 57.7%, surpassing the human baseline by 4%. These results highlight the importance of enhanced reasoning ability and scaling inference-time compute to tackle the long-context challenges in LongBench v2.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks",
+        "url": "https://aclanthology.org/2025.acl-long.183.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.acl-long.183.pdf",
+        "url": "https://aclanthology.org/2025.acl-long.183.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.acl-long.183.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.acl-long.861/",
+    "metadata": {
+      "citation_title": [
+        "Shifting from Ranking to Set Selection for Retrieval Augmented Generation"
+      ],
+      "citation_author": [
+        "Dahyun Lee",
+        "Yongrae Jo",
+        "Haeju Park",
+        "Moontae Lee"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2025/7"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.acl-long.861.pdf"
+      ],
+      "citation_firstpage": [
+        "17606"
+      ],
+      "citation_lastpage": [
+        "17619"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.acl-long.861"
+      ]
+    },
+    "abstract": "Retrieval in Retrieval-Augmented Generation (RAG) must ensure that retrieved passages are not only individually relevant but also collectively form a comprehensive set.Existing approaches primarily rerank top-k passages based on their individual relevance, often failing to meet the information needs of complex queries in multi-hop question answering.In this work, we propose a set-wise passage selection approach and introduce SetR, which explicitly identifies the information requirements of a query through Chain-of-Thought reasoning and selects an optimal set of passages that collectively satisfy those requirements.Experiments on multi-hop RAG benchmarks show that SetR outperforms both proprietary LLM-based rerankers and open-source baselines in terms of answer correctness and retrieval quality, providing an effective and efficient alternative to traditional rerankers in RAG systems.The code is available at https://github.com/LGAI-Research/SetR",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+        "url": "https://aclanthology.org/2025.acl-long.861.pdf"
+      },
+      {
+        "text": "https://github.com/LGAI-Research/SetR",
+        "url": "https://github.com/LGAI-Research/SetR"
+      },
+      {
+        "text": "https://aclanthology.org/2025.acl-long.861.pdf",
+        "url": "https://aclanthology.org/2025.acl-long.861.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.acl-long.861.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.acl-long.968/",
+    "metadata": {
+      "citation_title": [
+        "A Reality Check on Context Utilisation for Retrieval-Augmented Generation"
+      ],
+      "citation_author": [
+        "Lovisa Hagström",
+        "Sara Vera Marjanovic",
+        "Haeun Yu",
+        "Arnav Arora",
+        "Christina Lioma",
+        "Maria Maistro",
+        "Pepa Atanasova",
+        "Isabelle Augenstein"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+      ],
+      "citation_publication_date": [
+        "2025/7"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.acl-long.968.pdf"
+      ],
+      "citation_firstpage": [
+        "19691"
+      ],
+      "citation_lastpage": [
+        "19730"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.acl-long.968"
+      ]
+    },
+    "abstract": "Retrieval-augmented generation (RAG) helps address the limitations of parametric knowledge embedded within a language model (LM). In real world settings, retrieved information can vary in complexity, yet most investigations of LM utilisation of context has been limited to synthetic text. We introduce DRUID (Dataset of Retrieved Unreliable, Insufficient and Difficult-to-understand contexts) with real-world queries and contexts manually annotated for stance. The dataset is based on the prototypical task of automated claim verification, for which automated retrieval of real-world evidence is crucial. We compare DRUID to synthetic datasets (CounterFact, ConflictQA) and find that artificial datasets often fail to represent the complexity and diversity of realistically retrieved context. We show that synthetic datasets exaggerate context characteristics rare in real retrieved data, which leads to inflated context utilisation results, as measured by our novel ACU score. Moreover, while previous work has mainly focused on singleton context characteristics to explain context utilisation, correlations between singleton context properties and ACU on DRUID are surprisingly small compared to other properties related to context source. Overall, our work underscores the need for real-world aligned context utilisation studies to represent and improve performance in real-world RAG settings.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "A Reality Check on Context Utilisation for Retrieval-Augmented Generation",
+        "url": "https://aclanthology.org/2025.acl-long.968.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.acl-long.968.pdf",
+        "url": "https://aclanthology.org/2025.acl-long.968.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.acl-long.968.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.emnlp-main.63/",
+    "metadata": {
+      "citation_title": [
+        "SAKI-RAG: Mitigating Context Fragmentation in Long-Document RAG via Sentence-level Attention Knowledge Integration"
+      ],
+      "citation_author": [
+        "Wenyu Tao",
+        "Xiaofen Xing",
+        "Zeliang Li",
+        "Xiangmin Xu"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2025/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.emnlp-main.63.pdf"
+      ],
+      "citation_firstpage": [
+        "1195"
+      ],
+      "citation_lastpage": [
+        "1213"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.emnlp-main.63"
+      ]
+    },
+    "abstract": "Traditional Retrieval-Augmented Generation (RAG) frameworks often segment documents into larger chunks to preserve contextual coherence, inadvertently introducing redundant noise. Recent advanced RAG frameworks have shifted toward finer-grained chunking to improve precision. However, in long-document scenarios, such chunking methods lead to fragmented contexts, isolated chunk semantics, and broken inter-chunk relationships, making cross-paragraph retrieval particularly challenging. To address this challenge, maintaining granular chunks while recovering their intrinsic semantic connections, we propose SAKI-RAG (Sentence-level Attention Knowledge Integration Retrieval-Augmented Generation). Our framework introduces two core components: (1) the SentenceAttnLinker, which constructs a semantically enriched knowledge repository by modeling inter-sentence attention relationships, and (2) the Dual-Axis Retriever, which is designed to expand and filter the candidate chunks from the dual dimensions of semantic similarity and contextual relevance. Experimental results across four datasets—Dragonball, SQUAD, NFCORPUS, and SCI-DOCS demonstrate that SAKI-RAG achieves better recall and precision compared to other RAG frameworks in long-document retrieval scenarios, while also exhibiting higher information efficiency.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "SAKI-RAG: Mitigating Context Fragmentation in Long-Document RAG via Sentence-level Attention Knowledge Integration",
+        "url": "https://aclanthology.org/2025.emnlp-main.63.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.emnlp-main.63.pdf",
+        "url": "https://aclanthology.org/2025.emnlp-main.63.pdf"
+      },
+      {
+        "text": "2025.emnlp-main.63.checklist.pdf",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.63.checklist.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.emnlp-main.63.pdf"
+      },
+      {
+        "text": "Checklist",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.63.checklist.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.emnlp-main.1017/",
+    "metadata": {
+      "citation_title": [
+        "Efficient Context Selection for Long-Context QA: No Tuning, No Iteration, Just Adaptive‐k"
+      ],
+      "citation_author": [
+        "Chihiro Taguchi",
+        "Seiji Maekawa",
+        "Nikita Bhutani"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2025/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.emnlp-main.1017.pdf"
+      ],
+      "citation_firstpage": [
+        "20105"
+      ],
+      "citation_lastpage": [
+        "20130"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.emnlp-main.1017"
+      ]
+    },
+    "abstract": "Retrieval-augmented generation (RAG) and long-context language models (LCLMs) both address context limitations of LLMs in open-domain QA. However, optimal external context to retrieve remains an open problem: fixed retrieval budgets risk wasting tokens or omitting key evidence. Existing adaptive methods like Self-RAG and Self-Route rely on iterative LLM prompting and perform well on factoid QA, but struggle with aggregation QA where optimal context size is unknown and variable. We present Adaptive‐k retrieval, a simple and effective single-pass method that selects a query-specific number of passages by applying a threshold to the similarity scores between the query and candidate passages. It does not require model fine-tuning, extra LLM calls or changes to existing retriever–reader pipelines. On both factoid and aggregation QA benchmarks, Adaptive‐k matches or outperforms fixed‐k baselines while using up to 10x fewer tokens than full-context input, and still retrieves 70% of relevant passages. It improves accuracy across five LCLMs and two embedding models, highlighting that dynamically adjusting context size leads to more efficient and accurate QA.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Efficient Context Selection for Long-Context QA: No Tuning, No Iteration, Just Adaptive‐k",
+        "url": "https://aclanthology.org/2025.emnlp-main.1017.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.emnlp-main.1017.pdf",
+        "url": "https://aclanthology.org/2025.emnlp-main.1017.pdf"
+      },
+      {
+        "text": "2025.emnlp-main.1017.checklist.pdf",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.1017.checklist.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.emnlp-main.1017.pdf"
+      },
+      {
+        "text": "Checklist",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.1017.checklist.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.emnlp-main.1656/",
+    "metadata": {
+      "citation_title": [
+        "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models"
+      ],
+      "citation_author": [
+        "Alex Laitenberger",
+        "Christopher D. Manning",
+        "Nelson F. Liu"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2025/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.emnlp-main.1656.pdf"
+      ],
+      "citation_firstpage": [
+        "32559"
+      ],
+      "citation_lastpage": [
+        "32569"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.emnlp-main.1656"
+      ]
+    },
+    "abstract": "With the rise of long-context language models (LMs) capable of processing tens of thousands of tokens in a single context window, do multi-stage retrieval-augmented generation (RAG) pipelines still offer measurable benefits over simpler, single-stage approaches? To assess this question, we conduct a controlled evaluation for QA tasks under systematically scaled token budgets, comparing two recent multi-stage pipelines, ReadAgent and RAPTOR, against three baselines, including DOS RAG (Document’s Original Structure RAG), a simple retrieve-then-read method that preserves original passage order. Despite its straightforward design, DOS RAG consistently matches or outperforms more intricate methods on multiple long-context QA benchmarks. We trace this strength to a combination of maintaining source fidelity and document structure, prioritizing recall within effective context windows, and favoring simplicity over added pipeline complexity. We recommend establishing DOS RAG as a simple yet strong baseline for future RAG evaluations, paired with state-of-the-art embedding and language models, and benchmarked under matched token budgets, to ensure that added pipeline complexity is justified by clear performance gains as models continue to improve.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models",
+        "url": "https://aclanthology.org/2025.emnlp-main.1656.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.emnlp-main.1656.pdf",
+        "url": "https://aclanthology.org/2025.emnlp-main.1656.pdf"
+      },
+      {
+        "text": "2025.emnlp-main.1656.checklist.pdf",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.1656.checklist.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.emnlp-main.1656.pdf"
+      },
+      {
+        "text": "Checklist",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.1656.checklist.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2022.tacl-1.31/",
+    "metadata": {
+      "citation_title": [
+        "♫ MuSiQue: Multihop Questions via Single-hop Question Composition"
+      ],
+      "citation_author": [
+        "Harsh Trivedi",
+        "Niranjan Balasubramanian",
+        "Tushar Khot",
+        "Ashish Sabharwal"
+      ],
+      "citation_journal_title": [
+        "Transactions of the Association for Computational Linguistics"
+      ],
+      "citation_volume": [
+        "10"
+      ],
+      "citation_publication_date": [
+        "2022"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2022.tacl-1.31.pdf"
+      ],
+      "citation_firstpage": [
+        "539"
+      ],
+      "citation_lastpage": [
+        "554"
+      ],
+      "citation_doi": [
+        "10.1162/tacl_a_00475"
+      ]
+    },
+    "abstract": "Multihop reasoning remains an elusive goal as existing multihop benchmarks are known to be largely solvable via shortcuts. Can we create a question answering (QA) dataset that, by construction, requires proper multihop reasoning? To this end, we introduce a bottom–up approach that systematically selects composable pairs of single-hop questions that are connected, that is, where one reasoning step critically relies on information from another. This bottom–up methodology lets us explore a vast space of questions and add stringent filters as well as other mechanisms targeting connected reasoning. It provides fine-grained control over the construction process and the properties of the resulting k-hop questions. We use this methodology to create MuSiQue-Ans, a new multihop QA dataset with 25K 2–4 hop questions. Relative to existing datasets, MuSiQue-Ans is more difficult overall (3× increase in human–machine gap), and harder to cheat via disconnected reasoning (e.g., a single-hop model has a 30-point drop in F1). We further add unanswerable contrast questions to produce a more stringent dataset, MuSiQue-Full. We hope our datasets will help the NLP community develop models that perform genuine multihop reasoning.1",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "♫ MuSiQue: Multihop Questions via Single-hop Question Composition",
+        "url": "https://aclanthology.org/2022.tacl-1.31.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2022.tacl-1.31.pdf",
+        "url": "https://aclanthology.org/2022.tacl-1.31.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2022.tacl-1.31.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.emnlp-main.463/",
+    "metadata": {
+      "citation_title": [
+        "Attribute or Abstain: Large Language Models as Long Document Assistants"
+      ],
+      "citation_author": [
+        "Jan Buchmann",
+        "Xiao Liu",
+        "Iryna Gurevych"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.463.pdf"
+      ],
+      "citation_firstpage": [
+        "8113"
+      ],
+      "citation_lastpage": [
+        "8140"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.463"
+      ]
+    },
+    "abstract": "LLMs can help humans working with long documents, but are known to hallucinate. Attribution can increase trust in LLM responses: The LLM provides evidence that supports its response, which enhances verifiability. Existing approaches to attribution have only been evaluated in RAG settings, where the initial retrieval confounds LLM performance. This is crucially different from the long document setting, where retrieval is not needed, but could help. Thus, a long document specific evaluation of attribution is missing. To fill this gap, we present LAB, a benchmark of 6 diverse long document tasks with attribution, and experiments with different approaches to attribution on 5 LLMs of different sizes. We find that citation, i.e. response generation and evidence extraction in one step, performs best for large and fine-tuned models, while additional retrieval can help for small, prompted models. We investigate whether the “Lost in the Middle” phenomenon exists for attribution, but do not find this. We also find that evidence quality can predict response quality on datasets with simple responses, but not so for complex responses, as models struggle with providing evidence for complex claims. We release code and data for further investigation. Link",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+        "url": "https://aclanthology.org/2024.emnlp-main.463.pdf"
+      },
+      {
+        "text": "Link",
+        "url": "https://github.com/UKPLab/arxiv2024-attribute-or-abstain"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-main.463.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-main.463.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-main.463.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2025.emnlp-main.334/",
+    "metadata": {
+      "citation_title": [
+        "TurboRAG: Accelerating Retrieval-Augmented Generation with Precomputed KV Caches for Chunked Text"
+      ],
+      "citation_author": [
+        "Songshuo Lu",
+        "Hua Wang",
+        "Yutian Rong",
+        "Zhi Chen",
+        "Yaohua Tang"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2025/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2025.emnlp-main.334.pdf"
+      ],
+      "citation_firstpage": [
+        "6588"
+      ],
+      "citation_lastpage": [
+        "6601"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2025.emnlp-main.334"
+      ]
+    },
+    "abstract": "Current Retrieval-Augmented Generation (RAG) systems concatenate and process numerous retrieved document chunks for prefill which requires a large volume of computation, therefore leading to significant latency in time-to-first-token (TTFT). To reduce the computation overhead as well as TTFT, we introduce TurboRAG, a hybrid offline–online paradigm that (i) pre‐computes chunk‐level key-value (KV) caches, (ii) stitches them together at inference time using independent–attention and reordered‐RoPE techniques, and (iii) preserves answer quality without changing the model architecture. Hence, online computation of KV caches is eliminated during inference. Our approach is applicable to most existing large language models and their applications without any requirement in modification of models and inference systems. Experimental results across a suite of RAG benchmarks demonstrate that TurboRAG reduces TTFT by up to 9.4x compared to the conventional RAG systems (on an average of 8.6x), but reserving comparable performance to the standard RAG systems.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "TurboRAG: Accelerating Retrieval-Augmented Generation with Precomputed KV Caches for Chunked Text",
+        "url": "https://aclanthology.org/2025.emnlp-main.334.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2025.emnlp-main.334.pdf",
+        "url": "https://aclanthology.org/2025.emnlp-main.334.pdf"
+      },
+      {
+        "text": "2025.emnlp-main.334.checklist.pdf",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.334.checklist.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2025.emnlp-main.334.pdf"
+      },
+      {
+        "text": "Checklist",
+        "url": "https://aclanthology.org/attachments/2025.emnlp-main.334.checklist.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.findings-acl.57/",
+    "metadata": {
+      "citation_title": [
+        "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression"
+      ],
+      "citation_author": [
+        "Zhuoshi Pan",
+        "Qianhui Wu",
+        "Huiqiang Jiang",
+        "Menglin Xia",
+        "Xufang Luo",
+        "Jue Zhang",
+        "Qingwei Lin",
+        "Victor Rühle",
+        "Yuqing Yang",
+        "Chin-Yew Lin",
+        "H. Vicky Zhao",
+        "Lili Qiu",
+        "Dongmei Zhang"
+      ],
+      "citation_conference_title": [
+        "Findings of the Association for Computational Linguistics: ACL 2024"
+      ],
+      "citation_publication_date": [
+        "2024/8"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.findings-acl.57.pdf"
+      ],
+      "citation_firstpage": [
+        "963"
+      ],
+      "citation_lastpage": [
+        "981"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.findings-acl.57"
+      ]
+    },
+    "abstract": "This paper focuses on task-agnostic prompt compression for better generalizability and efficiency. Considering the redundancy in natural language, existing approaches compress prompts by removing tokens or lexical units according to their information entropy obtained from a causal language model such as LLaMa-7B. The challenge is that information entropy may be a suboptimal compression metric: (i) it only leverages unidirectional context and may fail to capture all essential information needed for prompt compression; (ii) it is not aligned with the prompt compression objective.To address these issues, we propose a data distillation procedure to derive knowledge from an LLM to compress prompts without losing crucial information, and meantime, introduce an extractive text compression dataset. We formulate prompt compression as a token classification problem to guarantee the faithfulness of the compressed prompt to the original one, and use a Transformer encoder as the base architecture to capture all essential information for prompt compression from the full bidirectional context. Our approach leads to lower latency by explicitly learning the compression objective with smaller models such as XLM-RoBERTa-large and mBERT.We evaluate our method on both in-domain and out-of-domain datasets, including MeetingBank, LongBench, ZeroScrolls, GSM8K, and BBH. Despite its small size, our model shows significant performance gains over strong baselines and demonstrates robust generalization ability across different LLMs. Additionally, our model is 3x-6x faster than existing prompt compression methods, while accelerating the end-to-end latency by 1.6x-2.9x with compression ratios of 2x-5x.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+        "url": "https://aclanthology.org/2024.findings-acl.57.pdf"
+      },
+      {
+        "text": "https://aclanthology.org/2024.findings-acl.57.pdf",
+        "url": "https://aclanthology.org/2024.findings-acl.57.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.findings-acl.57.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  },
+  {
+    "url": "https://aclanthology.org/2024.emnlp-main.1259/",
+    "metadata": {
+      "citation_title": [
+        "LongRAG: A Dual-Perspective Retrieval-Augmented Generation Paradigm for Long-Context Question Answering"
+      ],
+      "citation_author": [
+        "Qingfei Zhao",
+        "Ruobing Wang",
+        "Yukuo Cen",
+        "Daren Zha",
+        "Shicheng Tan",
+        "Yuxiao Dong",
+        "Jie Tang"
+      ],
+      "citation_conference_title": [
+        "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing"
+      ],
+      "citation_publication_date": [
+        "2024/11"
+      ],
+      "citation_pdf_url": [
+        "https://aclanthology.org/2024.emnlp-main.1259.pdf"
+      ],
+      "citation_firstpage": [
+        "22600"
+      ],
+      "citation_lastpage": [
+        "22632"
+      ],
+      "citation_doi": [
+        "10.18653/v1/2024.emnlp-main.1259"
+      ]
+    },
+    "abstract": "Long-Context Question Answering (LCQA), a challenging task, aims to reason over long-context documents to yield accurate answers to questions. Existing long-context Large Language Models (LLMs) for LCQA often struggle with the “lost in the middle” issue. Retrieval-Augmented Generation (RAG) mitigates this issue by providing external factual evidence. However, its chunking strategy disrupts the global long-context information, and its low-quality retrieval in long contexts hinders LLMs from identifying effective factual details due to substantial noise. To this end, we propose LongRAG, a general, dual-perspective, and robust LLM-based RAG system paradigm for LCQA to enhance RAG’s understanding of complex long-context knowledge (i.e., global information and factual details). We design LongRAG as a plug-and-play paradigm, facilitating adaptation to various domains and LLMs. Extensive experiments on three multi-hop datasets demonstrate that LongRAG significantly outperforms long-context LLMs (up by 6.94%), advanced RAG (up by 6.16%), and Vanilla RAG (up by 17.25%). Furthermore, we conduct quantitative ablation studies and multi-dimensional analyses, highlighting the effectiveness of the system’s components and fine-tuning strategies.Data and code are available at https://github.com/QingFei1/LongRAG.",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/acl-org/acl-anthology/"
+      },
+      {
+        "text": "LongRAG: A Dual-Perspective Retrieval-Augmented Generation Paradigm for Long-Context Question Answering",
+        "url": "https://aclanthology.org/2024.emnlp-main.1259.pdf"
+      },
+      {
+        "text": "https://github.com/QingFei1/LongRAG",
+        "url": "https://github.com/QingFei1/LongRAG"
+      },
+      {
+        "text": "https://aclanthology.org/2024.emnlp-main.1259.pdf",
+        "url": "https://aclanthology.org/2024.emnlp-main.1259.pdf"
+      },
+      {
+        "text": "PDF",
+        "url": "https://aclanthology.org/2024.emnlp-main.1259.pdf"
+      },
+      {
+        "text": "commit 5c25b5e",
+        "url": "https://github.com/acl-org/acl-anthology/tree/5c25b5e0ad419b827eb683b18b0d73f4e59174a3"
+      }
+    ]
+  }
+]
