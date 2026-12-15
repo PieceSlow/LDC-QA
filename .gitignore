@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.research_deps/
+data/raw/
+data/processed/
+outputs/
+.cache/

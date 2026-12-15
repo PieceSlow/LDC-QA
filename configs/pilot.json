@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "methods": [
+    "full",
+    "rag",
+    "llmlingua2"
+  ],
+  "reader": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer_revision": "main",
+    "base_url_env": "LDCQA_BASE_URL",
+    "api_key_env": "LDCQA_API_KEY",
+    "max_context_tokens": 32768,
+    "max_new_tokens": 128,
+    "temperature": 0,
+    "send_seed": true,
+    "timeout_seconds": 180
+  },
+  "rag": {
+    "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+    "revision": "main",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "chunk_tokens": 100,
+    "batch_size": 16,
+    "device": "cpu"
+  },
+  "compression": {
+    "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+    "revision": "main",
+    "device": "cpu",
+    "force_tokens": [],
+    "max_attempts": 4,
+    "min_budget_fraction": 0.9
+  }
+}

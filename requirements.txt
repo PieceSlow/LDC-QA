@@ -1,0 +1,8 @@
+# Python >= 3.9. Install torch for your CPU/CUDA environment first if needed.
+numpy>=1.24,<3
+torch>=2.2,<3
+transformers>=4.45,<5
+sentence-transformers>=3.0,<4
+llmlingua>=0.2.2,<0.3
+sentencepiece>=0.2,<0.3
+accelerate>=0.34,<2

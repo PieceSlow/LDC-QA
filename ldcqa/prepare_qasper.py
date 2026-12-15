@@ -1,0 +1,93 @@
+"""Convert a local official Qasper JSON archive into the shared QA JSONL schema."""
+import argparse
+import gzip
+import hashlib
+import json
+import random
+from pathlib import Path
+
+from .core import write_json
+
+
+def convert(source, output, split, max_documents, seed, include_unanswerable=False):
+    source, output = Path(source), Path(output)
+    if output.exists():
+        raise ValueError('Output already exists; use a new path')
+    opener = gzip.open if source.suffix == '.gz' else open
+    with opener(source, 'rt', encoding='utf-8') as stream:
+        papers = json.load(stream)
+    if not isinstance(papers, dict):
+        raise ValueError('Expected official Qasper paper-id-to-paper JSON')
+    ids = sorted(papers)
+    random.Random(seed).shuffle(ids)
+    if max_documents:
+        ids = ids[:max_documents]
+    rows = []
+    counts = {'questions_without_answers': 0, 'unanswerable_excluded': 0}
+    for paper_id in ids:
+        paper = papers[paper_id]
+        parts = [paper.get('title', ''), paper.get('abstract', '')]
+        for section in paper.get('full_text', []):
+            parts.append(section.get('section_name', ''))
+            parts.extend(section.get('paragraphs', []))
+        context = '\n\n'.join(p.strip() for p in parts if isinstance(p, str) and p.strip())
+        for qa in paper.get('qas', []):
+            annotations = qa.get('answers', [])
+            answerable, unanswerable, evidence = [], [], []
+            for annotation in annotations:
+                answer = annotation.get('answer', {})
+                if answer.get('unanswerable'):
+                    unanswerable.append('UNANSWERABLE')
+                    continue
+                if answer.get('yes_no') is not None:
+                    text = 'yes' if answer['yes_no'] else 'no'
+                elif answer.get('free_form_answer'):
+                    text = answer['free_form_answer'].strip()
+                elif answer.get('extractive_spans'):
+                    text = ', '.join(answer['extractive_spans'])
+                else:
+                    continue
+                if text:
+                    answerable.append(text)
+                    evidence.append({'texts': answer.get('evidence', []), 'highlighted_evidence': answer.get('highlighted_evidence', [])})
+            references = answerable or (unanswerable if include_unanswerable else [])
+            if not references or not context:
+                counts['unanswerable_excluded' if unanswerable and not answerable else 'questions_without_answers'] += 1
+                continue
+            rows.append({'id': str(qa['question_id']), 'document_id': str(paper_id), 'context': context,
+                         'question': qa['question'], 'answers': list(dict.fromkeys(references)),
+                         'evidence': evidence,
+                         'metadata': {'dataset': 'qasper', 'split': split, 'title': paper.get('title'),
+                                      'answer_type': 'answerable' if answerable else 'unanswerable',
+                                      'mixed_answerability': bool(answerable and unanswerable)}})
+    if not rows:
+        raise ValueError('No questions with usable answers were found')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows), encoding='utf-8')
+    manifest = {'dataset': 'qasper', 'split': split, 'seed': seed, 'selected_document_ids': ids,
+                'question_ids': [r['id'] for r in rows], 'question_count': len(rows),
+                'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                'include_unanswerable': include_unanswerable,
+                'context_fields': ['title', 'abstract', 'full_text.section_name', 'full_text.paragraphs'],
+                'skipped': counts}
+    write_json(str(output) + '.manifest.json', manifest)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', required=True)
+    parser.add_argument('--output', required=True)
+    parser.add_argument('--split', required=True, choices=['train', 'dev', 'test'])
+    parser.add_argument('--max-documents', type=int, default=10, help='0 means all documents')
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--include-unanswerable', action='store_true')
+    args = parser.parse_args()
+    if args.max_documents < 0:
+        parser.error('--max-documents must be nonnegative')
+    result = convert(args.source, args.output, args.split, args.max_documents, args.seed, args.include_unanswerable)
+    print('Prepared questions:', result['question_count'])
+
+
+if __name__ == '__main__':
+    main()

@@ -21,6 +21,8 @@
 | [03 检索实现与现实成本](03_检索实现与现实成本.md) | RAG 实践、Adaptive-k、SetR、SAKI-RAG、LongRAG、TurboRAG |
 | [04 数据集与评测](04_数据集与评测.md) | LongBench、LongBench v2、Qasper、MuSiQue |
 | [05 阶段结论与后续问题](05_阶段结论与后续问题.md) | 已有研究覆盖范围、可能深入的机制、下一步精读与小实验建议 |
+| [06 DOS RAG 与 LLMLingua-2 深入阅读](06_DOS-RAG与LLMLingua-2深入阅读报告.md) | 正文与附录分析、关键结果、官方实现接口、第一轮基线与诊断建议；2026-12-14 新增 |
+| [defense.txt](defense.txt) | 第 06 份报告的防御性说明与审阅备忘 |
 | [参考文献 BibTeX](references.bib) | 20 篇论文的引用条目；最终写报告前建议再核对作者名与 LaTeX 兼容性 |
 
 ## 建议先读的六篇

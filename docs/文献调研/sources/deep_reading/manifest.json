@@ -1,0 +1,61 @@
+{
+  "reading_date": "2026-12-14",
+  "files": {
+    "dos_method_README.md": {
+      "bytes": 13528,
+      "sha256": "19bd206a1384ed7fa1872bb8303ae7feefdd585a3f031316ae7d0d17009270a8"
+    },
+    "dos_method_tree.json": {
+      "bytes": 9388,
+      "sha256": "fc0e00e202f73412d303b9c090bf70fe17be1801b0b7dca82c58d5d119a5bb8e"
+    },
+    "dos_precreate_nodes.py": {
+      "bytes": 4461,
+      "sha256": "3d65126865b8336242809096dcf99f218d3eedf24f6a65a13b0c58b3ab39b155"
+    },
+    "DOS_RAG.pdf": {
+      "bytes": 304807,
+      "sha256": "aa28d63f6e812b5c9310020564f6c67ae387ca2a9a8583c58b3757080cfb0234"
+    },
+    "dos_RAG.py": {
+      "bytes": 6576,
+      "sha256": "08ddb8d9a1a3ca2218015a566a64b3fc3586d2621e38edf4c5ade494c637e5e5"
+    },
+    "DOS_RAG.txt": {
+      "bytes": 37807,
+      "sha256": "679c86fdd5809ae7720cc6386fd88d8820468f73af19928308d3e3c5aec3556a"
+    },
+    "dos_README.md": {
+      "bytes": 2515,
+      "sha256": "70b756a23339da8119ac3fca578f4fc288c4c23c8ede0377fec88034c6d1cd20"
+    },
+    "dos_repo_tree.json": {
+      "bytes": 934,
+      "sha256": "59c1a2b532e730441b15508b04c575f416b2d1708c021b804f3dd5115f8bafd4"
+    },
+    "dos_run_experiment.py": {
+      "bytes": 8746,
+      "sha256": "5d8d71785f2b137caee3a5c1988ef30a713dd84365fa54932c78c39fd70f5b0e"
+    },
+    "LLMLingua2.pdf": {
+      "bytes": 518658,
+      "sha256": "5f8217cd3c0d0c60e00b2e56984b722c981db0cb4ef1034e67569d88fc6d5651"
+    },
+    "LLMLingua2.txt": {
+      "bytes": 74266,
+      "sha256": "1c468a05798b788baaea954d7535bc85cb9e687421f8abe4320cb43a361b9514"
+    },
+    "llmlingua_head.json": {
+      "bytes": 8230,
+      "sha256": "173616e4507e1c12eed4a3111d726fca642df8b67d675a6437de6f3184f943bf"
+    },
+    "llmlingua_prompt_compressor.py": {
+      "bytes": 111375,
+      "sha256": "f4784df26947974520fc26c3f0ad27ba1cf3379f830259ed4681fd87c3906fbf"
+    },
+    "llmlingua_README.md": {
+      "bytes": 19363,
+      "sha256": "c402d1b259523cb0b18c45d807e57a0dc039dc67b8ea342fb549d524e11cea69"
+    }
+  }
+}
