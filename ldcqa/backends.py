@@ -1,3 +1,7 @@
+"""封装模型调用，让基线代码只关心如何处理文档。
+
+真实实验使用分词器、模型和问答服务；Mock 类只用于离线检查程序流程。
+"""
 import json
 import os
 import re
@@ -6,6 +10,7 @@ import urllib.request
 
 
 class HFTokenizer:
+    """使用问答模型自己的分词规则，统一计算各个方法的输入长度。"""
     def __init__(self, config):
         from transformers import AutoTokenizer
         self.tokenizer = AutoTokenizer.from_pretrained(
@@ -25,17 +30,21 @@ class HFTokenizer:
         return len(self.encode(text))
 
     def chat_count(self, messages):
+        # 聊天模板也占长度，计数时包含角色标记和开始生成答案的标记。
         return len(self.tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True))
 
 
 class APIReader:
+    """通过兼容 Chat Completions 的服务调用统一的问答模型。"""
     def __init__(self, config, seed):
         self.config = config
         self.seed = seed
 
     def generate(self, messages):
+        """发送实际提示，返回回答、服务端 token 用量和结束原因。"""
         c = self.config
         base_url = os.environ.get(c.get('base_url_env', 'LDCQA_BASE_URL'), 'http://localhost:8000/v1').rstrip('/')
+        # 地址和密钥从环境变量读取，配置文件中只保存环境变量名。
         key = os.environ.get(c.get('api_key_env', 'LDCQA_API_KEY'), '')
         headers = {'Content-Type': 'application/json'}
         if key:
@@ -51,7 +60,7 @@ class APIReader:
             with urllib.request.urlopen(request, timeout=c.get('timeout_seconds', 180)) as response:
                 result = json.load(response)
         except urllib.error.HTTPError as exc:
-            # Do not put provider responses or credentials in result files.
+            # 只保存 HTTP 状态，不把可能包含敏感信息的服务响应写入结果。
             raise RuntimeError(f'Reader HTTP {exc.code}; check endpoint and serving logs') from None
         except urllib.error.URLError:
             raise RuntimeError('Cannot reach reader endpoint; check LDCQA_BASE_URL and server') from None
@@ -63,20 +72,24 @@ class APIReader:
 
 
 class DenseEncoder:
+    """把文档片段和问题转为向量，供 RAG 比较相似度。"""
     def __init__(self, config):
         from sentence_transformers import SentenceTransformer
         self.config = config
         self.model = SentenceTransformer(config['embedding_model'], revision=config.get('revision', 'main'), device=config.get('device', 'cpu'), trust_remote_code=False)
 
     def documents(self, texts):
+        # 向量归一化后，两个向量的点积就等于余弦相似度。
         return self.model.encode(texts, batch_size=self.config.get('batch_size', 16), normalize_embeddings=True, show_progress_bar=False)
 
     def query(self, text):
+        # 某些编码器要求问题带检索前缀；文档片段不添加这个前缀。
         prefix = self.config.get('query_prefix', '')
         return self.model.encode([prefix + text], normalize_embeddings=True, show_progress_bar=False)[0]
 
 
 class LinguaCompressor:
+    """调用官方 LLMLingua-2，只压缩文档，不输入当前问题。"""
     def __init__(self, config):
         from llmlingua import PromptCompressor
         self.config = config
@@ -87,6 +100,7 @@ class LinguaCompressor:
         )
 
     def compress(self, context, rate):
+        """rate 是期望保留的比例；同时取回词标签，供失败分析使用。"""
         result = self.model.compress_prompt(
             context=[context], rate=rate,
             use_context_level_filter=False, use_token_level_filter=True,
@@ -94,6 +108,7 @@ class LinguaCompressor:
             force_reserve_digit=False, drop_consecutive=False,
             return_word_label=True,
         )
+        # 内部 token 数作为诊断记录，最终预算由外部问答模型分词器判断。
         return {
             'text': result['compressed_prompt'],
             'word_labels': result.get('fn_labeled_original_prompt'),
@@ -103,7 +118,7 @@ class LinguaCompressor:
 
 
 class MockTokenizer:
-    """Whitespace units for offline plumbing checks only, never model tokens."""
+    """用空白切词来检查流程；这里的长度不是真实模型的 token 数。"""
     def encode(self, text):
         return text.split()
 
@@ -118,12 +133,14 @@ class MockTokenizer:
 
 
 class MockReader:
+    """固定返回占位文字，避免把模拟运行误当作真实问答成绩。"""
     def generate(self, messages):
-        # Deliberately does not use gold answers or simulate QA performance.
+        # 不读取参考答案，也不尝试模拟模型的正确率。
         return {'answer': 'MOCK_OUTPUT', 'usage': {}, 'finish_reason': 'mock', 'model': 'mock'}
 
 
 class MockEncoder:
+    """用词出现的次数代替向量，离线检查检索和排序代码。"""
     def vector(self, text):
         from collections import Counter
         return Counter(re.findall(r'\w+', text.lower()))
@@ -136,6 +153,7 @@ class MockEncoder:
 
 
 class MockCompressor:
+    """按固定间隔保留词，检查长度控制和缓存；不代表真实压缩算法。"""
     def compress(self, context, rate):
         words = context.split()
         count = max(1, int(len(words) * rate))

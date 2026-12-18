@@ -14,6 +14,8 @@
 
 第一轮不加入 DOS RAG、重排器、检索后压缩或其他消融。DOS RAG 文献用于理解顺序可能产生的影响；需要解释具体失败时，再设计相应扩充。
 
+三个基线分别在独立文件中实现相同的 `select(document_id, context, question, budget)` 接口，返回处理后的 `text` 和诊断记录。`run.py` 调度所选基线，再统一执行问答生成、评分和结果保存。压缩基线不使用问题参数，全文基线不截断文档。
+
 当前代码提供真实后端适配、Qasper 转换、逐题记录和离线流程检查。真实后端通过 OpenAI-compatible Chat Completions 服务运行同一个问答模型。
 
 ## 仓库结构
@@ -22,10 +24,15 @@
 configs/pilot.json            初期真实实验配置示例
 configs/smoke.json            离线流程检查配置
 data/examples/demo.jsonl      人工构造的流程样例
+data/qasper/raw/             Qasper 原始数据与下载记录
+data/qasper/processed/       Qasper 抽样结果与样本清单
 ldcqa/core.py                 统一提示、数据校验、基础 EM/F1
 ldcqa/backends.py             问答 API、tokenizer、稠密编码器、压缩器
-ldcqa/strategies.py           分块、检索、压缩及预算控制
-ldcqa/prepare_qasper.py       官方 Qasper JSON 转统一 JSONL
+ldcqa/baselines/lc.py         全文 LC 输入
+ldcqa/baselines/rag.py        分块、普通稠密检索及预算控制
+ldcqa/baselines/compression.py LLMLingua-2 压缩、预算调整与缓存
+ldcqa/baselines/base.py       共用接口与预算异常
+ldcqa/datasets/qasper.py      官方 Qasper JSON 转统一 JSONL
 ldcqa/run.py                  三个基线的共用实验入口
 tests/test_experiments.py     预算、数据隔离、复用和完整流程检查
 docs/文献调研/                调研与论文阅读报告
@@ -74,6 +81,8 @@ $env:LDCQA_BASE_URL = "http://localhost:8000/v1"
 
 ## 准备数据
 
+数据按数据集归档：每个数据集在 `data/<数据集名称>/` 下拥有自己的 `raw/` 和 `processed/`；对应转换代码放在 `ldcqa/datasets/`。这些原始与处理数据由 Git 忽略。
+
 先选择 **Qasper 开发集的小规模文档子集**用于运行检查和观察。转换器按固定随机种子抽取文档，保留这些文档中的问题，方便比较同文档多问题的复用成本。
 
 - [Qasper 正式论文](https://aclanthology.org/2021.naacl-main.365/)
@@ -81,12 +90,12 @@ $env:LDCQA_BASE_URL = "http://localhost:8000/v1"
 - [官方训练/开发集压缩包 v0.3](https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz)
 - [Hugging Face 数据加载脚本与来源说明](https://huggingface.co/datasets/allenai/qasper/blob/main/qasper.py)
 
-将官方 `qasper-dev-v0.3.json` 或对应 `.json.gz` 放到 `data/raw/`，按数据发布页核对来源与许可。
+将官方 `qasper-dev-v0.3.json` 或对应 `.json.gz` 放到 `data/qasper/raw/`，按数据发布页核对来源与许可。
 
-2026-12-15 已下载官方 train/dev v0.3 压缩包并提取 JSON：开发集 281 篇文档、1,005 个问题；训练集 888 篇文档、2,593 个问题。下载来源、文件大小与 SHA-256 记录在 `data/raw/qasper-download.json`。初期实验使用开发集，训练集保留原始文件。
+2026-12-15 已下载官方 train/dev v0.3 压缩包并提取 JSON：开发集 281 篇文档、1,005 个问题；训练集 888 篇文档、2,593 个问题。下载来源、文件大小与 SHA-256 记录在 `data/qasper/raw/qasper-download.json`。初期实验使用开发集，训练集保留原始文件。
 
 ```powershell
-python -m ldcqa.prepare_qasper --source data/raw/qasper-dev-v0.3.json --output data/processed/qasper-dev-pilot.jsonl --split dev --max-documents 10 --seed 42
+python -m ldcqa.datasets.qasper --source data/qasper/raw/qasper-dev-v0.3.json --output data/qasper/processed/qasper-dev-pilot.jsonl --split dev --max-documents 10 --seed 42
 ```
 
 转换后的文档只由标题、摘要、章节名和正文段落构成。参考答案、证据标注另存，不进入检索、压缩和问答输入。默认使用有可用答案的问题；`--include-unanswerable` 可纳入纯不可回答题，统一答案为 `UNANSWERABLE`。多标注答案中同时出现可回答与不可回答时，保存 `mixed_answerability` 并采用可回答参考答案。
@@ -104,15 +113,15 @@ python -m ldcqa.prepare_qasper --source data/raw/qasper-dev-v0.3.json --output d
 确认 `configs/pilot.json` 中的模型、revision、设备和窗口设置后执行：
 
 ```powershell
-python -m ldcqa.run --config configs/pilot.json --data data/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-001 --methods full rag llmlingua2 --budget-ratios 0.25 0.5
+python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-001 --methods full rag llmlingua2 --budget-ratios 0.25 0.5
 ```
 
 上述命令每题运行全文一次，另外在两个预算下各运行一次 RAG 和压缩，共五次问答。也可以分别执行下面三条命令，结果进入同一实验目录：
 
 ```powershell
-python -m ldcqa.run --config configs/pilot.json --data data/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods full
-python -m ldcqa.run --config configs/pilot.json --data data/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods rag --budget-ratios 0.25 0.5
-python -m ldcqa.run --config configs/pilot.json --data data/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods llmlingua2 --budget-ratios 0.25 0.5
+python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods full
+python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods rag --budget-ratios 0.25 0.5
+python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/qasper-pilot-002 --methods llmlingua2 --budget-ratios 0.25 0.5
 ```
 
 `--methods` 可选一个或多个；省略时使用配置中的方法列表。提供的配置不预设预算，运行 RAG 或压缩时必须指定 `--budget-ratios`，取值在 `(0, 1]`，例如 `0.1 0.25 0.5`。全文不受比例控制，始终只运行一次。命令行参数优先于配置文件中的同名设置，生效参数保存到每组的 `config.json`。

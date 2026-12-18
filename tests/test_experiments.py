@@ -7,9 +7,12 @@ from pathlib import Path
 
 from ldcqa.backends import APIReader, MockCompressor, MockEncoder, MockTokenizer
 from ldcqa.core import read_jsonl, score
-from ldcqa.prepare_qasper import convert
+from ldcqa.datasets.qasper import convert
 from ldcqa.run import run, summarize
-from ldcqa.strategies import BudgetError, Compression, RAG, split_chunks
+from ldcqa.baselines.base import BudgetError
+from ldcqa.baselines.compression import Compression
+from ldcqa.baselines.lc import LC
+from ldcqa.baselines.rag import RAG, split_chunks
 
 
 class ExperimentTests(unittest.TestCase):
@@ -42,8 +45,8 @@ class ExperimentTests(unittest.TestCase):
         backend = CountingCompressor()
         strategy = Compression(self.tokenizer, backend, {'max_attempts': 4, 'min_budget_fraction': 0.9})
         context = ' '.join('word' + str(i) for i in range(100))
-        first = strategy.select('doc', context, 25)
-        second = strategy.select('doc', context, 25)
+        first = strategy.select('doc', context, 'First question?', 25)
+        second = strategy.select('doc', context, 'A different question?', 25)
         self.assertFalse(first['cache_hit'])
         self.assertTrue(second['cache_hit'])
         self.assertEqual(backend.calls, 1)
@@ -55,8 +58,15 @@ class ExperimentTests(unittest.TestCase):
                 return {'text': context}
         strategy = Compression(self.tokenizer, NoCompression(), {'max_attempts': 3})
         with self.assertRaises(BudgetError) as raised:
-            strategy.select('doc', 'one two three four five', 2)
+            strategy.select('doc', 'one two three four five', 'question', 2)
         self.assertEqual(len(raised.exception.trace), 3)
+
+    def test_lc_interface_preserves_full_document_and_rejects_truncation(self):
+        baseline = LC(self.tokenizer)
+        context = 'one two three four'
+        self.assertEqual(baseline.select('doc', context, 'question', 4)['text'], context)
+        with self.assertRaises(BudgetError):
+            baseline.select('doc', context, 'question', 3)
 
     def test_loader_rejects_document_content_conflict(self):
         with tempfile.TemporaryDirectory() as folder:

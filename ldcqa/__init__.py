@@ -1,1 +1,1 @@
-"""Initial controlled long-document QA experiments."""
+"""长文档问答实验：共用数据和问答流程，比较不同的文档输入方式。"""

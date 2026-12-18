@@ -1,19 +1,15 @@
+"""普通稠密 RAG：选取相关片段，并按与问题的相似度从高到低排列。"""
 import math
 import re
 import time
 
-from .core import digest
-
-
-class BudgetError(ValueError):
-    def __init__(self, message, trace):
-        super().__init__(message)
-        self.trace = trace
+from ..core import digest
 
 
 def split_chunks(context, tokenizer, max_tokens):
-    """Sentence-oriented, nonoverlapping chunks; split oversized sentences."""
+    """尽量按句子合并为无重叠片段；单句过长时再按 token 切开。"""
     units = [x.strip() for x in re.split(r'(?<=[.!?。！？])\s+|\n+', context) if x.strip()]
+    # 先让每个小单元不超过上限，再把相邻单元合并成较完整的片段。
     pieces = []
     for unit in units:
         ids = tokenizer.encode(unit)
@@ -40,14 +36,16 @@ def split_chunks(context, tokenizer, max_tokens):
 
 
 def similarity(query, document, mock):
+    """真实模式比较归一化向量；模拟模式比较词频，用来检查流程。"""
     if mock:
         product = sum(v * document.get(k, 0) for k, v in query.items())
         denom = math.sqrt(sum(v * v for v in query.values()) * sum(v * v for v in document.values()))
         return product / denom if denom else 0.0
-    return float(query @ document)  # Both embeddings are normalized.
+    return float(query @ document)  # 向量已归一化，点积就是余弦相似度。
 
 
 class RAG:
+    """缓存文档向量和问题排序，按给定预算选择完整片段。"""
     def __init__(self, tokenizer, encoder, config, mock=False):
         self.tokenizer = tokenizer
         self.encoder = encoder
@@ -57,6 +55,7 @@ class RAG:
         self.queries = {}
 
     def prepare(self, document_id, context):
+        """同一文档只分块和编码一次；内容变化会产生不同缓存键。"""
         key = digest([document_id, context])
         if key in self.documents:
             return key
@@ -67,6 +66,7 @@ class RAG:
         return key
 
     def select(self, document_id, context, question, budget):
+        """返回选中原文、片段得分和各阶段耗时，排列始终使用相似度顺序。"""
         key = self.prepare(document_id, context)
         document = self.documents[key]
         qkey = digest([key, question])
@@ -75,6 +75,7 @@ class RAG:
         if not query_reused:
             vector = self.encoder.query(question)
             scored = [(similarity(vector, embedding, self.mock), chunk) for chunk, embedding in zip(document['chunks'], document['vectors'])]
+            # 相似度相同时用片段位置打破平局，使排序稳定。
             scored.sort(key=lambda x: (-x[0], x[1]['id']))
             self.queries[qkey] = {'scored': scored, 'seconds': time.perf_counter() - start}
         query = self.queries[qkey]
@@ -83,6 +84,7 @@ class RAG:
         text = ''
         for score, chunk in query['scored']:
             candidate = text + ('\n\n' if text else '') + chunk['text']
+            # 连分隔符一起计数；下一完整片段装不下时结束，不截断片段。
             if self.tokenizer.count(candidate) > budget:
                 break
             text = candidate
@@ -94,39 +96,3 @@ class RAG:
                 'order': 'similarity_descending', 'packing': 'stop_at_first_overflow'}
 
 
-class Compression:
-    def __init__(self, tokenizer, compressor, config):
-        self.tokenizer = tokenizer
-        self.compressor = compressor
-        self.config = config
-        self.cache = {}
-
-    def select(self, document_id, context, budget):
-        key = digest([document_id, context, budget])
-        if key in self.cache:
-            return {**self.cache[key], 'cache_hit': True}
-        start = time.perf_counter()
-        original = self.tokenizer.count(context)
-        rate = min(1.0, budget / original)
-        trace = []
-        best = None
-        for _ in range(self.config['max_attempts']):
-            result = self.compressor.compress(context, rate)
-            actual = self.tokenizer.count(result['text'])
-            trace.append({'rate': rate, 'actual_tokens': actual})
-            if 0 < actual <= budget and (best is None or actual > self.tokenizer.count(best['text'])):
-                best = result
-            if 0 < actual <= budget and actual >= budget * self.config.get('min_budget_fraction', 0.9):
-                break
-            multiplier = (budget / max(actual, 1)) * (0.98 if actual > budget else 1.02)
-            next_rate = min(1.0, max(1e-6, rate * multiplier))
-            if next_rate == rate:
-                break
-            rate = next_rate
-        if best is None:
-            raise BudgetError('Compression could not produce nonempty text within budget', trace)
-        result = {**best, 'document_key': key, 'document_id': document_id,
-                  'budget_tokens': budget, 'attempts': trace,
-                  'preprocess_seconds': time.perf_counter() - start, 'cache_hit': False}
-        self.cache[key] = result
-        return result
