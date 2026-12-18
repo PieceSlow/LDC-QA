@@ -6,16 +6,30 @@ from unittest.mock import patch
 from pathlib import Path
 
 from ldcqa.backends import APIReader, MockCompressor, MockEncoder, MockTokenizer
-from ldcqa.core import read_jsonl, score
+from ldcqa.core import read_jsonl, response_status, score
 from ldcqa.datasets.qasper import convert
 from ldcqa.run import run, summarize
 from ldcqa.baselines.base import BudgetError
 from ldcqa.baselines.compression import Compression
 from ldcqa.baselines.lc import LC
 from ldcqa.baselines.rag import RAG, split_chunks
+from ldcqa.local_env import load_local_env
 
 
 class ExperimentTests(unittest.TestCase):
+    def test_local_env_loads_only_connection_fields_and_preserves_environment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / '.env'
+            path.write_text('# comment\nLDCQA_API_KEY="file-test-key"\nLDCQA_BASE_URL=https://example.test/v1\nOTHER_SETTING=ignored\n', encoding='utf-8')
+            with patch.dict('os.environ', {}, clear=True):
+                load_local_env(path)
+                import os
+                self.assertEqual(os.environ['LDCQA_API_KEY'], 'file-test-key')
+                self.assertNotIn('OTHER_SETTING', os.environ)
+                os.environ['LDCQA_API_KEY'] = 'terminal-test-key'
+                load_local_env(path)
+                self.assertEqual(os.environ['LDCQA_API_KEY'], 'terminal-test-key')
+
     def setUp(self):
         self.tokenizer = MockTokenizer()
 
@@ -98,9 +112,23 @@ class ExperimentTests(unittest.TestCase):
                 rows.append({'id': qid, 'method': method, 'budget_ratio': None if method == 'full' else 0.5,
                              'status': 'error' if (qid, method) == ('b', 'rag') else 'ok',
                              'document_tokens': 10, 'budget_tokens': 10, 'generation_seconds': 0,
+                             'answer': 'answer', 'finish_reason': 'stop',
                              'scores': {'em': 1, 'token_f1': 1}})
         summary = summarize(rows, [0.5], False)
         self.assertEqual(summary['paired']['0.5']['ids'], ['a'])
+
+    def test_truncated_empty_and_unexpected_responses_are_not_successes(self):
+        self.assertEqual(response_status({'answer': '', 'finish_reason': 'length'}), 'truncated')
+        self.assertEqual(response_status({'answer': 'partial', 'finish_reason': 'length'}), 'truncated')
+        self.assertEqual(response_status({'answer': ' ', 'finish_reason': 'stop'}), 'empty_answer')
+        self.assertEqual(response_status({'answer': 'blocked', 'finish_reason': 'content_filter'}), 'unexpected_finish')
+        self.assertEqual(response_status({'answer': 'UNANSWERABLE', 'finish_reason': 'stop'}), 'ok')
+        rows = [{'id': 'a', 'method': m, 'budget_ratio': None if m == 'full' else 0.5,
+                 'status': 'ok', 'answer': 'partial', 'finish_reason': 'length'} for m in ('full', 'rag', 'llmlingua2')]
+        summary = summarize(rows, [0.5], False)
+        self.assertEqual(summary['paired']['0.5']['n'], 0)
+        self.assertEqual(summary['groups']['full']['statuses'], {'truncated': 1})
+        self.assertEqual(rows[0]['status'], 'ok')
 
     def test_reader_sends_shared_prompt_and_preserves_provider_usage(self):
         reader = APIReader({'model': 'test-reader', 'max_new_tokens': 32, 'send_seed': True}, 42)
@@ -116,6 +144,25 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(payload['temperature'], 0)
         self.assertEqual(result['usage']['prompt_tokens'], 17)
         self.assertEqual(result['answer'], 'answer')
+
+    def test_matpool_request_accepts_full_endpoint_without_extra_seed(self):
+        config = json.loads(Path('configs/matpool-deepseek.json').read_text(encoding='utf-8'))
+        reader_config = {**config['reader'], 'base_url': 'https://token.matpool.com/v1/chat/completions'}
+        response = {'choices': [{'message': {'content': 'OK'}, 'finish_reason': 'stop'}],
+                    'usage': {'prompt_tokens': 12, 'completion_tokens': 1}}
+        with patch.dict('os.environ', {'LDCQA_API_KEY': 'test-key', 'LDCQA_BASE_URL': reader_config['base_url']}):
+            with patch('urllib.request.urlopen', return_value=io.BytesIO(json.dumps(response).encode())) as urlopen:
+                result = APIReader(reader_config, 42).generate([{'role': 'user', 'content': 'test'}])
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data)
+        self.assertEqual(request.full_url, reader_config['base_url'])
+        self.assertEqual(request.get_header('Authorization'), 'Bearer test-key')
+        self.assertEqual(payload['model'], 'DeepSeek-V4.1-Flash')
+        self.assertNotIn('seed', payload)
+        self.assertEqual(result['usage']['prompt_tokens'], 12)
+        with patch.dict('os.environ', {'LDCQA_API_KEY': ''}):
+            with self.assertRaisesRegex(ValueError, 'LDCQA_API_KEY'):
+                APIReader(reader_config, 42).generate([])
 
     def test_mock_pipeline_excludes_full_overflow_for_all_methods(self):
         with tempfile.TemporaryDirectory() as folder:

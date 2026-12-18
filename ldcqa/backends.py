@@ -8,6 +8,8 @@ import re
 import urllib.error
 import urllib.request
 
+from .local_env import load_local_env
+
 
 class HFTokenizer:
     """使用问答模型自己的分词规则，统一计算各个方法的输入长度。"""
@@ -34,18 +36,49 @@ class HFTokenizer:
         return len(self.tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True))
 
 
+class EstimatedTokenizer:
+    """用固定的公开分词规则估算预算，供尚无官方分词器的 API 试跑使用。"""
+    def __init__(self, config):
+        import tiktoken
+        self.encoding = tiktoken.get_encoding(config['tokenizer_encoding'])
+
+    def encode(self, text):
+        return self.encoding.encode(text, disallowed_special=())
+
+    def decode(self, tokens):
+        return self.encoding.decode(tokens)
+
+    def count(self, text):
+        return len(self.encode(text))
+
+    def chat_count(self, messages):
+        # 这里只是长度预检，不代表服务端实际的聊天模板计数。
+        return sum(self.count(m['content']) + 4 for m in messages) + 3
+
+
+def load_tokenizer(config):
+    if config.get('tokenizer_backend', 'huggingface') == 'tiktoken_estimate':
+        return EstimatedTokenizer(config)
+    if config.get('tokenizer_backend', 'huggingface') != 'huggingface':
+        raise ValueError('Unknown tokenizer_backend')
+    return HFTokenizer(config)
+
+
 class APIReader:
     """通过兼容 Chat Completions 的服务调用统一的问答模型。"""
     def __init__(self, config, seed):
+        load_local_env()
         self.config = config
         self.seed = seed
 
     def generate(self, messages):
         """发送实际提示，返回回答、服务端 token 用量和结束原因。"""
         c = self.config
-        base_url = os.environ.get(c.get('base_url_env', 'LDCQA_BASE_URL'), 'http://localhost:8000/v1').rstrip('/')
+        base_url = os.environ.get(c.get('base_url_env', 'LDCQA_BASE_URL'), c.get('base_url', 'http://localhost:8000/v1')).rstrip('/')
         # 地址和密钥从环境变量读取，配置文件中只保存环境变量名。
         key = os.environ.get(c.get('api_key_env', 'LDCQA_API_KEY'), '')
+        if c.get('require_api_key', False) and not key:
+            raise ValueError('Set ' + c.get('api_key_env', 'LDCQA_API_KEY') + ' before calling the reader')
         headers = {'Content-Type': 'application/json'}
         if key:
             headers['Authorization'] = 'Bearer ' + key
@@ -55,7 +88,9 @@ class APIReader:
         }
         if c.get('send_seed', True):
             payload['seed'] = self.seed
-        request = urllib.request.Request(base_url + '/chat/completions', data=json.dumps(payload).encode('utf-8'), headers=headers, method='POST')
+        # 同时接受 /v1 基地址和用户示例里的完整 /chat/completions 地址。
+        url = base_url if base_url.endswith('/chat/completions') else base_url + '/chat/completions'
+        request = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers=headers, method='POST')
         try:
             with urllib.request.urlopen(request, timeout=c.get('timeout_seconds', 180)) as response:
                 result = json.load(response)
@@ -68,7 +103,7 @@ class APIReader:
         answer = choice['message'].get('content')
         if not isinstance(answer, str):
             raise RuntimeError('Reader did not return text content')
-        return {'answer': answer, 'usage': result.get('usage', {}), 'finish_reason': choice.get('finish_reason'), 'model': result.get('model')}
+        return {'answer': answer, 'usage': result.get('usage', {}), 'finish_reason': choice.get('finish_reason'), 'model': result.get('model'), 'system_fingerprint': result.get('system_fingerprint')}
 
 
 class DenseEncoder:

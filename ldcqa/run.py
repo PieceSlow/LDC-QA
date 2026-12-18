@@ -17,8 +17,9 @@ import time
 from pathlib import Path
 
 from .backends import (APIReader, DenseEncoder, HFTokenizer, LinguaCompressor,
-                       MockCompressor, MockEncoder, MockReader, MockTokenizer)
-from .core import digest, messages, read_jsonl, score, validate_config, write_json
+                       MockCompressor, MockEncoder, MockReader, MockTokenizer, load_tokenizer)
+from .core import (PROMPT_VERSION, SYSTEM, digest, messages, read_jsonl,
+                   response_status, score, validate_config, write_json)
 from .baselines.base import BudgetError
 from .baselines.compression import Compression
 from .baselines.lc import LC
@@ -38,16 +39,24 @@ def software_versions():
 
 def summarize(results, ratios, mock):
     """分别统计每组结果，再找出三个方法都成功回答的问题进行配对比较。"""
+    # 兼容旧结果中的 ok 标记，不修改原始记录。
+    results = [{**r, 'status': response_status(r, mock) if r['status'] == 'ok' else r['status']} for r in results]
     summary = {'mode': 'mock' if mock else 'real', 'score_definition': 'generic English normalized EM / word-token F1', 'groups': {}, 'paired': {}}
     for row in results:
         key = row['method'] + ('' if row['method'] == 'full' else f'@{row["budget_ratio"]:g}')
-        group = summary['groups'].setdefault(key, {'n': 0, 'ok': 0, 'statuses': {}, 'rows': []})
+        group = summary['groups'].setdefault(key, {'n': 0, 'ok': 0, 'statuses': {}, 'rows': [], 'all_rows': []})
         group['n'] += 1
+        group['all_rows'].append(row)
         group['statuses'][row['status']] = group['statuses'].get(row['status'], 0) + 1
         if row['status'] == 'ok':
             group['ok'] += 1
             group['rows'].append(row)
     for group in summary['groups'].values():
+        all_rows = group.pop('all_rows')
+        group['empty_answers'] = sum(not r.get('answer', '').strip() for r in all_rows)
+        # 全部尝试的得分保留截断损失；只看正常回答容易遗漏系统失败。
+        if not mock:
+            group['mean_scores_all_attempts'] = {name: sum(r.get('scores', {}).get(name, 0) for r in all_rows) / len(all_rows) for name in ('em', 'token_f1')}
         rows = group.pop('rows')
         if rows:
             group['mean_document_tokens'] = sum(r['document_tokens'] for r in rows) / len(rows)
@@ -96,7 +105,10 @@ def run_batch(config, data_path, output_path, mock=False):
         'python': sys.version, 'platform': platform.platform(), 'packages': software_versions(),
         'git_commit': git_commit, 'git_dirty': git_dirty,
         'seed': config['seed'], 'sample_count': len(data),
-        'token_unit': 'whitespace_mock' if mock else 'reader_tokenizer',
+        'prompt_version': PROMPT_VERSION, 'system_prompt_sha256': digest(SYSTEM),
+        'token_unit': 'whitespace_mock' if mock else ('estimated_tokens' if config['reader'].get('tokenizer_backend') == 'tiktoken_estimate' else 'reader_tokenizer'),
+        'tokenizer_backend': config['reader'].get('tokenizer_backend', 'huggingface'),
+        'tokenizer_encoding': config['reader'].get('tokenizer_encoding'),
         'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
     write_json(out / 'manifest.json', manifest)
@@ -116,7 +128,7 @@ def run_batch(config, data_path, output_path, mock=False):
             torch.manual_seed(config['seed'])
             if torch.cuda.is_available():
                 torch.cuda.manual_seed_all(config['seed'])
-            tokenizer = HFTokenizer(config['reader'])
+            tokenizer = load_tokenizer(config['reader'])
         manifest['resolved_tokenizer_commit'] = getattr(getattr(tokenizer, 'tokenizer', None), 'init_kwargs', {}).get('_commit_hash')
         # 即便单独跑 RAG，也按全文能否放入窗口筛选，保证分批运行时样本一致。
         # 窗口需要容纳完整提示，并给生成的答案预留空间。
@@ -194,7 +206,7 @@ def run_batch(config, data_path, output_path, mock=False):
                         record.update(response)
                         if not mock:
                             record['scores'] = score(response['answer'], sample['answers'])
-                        record['status'] = 'ok'
+                        record['status'] = response_status(response, mock)
                     # 单题失败也保存原因，后续题目继续执行，避免只留下成功样本。
                     except BudgetError as exc:
                         record.update(status='budget_error', error=str(exc), error_stage=stage)
@@ -257,7 +269,8 @@ def run(config_path, data_path, output_path, mock=False, methods=None, budget_ra
     out = Path(output_path)
     # 方法和预算允许追加；模型设置、数据和模拟/真实模式必须保持一致。
     identity_config = {k: v for k, v in config.items() if k not in ('methods', 'budget_ratios')}
-    identity = {'config': identity_config, 'input_sha256': digest(data), 'mode': 'mock' if mock else 'real'}
+    identity = {'config': identity_config, 'input_sha256': digest(data), 'mode': 'mock' if mock else 'real',
+                'prompt_version': PROMPT_VERSION, 'system_prompt_sha256': digest(SYSTEM)}
     identity['identity_sha256'] = digest(identity)
     experiment_path = out / 'experiment.json'
     if out.exists() and any(out.iterdir()):

@@ -1,0 +1,25 @@
+{
+  "downloaded_date": "2026-12-15",
+  "url": "https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz",
+  "discovery_source": "https://huggingface.co/datasets/allenai/qasper/raw/main/qasper.py",
+  "homepage": "https://allenai.org/data/qasper",
+  "license_as_listed_by_dataset_loader": "CC BY 4.0",
+  "archive_bytes": 10835856,
+  "archive_sha256": "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a",
+  "files": [
+    {
+      "file": "qasper-train-v0.3.json",
+      "bytes": 31969387,
+      "documents": 888,
+      "questions": 2593,
+      "sha256": "9458bfe76074a8fa8d1685af02bcc73537aa6d338ad20591dfaff1946bc88bf4"
+    },
+    {
+      "file": "qasper-dev-v0.3.json",
+      "bytes": 11398686,
+      "documents": 281,
+      "questions": 1005,
+      "sha256": "2ae7ee62a65b1c4225791c70de80c2aad4e8998cf1fd4f09a53103db4f21af93"
+    }
+  ]
+}

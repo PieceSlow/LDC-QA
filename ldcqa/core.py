@@ -8,7 +8,24 @@ from collections import Counter
 from pathlib import Path
 
 
-SYSTEM = 'Answer the question using only the provided document. Give a short, factual answer. If the document does not provide an answer, reply exactly: UNANSWERABLE.'
+SYSTEM = ('Answer the question using only the provided document. Output only the answer, '
+          'with no explanation, introduction, or Markdown formatting. For yes/no questions, '
+          'output only yes or no. For names or lists, output only the requested items. '
+          'Keep other answers concise. If the document does not provide an answer, reply exactly: UNANSWERABLE.')
+PROMPT_VERSION = 'concise-answer-v2'
+
+
+def response_status(response, mock=False):
+    """请求返回不代表答案完整；单独标记截断、空回答和其他结束原因。"""
+    if mock:
+        return 'ok'
+    if response.get('finish_reason') == 'length':
+        return 'truncated'
+    if not response.get('answer', '').strip():
+        return 'empty_answer'
+    if response.get('finish_reason') != 'stop':
+        return 'unexpected_finish'
+    return 'ok'
 
 
 def messages(context, question):

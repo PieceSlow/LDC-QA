@@ -1,0 +1,2 @@
+# Only needed for API-model budget estimates; no local QA model is downloaded.
+tiktoken>=0.7,<1

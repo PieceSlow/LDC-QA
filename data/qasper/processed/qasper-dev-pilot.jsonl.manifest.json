@@ -1,0 +1,63 @@
+{
+  "dataset": "qasper",
+  "split": "dev",
+  "seed": 42,
+  "selected_document_ids": [
+    "1909.00326",
+    "1603.09631",
+    "1705.01265",
+    "1808.09111",
+    "1909.08970",
+    "2002.01320",
+    "2001.08868",
+    "1604.05372",
+    "2004.01853",
+    "1705.05437"
+  ],
+  "question_ids": [
+    "384bf1f55c34b36cb03f916f50bbefade6c86a75",
+    "aef607d2ac46024be17b1ddd0ed3f13378c563a6",
+    "93beae291b455e5d3ecea6ac73b83632a3ae7ec7",
+    "6c91d44d5334a4ac80100eead4e105d34e99a284",
+    "455d4ef8611f62b1361be4f6387b222858bb5e56",
+    "bc16ce6e9c61ae13d46970ebe6c4728a47f8f425",
+    "92d1a6df3041667dc662376938bc65527a5a1c3c",
+    "12159f04e0427fe33fa05af6ba8c950f1a5ce5ea",
+    "a4a1fcef760b133e9aa876ac28145ad98a609927",
+    "63bb2040fa107c5296351c2b5f0312336dad2863",
+    "6424e442b34a576f904d9649d63acf1e4fdefdfc",
+    "5eabfc6cc8aa8a99e6e42514ef9584569cb75dec",
+    "887c6727e9f25ade61b4853a869fe712fe0b703d",
+    "bd419f4094186a5ce74ba6ac1622b24e29e553f4",
+    "11e8bd4abf5f8bdabad3e8f0691e6d0ad6c326af",
+    "6a219d7c58451842aa5d6819a7cdf51c55e9fc0f",
+    "cee8cfaf26e49d98e7d34fa1b414f8f31d6502ad",
+    "f8f4e4a50d2b3fbd193327e79ea32d8d057e1414",
+    "bc84c5a58c57038910f7720d7a784560054d3e1a",
+    "29923a824c98b3ba85ced964a0e6a2af35758abe",
+    "559c68802ee2bb8b11e2188127418ca3a6155ba7",
+    "8dc707a0daf7bff61a97d9d854283e65c0c85064",
+    "df0257ab04686ddf1c6c4d9b0529a7632330b98e",
+    "568fb7989a133564d84911e7cb58e4d8748243ef",
+    "2c947447d81252397839d58c75ebcc71b34379b5",
+    "c01784b995f6594fdb23d7b62f20a35ae73eaa77",
+    "aefa333b2cf0a4000cd40566149816f5b36135e7",
+    "193ee49ae0f8827a6e67388a10da59e137e7769f",
+    "ed2eb4e54b641b7670ab5a7060c7b16c628699ab",
+    "cf874cd9023d901e10aa8664b813d32501e7e4d2",
+    "42084c41343e5a6ae58a22e5bfc5ce987b5173de"
+  ],
+  "question_count": 31,
+  "source_sha256": "2ae7ee62a65b1c4225791c70de80c2aad4e8998cf1fd4f09a53103db4f21af93",
+  "include_unanswerable": false,
+  "context_fields": [
+    "title",
+    "abstract",
+    "full_text.section_name",
+    "full_text.paragraphs"
+  ],
+  "skipped": {
+    "questions_without_answers": 0,
+    "unanswerable_excluded": 1
+  }
+}

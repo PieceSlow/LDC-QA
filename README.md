@@ -81,7 +81,60 @@ $env:LDCQA_BASE_URL = "http://localhost:8000/v1"
 
 ## 准备数据
 
-数据按数据集归档：每个数据集在 `data/<数据集名称>/` 下拥有自己的 `raw/` 和 `processed/`；对应转换代码放在 `ldcqa/datasets/`。这些原始与处理数据由 Git 忽略。
+### 使用 MatPool 的 DeepSeek API
+
+密钥可以保存在仓库根目录的 `.env`：在 `LDCQA_API_KEY=` 后粘贴完整密钥，不要加 `Bearer`。该文件已由 Git 忽略，启动脚本、接口检查和直接运行基线都会自动读取。终端环境变量优先；若终端中保留了旧密钥，可先执行 `Remove-Item Env:LDCQA_API_KEY -ErrorAction SilentlyContinue` 再运行，以采用文件中的新值。`.env` 是本机明文文件，不会写入实验结果。
+
+保存后检查接口，无需再加 `--ask-key`：
+
+```powershell
+.venv\Scripts\python.exe -m ldcqa.check_api --config configs/matpool-deepseek.json
+```
+
+本地第一轮试跑已提供启动脚本，使用仓库的 `.venv` 环境。下面第一条只检查环境和数据，不会下载模型或发送 API 请求；第二条才启动全文、50% RAG、50% 压缩，未设置密钥时会隐藏提示输入：
+
+```powershell
+.\scripts\start_pilot.ps1 -CheckOnly
+.\scripts\start_pilot.ps1
+```
+
+启动后自动创建带时间的 `outputs/matpool-pilot-…/` 目录，并在旁边保存同名 `.log`。初次真实执行可能下载检索、压缩模型及分词资源；请保持本机开机且不休眠。关机后密钥需要重新提供，脚本不会保存密钥。默认处理已准备的 31 个问题，三个方法合计至多 93 次问答请求（超窗样本共同排除）。
+
+`configs/matpool-deepseek.json` 已按提供的请求示例配置 `DeepSeek-V4.1-Flash` 和 `https://token.matpool.com/v1`。程序也接受以 `/chat/completions` 结尾的完整地址。问答在服务端执行，本地不需要下载 DeepSeek 权重；RAG 和压缩仍需各自的本地模型。
+
+先在本地终端测试一次接口，不需要安装模型依赖：
+
+```powershell
+python -m ldcqa.check_api --config configs/matpool-deepseek.json --ask-key
+```
+
+按提示隐藏输入密钥，该检查仅发起一次最多 32 个输出 token 的请求，并打印回答及服务端用量。密钥仅在该进程内使用，不保存到文件。批量实验时在当前终端设置密钥：
+
+```powershell
+$keyInput = Read-Host "MatPool API key" -AsSecureString
+$env:LDCQA_API_KEY = [System.Net.NetworkCredential]::new("", $keyInput).Password
+$env:LDCQA_BASE_URL = "https://token.matpool.com/v1"
+python -m pip install -r requirements-api.txt
+python -m ldcqa.run --config configs/matpool-deepseek.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/matpool-pilot-001 --methods full
+```
+
+先运行全文组检查回答，再使用相同配置和输出目录补跑：
+
+```powershell
+python -m ldcqa.run --config configs/matpool-deepseek.json --data data/qasper/processed/qasper-dev-pilot.jsonl --output outputs/matpool-pilot-001 --methods rag llmlingua2 --budget-ratios 0.25 0.5
+```
+
+运行基线前安装 `requirements.txt`。任务评测固定 temperature=0；不发送 `seed`。MatPool 配置在首次试跑后将输出上限从 128 调整为 1,024，因为推理 token 也占用输出额度。先用诊断题检查，再扩大实验。
+
+```powershell
+.venv\Scripts\python.exe -m ldcqa.start_pilot --data data/qasper/processed/qasper-dev-diagnostic.jsonl
+```
+
+首次试跑分析见 [实验记录](docs/实验记录/2026-12-18_首次基线试跑分析.md)。离线复核现有结果可执行 `python -m ldcqa.analyze --experiment outputs/实验目录`，新增 `analysis.json`。新代码将截断标记为 `truncated`，空回答标记为 `empty_answer`，其他异常结束标记为 `unexpected_finish`；全样本得分与完整回答子集分开统计。提示版本也纳入实验身份，修改提示后使用新实验目录。
+
+**当前 MatPool 配置用于初期试跑。** 提供的示例没有包含官方 tokenizer 或上下文上限，因此暂用 `cl100k_base` 估算长度，并将输入加输出的本地预检上限设为 32,768；这不是已确认的模型窗口规格。配置中的 `tokenizer_backend=tiktoken_estimate` 会让结果清楚记录 `token_unit=estimated_tokens`。服务实际返回的 token 数保留在每题 `usage` 中，两种计数分别保存。正式研究中的等 token 预算结论，需要先确认该模型的官方分词器或服务端计数方式；不能把当前估算值当作 DeepSeek 的实际 token 数。
+
+数据按数据集归档：每个数据集在 `data/<数据集名称>/` 下拥有自己的 `raw/` 和 `processed/`；对应转换代码放在 `ldcqa/datasets/`。原始数据、处理结果和样本清单允许提交 Git，供组员共享相同数据；下载来源、许可证和哈希一并保留。`.env` 密钥与 `outputs/` 本地运行结果仍由 Git 忽略。
 
 先选择 **Qasper 开发集的小规模文档子集**用于运行检查和观察。转换器按固定随机种子抽取文档，保留这些文档中的问题，方便比较同文档多问题的复用成本。
 
@@ -177,7 +230,25 @@ outputs/qasper-pilot-002/
 
 初期质量指标使用英文归一化 EM 和词级 token F1，对每个参考答案计算后取最高值，范围为 0–1。每组的 `summary.json` 提供该组统计；实验根目录的 `summary.json` 汇总所有组合。根目录中 `paired` 只统计三个方法在同一比例下共同成功的题目；方法尚未跑齐时其数量为零。查看逐题结果时，同时查看 `groups` 的失败数量和各组 `excluded.json`。
 
-这是三个基线共用的初期指标。正式报告 Qasper 成绩时，再接入数据集官方评测和答案类型分项，保留当前原始输出用于重算。
+这是三个基线共用的初期调试指标。Qasper 官方 Answer F1 另用下述离线入口计算；原始输出与旧指标保留，方便核对。
+
+### Qasper 官方评测
+
+```powershell
+.venv\Scripts\python.exe -m ldcqa.evaluate_qasper --experiment outputs/matpool-pilot-20261218-135144-253867 --gold data/qasper/raw/qasper-dev-v0.3.json
+```
+
+程序直接调用 `third_party/qasper/qasper_evaluator.py`，该文件来自官方 v0.3 发布包，原样保存并校验哈希。使用原始 JSON 中的全部参考标注，按每组 `sample_ids.json` 的 evaluated 清单限定评测范围，防止把未抽样的问题误计为缺失；范围内缺失预测按官方规则计零。保留截断及空回答，不只评分正常回答。
+
+每组生成 `qasper_official/`，包含官方格式的 `predictions.jsonl`、原始标注子集 `gold_subset.json`、逐题 `per_question.json` 和 `metrics.json`；根目录生成 `qasper_official_summary.json`。旧答案和旧统计不会被覆盖。可独立运行原脚本复核：
+
+```powershell
+python third_party/qasper/qasper_evaluator.py --predictions outputs/matpool-pilot-20261218-135144-253867/full/qasper_official/predictions.jsonl --gold outputs/matpool-pilot-20261218-135144-253867/full/qasper_official/gold_subset.json
+```
+
+主指标为官方 **Answer F1**，范围0–1；同时保存 extractive、abstractive、boolean、none 的分项。官方脚本按最高分参考答案的类型归类，多类型标注时与固定题型分组不同；未出现的类型官方输出0，不代表实际评测了该类型。
+
+当前基线没有输出证据段落，适配器的空证据列表只用于满足官方格式，因此不在项目指标中报告 **Evidence F1**。原脚本命令行仍会打印占位输入得到的 Evidence F1，应忽略该项；它不是证据覆盖率。下载官方评测包时附带的测试数据没有提取或使用。
 
 证据标注与实际输入一并保存，第一轮先人工检查关键失败样本。重点看必要事实或条件被删、检索只找到部分材料，以及全文输入中证据存在但回答错误的情况。
 
