@@ -1,0 +1,2 @@
+# Optional plotting dependencies; not needed for running model inference.
+matplotlib>=3.7,<3.10

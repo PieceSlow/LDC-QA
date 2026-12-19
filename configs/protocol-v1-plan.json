@@ -1,0 +1,43 @@
+{
+  "status": "baseline_completed_analysis_and_handoff_ready",
+  "completed_experiment": "outputs/formal-qasper-50-v4-output2048",
+  "result_archive": "data/qasper/results/formal50-v4-output2048.tar.gz",
+  "dataset": "qasper-dev-v0.3",
+  "sample": "data/qasper/processed/protocol-v1/qasper-dev-50-evidence.jsonl",
+  "sampling_seed": 42,
+  "document_count": 50,
+  "question_count": 161,
+  "budget_unit": "cl100k_base_document_tokens_including_markers",
+  "proposed_fixed_budgets": [
+    1024,
+    2048,
+    4096
+  ],
+  "methods": [
+    "full",
+    "rag",
+    "llmlingua2"
+  ],
+  "full_runs_per_question": 1,
+  "max_requests": 1127,
+  "prompt_version": "answer-evidence-v3",
+  "max_new_tokens": 2048,
+  "compression_alignment_gate": {
+    "target_success_rate": 1.0,
+    "minimum_success_rate": 0.9,
+    "scope": "Each fixed budget, both document and question weighted; fixed sample, no dropping failed documents",
+    "validation_command": "python -m ldcqa.check_compression --output outputs/compression-alignment-check-new"
+  },
+  "primary_metric": "Qasper official Answer F1",
+  "evidence_metric": "Qasper official Evidence F1 text_evidence_only",
+  "bootstrap_unit": "document",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 42,
+  "gate": [
+    "four-question real JSON/evidence diagnostic",
+    "offline budget feasibility on 50 documents",
+    "fixed-token CLI and full-fit implementation",
+    "pin model revisions and capture environment",
+    "verify spending allowance"
+  ]
+}

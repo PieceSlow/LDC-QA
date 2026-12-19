@@ -7,8 +7,10 @@ import os
 import re
 import urllib.error
 import urllib.request
+import time
 
 from .local_env import load_local_env
+from .model_files import resolve_model_files
 
 
 class HFTokenizer:
@@ -111,7 +113,10 @@ class DenseEncoder:
     def __init__(self, config):
         from sentence_transformers import SentenceTransformer
         self.config = config
-        self.model = SentenceTransformer(config['embedding_model'], revision=config.get('revision', 'main'), device=config.get('device', 'cpu'), trust_remote_code=False)
+        self.source = resolve_model_files(config['embedding_model'], config.get('revision'))
+        self.model = SentenceTransformer(self.source['snapshot_path'],
+                                        device=config.get('device', 'cpu'),
+                                        trust_remote_code=False, local_files_only=True)
 
     def documents(self, texts):
         # 向量归一化后，两个向量的点积就等于余弦相似度。
@@ -128,24 +133,54 @@ class LinguaCompressor:
     def __init__(self, config):
         from llmlingua import PromptCompressor
         self.config = config
+        self.source = resolve_model_files(config['model'], config.get('revision'))
         self.model = PromptCompressor(
-            model_name=config['model'], use_llmlingua2=True,
+            model_name=self.source['snapshot_path'], use_llmlingua2=True,
             device_map=config.get('device', 'cpu'),
-            model_config={'revision': config.get('revision', 'main')},
+            model_config={'local_files_only': True, 'trust_remote_code': False},
         )
 
     def compress(self, context, rate):
         """rate 是期望保留的比例；同时取回词标签，供失败分析使用。"""
-        result = self.model.compress_prompt(
-            context=[context], rate=rate,
+        return self.compress_blocks([context], rate)
+
+    def compress_blocks(self, contexts, rate):
+        """官方多 context 接口；基线只传一个整篇 context，分段仅用于耗时对照。"""
+        profile = {'source_context_count': len(contexts), 'forward_calls': 0,
+                   'forward_seconds': 0.0, 'forward_batches': []}
+        # 只测量，不替换模型输出；每次压缩都保存真实前向批次形状。
+        def before(module, args, kwargs):
+            profile['_start'] = time.perf_counter()
+            ids = kwargs.get('input_ids')
+            if ids is not None:
+                profile['forward_batches'].append(list(ids.shape))
+        def after(module, args, output):
+            profile['forward_calls'] += 1
+            profile['forward_seconds'] += time.perf_counter() - profile.pop('_start')
+        model = self.model.model
+        pre = model.register_forward_pre_hook(before, with_kwargs=True)
+        post = model.register_forward_hook(after)
+        start = time.perf_counter()
+        try:
+            result = self.model.compress_prompt(
+            context=contexts, rate=rate,
             use_context_level_filter=False, use_token_level_filter=True,
             force_tokens=self.config.get('force_tokens', []),
             force_reserve_digit=False, drop_consecutive=False,
             return_word_label=True,
-        )
+            )
+        finally:
+            pre.remove()
+            post.remove()
+        profile['total_seconds'] = time.perf_counter() - start
+        profile['non_forward_seconds'] = profile['total_seconds'] - profile['forward_seconds']
+        import torch
+        profile['torch_threads'] = torch.get_num_threads()
         # 内部 token 数作为诊断记录，最终预算由外部问答模型分词器判断。
         return {
             'text': result['compressed_prompt'],
+            'texts': result['compressed_prompt_list'],
+            'profile': profile,
             'word_labels': result.get('fn_labeled_original_prompt'),
             'internal_origin_tokens': result.get('origin_tokens'),
             'internal_compressed_tokens': result.get('compressed_tokens'),
@@ -171,7 +206,7 @@ class MockReader:
     """固定返回占位文字，避免把模拟运行误当作真实问答成绩。"""
     def generate(self, messages):
         # 不读取参考答案，也不尝试模拟模型的正确率。
-        return {'answer': 'MOCK_OUTPUT', 'usage': {}, 'finish_reason': 'mock', 'model': 'mock'}
+        return {'answer': json.dumps({'answer': 'MOCK_OUTPUT', 'evidence_ids': []}), 'usage': {}, 'finish_reason': 'mock', 'model': 'mock'}
 
 
 class MockEncoder:
@@ -194,3 +229,9 @@ class MockCompressor:
         count = max(1, int(len(words) * rate))
         keep = {min(len(words) - 1, int(i * len(words) / count)) for i in range(count)}
         return {'text': ' '.join(w for i, w in enumerate(words) if i in keep), 'word_labels': [{'word': w, 'keep': i in keep} for i, w in enumerate(words)]}
+
+    def compress_blocks(self, contexts, rate):
+        results = [self.compress(text, rate) for text in contexts]
+        return {'texts': [r['text'] for r in results],
+                'text': '\n\n'.join(r['text'] for r in results),
+                'word_labels': [r['word_labels'] for r in results]}

@@ -12,6 +12,6 @@ class BudgetError(ValueError):
 
 class Baseline(Protocol):
     """说明三个基线都应提供哪些参数，方便 run.py 用相同方式调用。"""
-    def select(self, document_id: str, context: str, question: str, budget: int) -> dict:
+    def select(self, document_id: str, context: str, question: str, budget: int, paragraphs=None) -> dict:
         """返回含 text 的字典；question 可以不用，但参考答案不能传入。"""
         ...

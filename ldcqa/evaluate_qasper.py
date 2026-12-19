@@ -50,6 +50,7 @@ def evaluate_group(group, gold_data, module, source, text_evidence_only=False):
     predictions = {}
     details = []
     valid_count = 0
+    evidence_rows = 0
     for row in rows:
         qid = row['id']
         if qid not in wanted or qid in predictions:
@@ -61,11 +62,15 @@ def evaluate_group(group, gold_data, module, source, text_evidence_only=False):
             raise ValueError('Predicted answer must be a string')
         state = response_status(row) if row['status'] == 'ok' else row['status']
         valid_count += int(state == 'ok')
-        # 当前没有预测证据。空列表仅用于满足官方函数接口，不使用参考证据代填。
-        predictions[qid] = {'answer': answer, 'evidence': []}
+        evidence = row.get('predicted_evidence', [])
+        if not isinstance(evidence, list) or not all(isinstance(p, str) for p in evidence):
+            raise ValueError('Predicted evidence must contain original paragraph strings')
+        evidence_rows += int(row.get('evidence_output_version') == 'paragraph-ids-v1')
+        predictions[qid] = {'answer': answer, 'evidence': evidence}
         candidates = [(module.token_f1_score(answer, ref['answer']), ref['type']) for ref in references[qid]]
         best_f1, best_type = max(candidates, key=lambda x: x[0])
         details.append({'id': qid, 'status': state, 'official_answer_f1': best_f1,
+                        'official_evidence_f1': max(module.paragraph_f1_score(evidence, ref['evidence']) for ref in references[qid]) if row.get('evidence_output_version') else None,
                         'official_best_reference_type': best_type,
                         'reference_types': sorted({ref['type'] for ref in references[qid]}),
                         'generic_token_f1': row.get('scores', {}).get('token_f1')})
@@ -76,7 +81,7 @@ def evaluate_group(group, gold_data, module, source, text_evidence_only=False):
     write_json(target / 'gold_subset.json', subset)
     with (target / 'predictions.jsonl').open('w', encoding='utf-8') as stream:
         for qid, value in predictions.items():
-            stream.write(json.dumps({'question_id': qid, 'predicted_answer': value['answer'], 'predicted_evidence': []}, ensure_ascii=False) + '\n')
+            stream.write(json.dumps({'question_id': qid, 'predicted_answer': value['answer'], 'predicted_evidence': value['evidence']}, ensure_ascii=False) + '\n')
     write_json(target / 'per_question.json', details)
     report = {'evaluator': 'Qasper official v0.3', 'evaluator_sha256': source['script_sha256'],
               'evaluated_question_count': len(ids), 'prediction_count': len(predictions),
@@ -84,9 +89,14 @@ def evaluate_group(group, gold_data, module, source, text_evidence_only=False):
               'answer_f1': result['Answer F1'], 'answer_f1_by_type': result['Answer F1 by type'],
               'best_reference_type_counts': dict(Counter(item['official_best_reference_type'] for item in details)),
               'answer_type_assignment': 'Official evaluator uses the type of the highest-F1 reference; ties follow original annotation order.',
-              'evidence_evaluation': 'not_available: no evidence predictions; empty lists are format placeholders only',
+              'evidence_evaluation': 'official paragraph F1' if evidence_rows else 'not_available: legacy answer-only predictions',
+              'evidence_output_rows': evidence_rows,
               'scope': 'Recorded evaluated subset; all predictions, including incomplete or empty answers, are scored. Missing predictions score zero.',
               'text_evidence_only': text_evidence_only}
+    if evidence_rows:
+        if evidence_rows != len(rows):
+            raise ValueError('Cannot mix legacy answer-only results with evidence-output results')
+        report['evidence_f1'] = result['Evidence F1']
     write_json(target / 'metrics.json', report)
     return report
 

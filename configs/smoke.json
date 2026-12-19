@@ -19,7 +19,7 @@
   },
   "rag": {
     "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
-    "revision": "main",
+    "revision": "e58a8f756156a1293d763f17e3aae643474e9b8a",
     "query_prefix": "Represent this sentence for searching relevant passages: ",
     "chunk_tokens": 16,
     "batch_size": 16,
@@ -27,10 +27,10 @@
   },
   "compression": {
     "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
-    "revision": "main",
+    "revision": "ebaba9b0e874dadd3003ffcff828e4397e568089",
     "device": "cpu",
     "force_tokens": [],
     "max_attempts": 4,
-    "min_budget_fraction": 0.9
+    "budget_safety_factor": 0.95
   }
 }

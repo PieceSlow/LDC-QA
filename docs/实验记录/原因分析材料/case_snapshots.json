@@ -1,0 +1,1513 @@
+[
+  {
+    "question_id": "58ee0cbf1d8e3711c617b1cd3d7aca8620e26187",
+    "document_id": "1910.03634",
+    "question": "What limitations do the authors demnostrate of their model?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+        ],
+        "highlighted_evidence": [
+          "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+        ],
+        "highlighted_evidence": [
+          "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0028",
+        "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "Without an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer—for example, “Starry Night” received a low average content score—when the style-transfer dataset lacks similar words in its training sentences; expanding the style-transfer dataset could help.",
+        "status": "ok",
+        "answer_f1": 0.4848484848484848,
+        "predicted_evidence_ids": [
+          "P0028"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\9f45b93739f5a41334f1300ec516d8c37f4e6d4e686a40580e3caa8e6fa42860.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "Low content score for \"Starry Night\"; the style-transfer dataset contains similar words; the dataset should be expanded; and better representation is needed.",
+        "status": "ok",
+        "answer_f1": 0.28,
+        "predicted_evidence_ids": [
+          "P0028"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\c27bc68cf1c21a3a666871fe1399029bb715f3d1cf996f6cb5094521ccaee53e.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "end-to-end dataset English poem work Shakespeare style transfer Figure \"Starry Night low content score transfer dataset similar words expand dataset better representation "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "The approach is not end-to-end; the generated English poem may not work well with Shakespeare style transfer (e.g., low content score for “Starry Night”) when the style-transfer training set lacks similar words, and BLEU scores decrease as source sentence length increases.",
+        "status": "ok",
+        "answer_f1": 0.5294117647058824,
+        "predicted_evidence_ids": [
+          "P0028",
+          "P0024"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\734ebf3e713885b4075eaf22553662321e681a77c55393801519d8b6a5954ece.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "not end-to-end dataset, generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with low average content score. This happens when style transfer dataset not have similar words in training set of sentences. solution to expand style transfer dataset, for better representation of poem data. "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "Because there is no end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer (e.g., “Starry Night” had a low average content score), particularly when the style-transfer dataset lacks similar words in its training sentences; BLEU scores also decrease as source sentence length increases.",
+        "status": "ok",
+        "answer_f1": 0.5066666666666666,
+        "predicted_evidence_ids": [
+          "P0024",
+          "P0028"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\8312d38362248320081df4a1c5c9a109d20b6c271eede5a1fd848f2bf12cc6a9.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score. This happens when the style transfer dataset does not have similar words in the training set of sentences. A solution would be to expand the style transfer dataset, for a better representation of the poem data. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "The generated English poem may not work well with Shakespeare style transfer when the style transfer training set lacks similar words, resulting in a low average content score.",
+        "status": "ok",
+        "answer_f1": 0.5818181818181818,
+        "predicted_evidence_ids": [
+          "P0028"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\78361ea02cbde69e65891b63390af6d491d240efb3f8c6ec7ec46f34ba3484d6.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score.\nThis happens when the style transfer dataset does not have similar words in the training set of sentences.\nA solution would be to expand the style transfer dataset, for a better representation of the poem data."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "The generated English poem may not transfer well to Shakespeare style when the style-transfer training data lack similar words, producing low content scores (e.g., for “Starry Night”); BLEU scores also decrease as source sentence length increases.",
+        "status": "ok",
+        "answer_f1": 0.40625,
+        "predicted_evidence_ids": [
+          "P0028",
+          "P0024"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\6074681ec8429e5711d87d92e14e170c77ea53cc05297e9d13223bcb456089fb.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score.\nThis happens when the style transfer dataset does not have similar words in the training set of sentences.\nA solution would be to expand the style transfer dataset, for a better representation of the poem data."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "The generated English poem may not work well with Shakespeare style transfer when the style transfer dataset lacks similar words in its training sentences, producing a low content score; expanding the style transfer dataset is suggested.",
+        "status": "ok",
+        "answer_f1": 0.5161290322580646,
+        "predicted_evidence_ids": [
+          "P0028"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\ba70999ca6d263d31f59c53f4f12c00320ad45c79b728c28acbf935cf32108b6.json",
+        "visible_blocks": [
+          {
+            "id": "P0028",
+            "text": "Since we do not have an end-to-end dataset, the generated English poem may not work well with Shakespeare style transfer as shown in Figure FIGREF12 for \"Starry Night\" with a low average content score.\nThis happens when the style transfer dataset does not have similar words in the training set of sentences.\nA solution would be to expand the style transfer dataset, for a better representation of the poem data."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "33554065284110859a8ea3ca7346474ab2cab100",
+    "document_id": "1911.01371",
+    "question": "How large is the Twitter dataset?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "1,873 Twitter conversation threads, roughly 14k tweets"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted. A conversation in the dataset consists of at least 4 tweets. Even though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+        ],
+        "highlighted_evidence": [
+          "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "1,873 Twitter conversation threads, roughly 14k tweets"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted. A conversation in the dataset consists of at least 4 tweets. Even though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+        ],
+        "highlighted_evidence": [
+          "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0040",
+        "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted. A conversation in the dataset consists of at least 4 tweets. Even though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\ff8daad0712aef53f02255824271417cddf1809b56700e1e9be991c461b3a08a.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted. A conversation in the dataset consists of at least 4 tweets. Even though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "1,873 threads",
+        "status": "ok",
+        "answer_f1": 0.4444444444444445,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\5a180df0ed477c1a00d6a6abb3d4f7b75b42f11ee537a18fbd73e1f417c9bd6e.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "downloaded 1,873 threads 4 less therapeutic conversations "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "1,873 threads and 14k tweets, with about 4 tweets per conversation.",
+        "status": "ok",
+        "answer_f1": 0.5555555555555556,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\7936423c67e03dace458419b4a48fb6f09257ebba27ac18ef99052992bb3cc3d.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "downloaded 1,873 threads 14k tweets conversation 4 tweets Twitter less therapeutic conversations-line support forums "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\10daf983df7e1269402a7303a6204ae1315b4dd46abe91cbd95e0a6fe24222d2.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from publicly available resource previously pre-processed conversation threads extracted. conversation dataset consists of at least 4 tweets. BIBREF23 Twitter applicable to public health research, expectation contains less therapeutic conversations to specialized on-line support forums. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\176fe22da2b824efbf225f9baeea70b393a7f0222da45829cae54bbf78ded91d.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted.\nA conversation in the dataset consists of at least 4 tweets.\nEven though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\a75b0683a16c122e7fbc9131fb18c64579867d09756af666660abb5d940c72ec.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted.\nA conversation in the dataset consists of at least 4 tweets.\nEven though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0040"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\1117eb32d0d461de533d52dc9348ec4b71a283baaed1b72254e3fa5fe2d05046.json",
+        "visible_blocks": [
+          {
+            "id": "P0040",
+            "text": "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets, from a publicly available resource that were previously pre-processed and have conversation threads extracted.\nA conversation in the dataset consists of at least 4 tweets.\nEven though, according to BIBREF23, Twitter is broadly applicable to public health research, our expectation is that it contains less therapeutic conversations in comparison to specialized on-line support forums."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "6bbbb9933aab97ce2342200447c6322527427061",
+    "document_id": "1912.03804",
+    "question": "How id Depechemood trained?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": null,
+        "free_form_answer": "By multiplying crowd-annotated document-emotion matrix with emotion-word matrix. ",
+        "evidence": [
+          "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section."
+        ],
+        "highlighted_evidence": [
+          "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. "
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "researchers asked subjects to report their emotions after reading each article",
+          "multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words",
+          "Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section."
+        ],
+        "highlighted_evidence": [
+          "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0045",
+        "text": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section."
+      },
+      {
+        "id": "P0053",
+        "text": "We rely on Depechemood dictionaries to analyze emotions in both corpora. These dictionaries are freely available and come in multiple arrangements. We used a version that includes words with their part of speech (POS) tags. Only words that exist in the Depechemood dictionary with the same POS tag are considered for our analysis. We aggregated the score for each word and normalized each article by emotions. To better compare the result, we added a baseline of 100 random articles from a Reuters news dataset as a non-religious general resource which is available in an NLTK python library. Figure FIGREF22 shows the aggregated score for different feelings in our corpora."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "Depechemood is a lexicon-based method built from crowd-annotated news: about 23.5K documents averaging 500 words from rappler.com, with subjects reporting their emotions after reading each article; the document-emotion and word-document matrices were multiplied to derive an emotion-word matrix.",
+        "status": "ok",
+        "answer_f1": 0.4197530864197531,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\28a1c9f55ed865827ca11b6b29fc6d34f43a7e2e7c8684b77cc9c0ce441d78b9.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section."
+          },
+          {
+            "id": "P0053",
+            "text": "We rely on Depechemood dictionaries to analyze emotions in both corpora. These dictionaries are freely available and come in multiple arrangements. We used a version that includes words with their part of speech (POS) tags. Only words that exist in the Depechemood dictionary with the same POS tag are considered for our analysis. We aggregated the score for each word and normalized each article by emotions. To better compare the result, we added a baseline of 100 random articles from a Reuters news dataset as a non-religious general resource which is available in an NLTK python library. Figure FIGREF22 shows the aggregated score for different feelings in our corpora."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "A Depechemood dictionary was aggregated and normalized using emotions from 100 Reuters articles.",
+        "status": "ok",
+        "answer_f1": 0.10344827586206896,
+        "predicted_evidence_ids": [
+          "P0053"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\00a9a54f95bd280b6ebe3ec2e373a528608276ef7c01175282fd7439f409c742.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "emotion detection crowd news emotions categories categories AFRAID AMUSED ANGRY ANNOYED HAPPY INSPIRED SAD dictionaries "
+          },
+          {
+            "id": "P0053",
+            "text": "Depechemood dictionariesDepechemood dictionary aggregated normalized emotions 100 articles Reuters dataset "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "Using crowd-annotated news (23.5K documents, 500 words).",
+        "status": "ok",
+        "answer_f1": 0.13333333333333333,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\2259c5c4119579baacb3c1ac3c5102bf58e0aed69f9cd87c93bf2056c10bf573.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "lexicon-based emotion detection method from crowd-annotated news 23.5K documents 500 words rappler researchers report emotions after article multiplied document-emotion matrix word-document matrix emotion-word matrix emotion categories match Plutchik provide sense feeling after categories Depechemood AFRAID AMUSED ANGRY ANNOYED DON'T CARE HAPPY INSPIRED SAD creates dictionaries words scores 0 1 categories present finding result section "
+          },
+          {
+            "id": "P0053",
+            "text": "Depechemood dictionaries analyze emotions freely available multiple used version words part speech) tagswords Depechemood dictionary POS tag considered analysis aggregated score normalized article by emotions added 100 random articles Reuters news dataset non-religious NLTK python library Figure score feelings "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "Depechemood is a lexicon-based method derived from crowd-annotated news: using 23.5K documents from rappler.com, subjects reported their emotions after reading each article, and researchers multiplied the document-emotion matrix and word-document matrix to derive an emotion-word matrix.",
+        "status": "ok",
+        "answer_f1": 0.5063291139240507,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\487984582481390216d0686e95239cf52e26f43d2233294d05fe7011d612b321.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "Depechemood is lexicon-based emotion detection method from crowd-annotated news BIBREF24. Drawing on 23.5K documents with average 500 words per document from rappler.com researchers asked subjects to report emotions after reading each article multiplied document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. emotion categories present not exactly match emotions from Plutchik wheel categories. still provide good sense of general feeling of individual after reading article. emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood creates dictionaries of words each word has scores between 0 and 1 for all these 8 emotion categories. present our finding using this approach in result section. "
+          },
+          {
+            "id": "P0053",
+            "text": "rely on Depechemood dictionaries to analyze emotions in both corpora. dictionaries freely available come in multiple arrangements. used version includes words with part of speech (POS) tags.words in Depechemood dictionary with same POS tag considered for analysis. aggregated score for each word normalized each article by emotions. To compare result added baseline of 100 random articles from Reuters news dataset as non-religious general resource available in NLTK python library. Figure FIGREF22 shows aggregated score for different feelings in corpora. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "It is gathered from crowd-annotated news: about 23.5K documents from rappler.com, with subjects reporting their emotions after reading each article; the document-emotion matrix and word-document matrix are multiplied to derive an emotion-word matrix and word-score dictionaries.",
+        "status": "ok",
+        "answer_f1": 0.475,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\b277ea530e54d4ffeba8539661339bf5e95ed2f7dcd2086a325624c38f32899e.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24.\nDrawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article.\nThey then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words."
+          },
+          {
+            "id": "P0045",
+            "text": "Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories.\nWe present our finding using this approach in the result section."
+          },
+          {
+            "id": "P0053",
+            "text": "We rely on Depechemood dictionaries to analyze emotions in both corpora.\nThese dictionaries are freely available and come in multiple arrangements.\nWe used a version that includes words with their part of speech (POS) tags.\nOnly words that exist in the Depechemood dictionary with the same POS tag are considered for our analysis.\nWe aggregated the score for each word and normalized each article by emotions."
+          },
+          {
+            "id": "P0045",
+            "text": "Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories.\nHowever, they still provide a good sense of the general feeling of an individual after reading an article.\nThe emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "Depechemood was gathered from crowd-annotated news: about 23.5K documents (average 500 words) from rappler.com, where subjects reported their emotions after reading each article; researchers then multiplied the document-emotion and word-document matrices to derive an emotion-word matrix and build dictionaries with 0–1 scores for eight emotion categories.",
+        "status": "ok",
+        "answer_f1": 0.5555555555555556,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\a620ebd8a6b916df1cb2325d5550f999b4918450c2a5e9e03070fed361dad4e4.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24.\nDrawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article.\nThey then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words."
+          },
+          {
+            "id": "P0045",
+            "text": "Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories.\nWe present our finding using this approach in the result section."
+          },
+          {
+            "id": "P0053",
+            "text": "We rely on Depechemood dictionaries to analyze emotions in both corpora.\nThese dictionaries are freely available and come in multiple arrangements.\nWe used a version that includes words with their part of speech (POS) tags.\nOnly words that exist in the Depechemood dictionary with the same POS tag are considered for our analysis.\nWe aggregated the score for each word and normalized each article by emotions."
+          },
+          {
+            "id": "P0045",
+            "text": "Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories.\nHowever, they still provide a good sense of the general feeling of an individual after reading an article.\nThe emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "It was gathered from crowd-annotated news: about 23.5K documents from rappler.com were read by subjects who reported their emotions, and the document-emotion and word-document matrices were multiplied to derive an emotion-word matrix.",
+        "status": "ok",
+        "answer_f1": 0.31578947368421056,
+        "predicted_evidence_ids": [
+          "P0045"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\6666cb22a588d810bfdd28086143449fe14fad3cd9c424536f16209ec70b7b8e.json",
+        "visible_blocks": [
+          {
+            "id": "P0045",
+            "text": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24.\nDrawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article.\nThey then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words."
+          },
+          {
+            "id": "P0045",
+            "text": "Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories.\nWe present our finding using this approach in the result section."
+          },
+          {
+            "id": "P0053",
+            "text": "We rely on Depechemood dictionaries to analyze emotions in both corpora.\nThese dictionaries are freely available and come in multiple arrangements.\nWe used a version that includes words with their part of speech (POS) tags.\nOnly words that exist in the Depechemood dictionary with the same POS tag are considered for our analysis.\nWe aggregated the score for each word and normalized each article by emotions."
+          },
+          {
+            "id": "P0045",
+            "text": "Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories.\nHowever, they still provide a good sense of the general feeling of an individual after reading an article.\nThe emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "b06512c17d99f9339ffdab12cedbc63501ff527e",
+    "document_id": "1811.00147",
+    "question": "Is fine-tuning required to incorporate these embeddings into existing models?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": false,
+        "free_form_answer": "",
+        "evidence": [
+          "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs. The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings. In our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+        ],
+        "highlighted_evidence": [
+          "The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": false,
+        "free_form_answer": "",
+        "evidence": [
+          "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs. The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings. In our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+        ],
+        "highlighted_evidence": [
+          "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs. The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings. In our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0039",
+        "text": "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs. The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings. In our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0006",
+          "P0039"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\6a3b6d45222e475b54d06a1b3f1f25e42923d3ada69446ce1c9cad674e4a3471.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs. The only requirement is that the model accepts as input, an embedding layer (for entities and relations). If a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement. We just initialize the corresponding embedding layer with Dolores embeddings. In our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\c9a3d659d453de19f3049e88c3bc27d89f47dbc4eae8f1a32596f6d4e1fb587f.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "models models embedding initializemodels Dolores "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\69c1e4da668bf5022a4a666d697b539adcde48becff216393f95e9e1cf477cf9.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "new predictive models incorporate existing models model embedding layer Dolores embeddings replacement initialize layer Doloresmodels incorporating Dolores "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0039",
+          "P0065"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\5f386e130cb1af48371d21fcea78ae6db5386e835a86121ee7d6f047f5e29b6c.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "embeddings features for new predictive models easy to incorporate Dolores embeddings into existing predictive models requirement model accepts input embedding layer entities If model use Dolores embeddings as drop-in replacement initialize corresponding embedding layer with Dolores embeddingsevaluation improve models incorporating Dolores drop-in replacement to original embedding layer "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0039"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\eca2bac06bf74d538a90644868ef2a908959dc27fd4cb6f1d52e0b0de5c69165.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs.\nThe only requirement is that the model accepts as input, an embedding layer (for entities and relations).\nIf a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement."
+          },
+          {
+            "id": "P0039",
+            "text": "We just initialize the corresponding embedding layer with Dolores embeddings.\nIn our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0039"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\11621b392691091e2d8d44c0bd08cd8dcb3f98b0acede65eaefce4f59368ee52.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs.\nThe only requirement is that the model accepts as input, an embedding layer (for entities and relations).\nIf a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement."
+          },
+          {
+            "id": "P0039",
+            "text": "We just initialize the corresponding embedding layer with Dolores embeddings.\nIn our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0039",
+          "P0006"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\e263c7491f216610a8881acce26927be6562a16543f02ed7a321dca3f53775f2.json",
+        "visible_blocks": [
+          {
+            "id": "P0039",
+            "text": "While it is obvious that our embeddings can be used as features for new predictive models, it is also very easy to incorporate our learned Dolores embeddings into existing predictive models on knowledge graphs.\nThe only requirement is that the model accepts as input, an embedding layer (for entities and relations).\nIf a model fulfills this requirement (which a large number of neural models on knowledge graphs do), we can just use Dolores embeddings as a drop-in replacement."
+          },
+          {
+            "id": "P0039",
+            "text": "We just initialize the corresponding embedding layer with Dolores embeddings.\nIn our evaluation below, we show how to improve several state-of-the-art models on various tasks simply by incorporating Dolores as a drop-in replacement to the original embedding layer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "111afb77cfbf4c98e0458606378fa63a0e965e36",
+    "document_id": "1603.01514",
+    "question": "Overall, does having parallel data improve semantic role induction across multiple languages?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": false,
+        "free_form_answer": "",
+        "evidence": [
+          "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora. The crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models. Because this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately. We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset. Increasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English. Adding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language. This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+        ],
+        "highlighted_evidence": [
+          "Adding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language. This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": false,
+        "free_form_answer": "",
+        "evidence": [
+          "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora. The crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models. Because this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately. We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset. Increasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English. Adding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language. This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+        ],
+        "highlighted_evidence": [
+          "This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0066",
+        "text": "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora. The crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models. Because this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately. We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset. Increasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English. Adding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language. This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0001",
+          "P0049",
+          "P0053",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\7b87247d7802d6cfb491b11f5b7cd51e18baf902a58c397c5a520c0f003a755c.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora. The crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models. Because this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately. We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset. Increasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English. Adding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language. This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned. Further analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0049",
+          "P0050",
+          "P0051",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\f7ad490abfe83c2d96e3d71eac36024213e4afa83f0c86b59fa2afc752482a52.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "Bayesian model crosslingual variables estimates monolingual monolingual improves German English alignments improvements "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0049",
+          "P0050",
+          "P0053",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\32dd0da660c4ce4d5885c9b27ae0981c2304f913e99440ea2874698128477d5d.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "propose Bayesian model role induction crosslingual variables alignments corpora correlations languages regularize parameter estimates training scenarios inference procedure monolingual large unlabeled dataset bilingual annotations small labeled dataset monolingual unlabeled data improves German not English Adding word alignments sentences small improvements difficulty assumptions annotating small data gains unlabeled dataset "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0050",
+          "P0053",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\6f74853bb3a5aabf0ed890996bbaef8a4a69600689b2dba2135f2607bd9529cd.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "propose Bayesian model semantic role induction (SRI) uses crosslingual latent variables capture role alignments in parallel corpora crosslingual variables capture correlations between roles different languages regularize parameter estimates monolingual models joint Bayesian model of multilingual SRI apply same model to variety training scenarios changing inference procedure evaluate monolingual SRI with large unlabeled dataset bilingual SRI parallel corpus annotations for source language small labeled dataset Increasing monolingual unlabeled data improves SRI in German not English Adding word alignments in parallel sentences results in small significant improvements even if labeled data available in source language difficulty usefulness of parallel corpora for SRI due to current assumptions about role alignments small percentage of roles aligned annotating small amounts data outperform performance gains adding large unlabeled dataset adding parallel corpora "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0053"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\a84a6e84ff0053c560403e7bbff48c91c2d4c104b61f81a10bc58c79969d13d9.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora.\nThe crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models.\nBecause this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately."
+          },
+          {
+            "id": "P0066",
+            "text": "This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned.\nFurther analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "yes",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [
+          "P0001",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\9215a7f972090f1df2409e87daf3134b29f2ea59b6be700cf7846778890b0aff.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora.\nThe crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models.\nBecause this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately."
+          },
+          {
+            "id": "P0066",
+            "text": "This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned.\nFurther analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+          },
+          {
+            "id": "P0066",
+            "text": "We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset.\nIncreasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English.\nAdding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "no",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0001",
+          "P0051",
+          "P0066"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\dd82ffc04632454bea7a81a6ae15f323a779a1e480645fbc3e13b21b12b79ac1.json",
+        "visible_blocks": [
+          {
+            "id": "P0066",
+            "text": "We propose a Bayesian model of semantic role induction (SRI) that uses crosslingual latent variables to capture role alignments in parallel corpora.\nThe crosslingual latent variables capture correlations between roles in different languages, and regularize the parameter estimates of the monolingual models.\nBecause this is a joint Bayesian model of multilingual SRI, we can apply the same model to a variety of training scenarios just by changing the inference procedure appropriately."
+          },
+          {
+            "id": "P0066",
+            "text": "This difficulty in showing the usefulness of parallel corpora for SRI may be due to the current assumptions about role alignments, which mean that only a small percentage of roles are aligned.\nFurther analyses reveals that annotating small amounts of data can easily outperform the performance gains obtained by adding large unlabeled dataset as well as adding parallel corpora."
+          },
+          {
+            "id": "P0066",
+            "text": "We evaluate monolingual SRI with a large unlabeled dataset, bilingual SRI with a parallel corpus, bilingual SRI with annotations available for the source language, and monolingual SRI with a small labeled dataset.\nIncreasing the amount of monolingual unlabeled data significantly improves SRI in German but not in English.\nAdding word alignments in parallel sentences results in small, non significant improvements, even if there is some labeled data available in the source language."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "6b6d498546f856ac20958f666fc3fd55811347e2",
+    "document_id": "1907.09369",
+    "question": "What are the hyperparameters of the bi-GRU?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [],
+        "yes_no": null,
+        "free_form_answer": "They use the embedding layer with a size 35 and embedding dimension of 300. They use a dense layer with 70 units and a dropout layer with a rate of 50%.",
+        "evidence": [
+          "Minimal pre-processing was done by converting text to lower case, removing the hashtags at the end of tweets and separating each punctuation from the connected token (e.g., awesome!! INLINEFORM0 awesome !!) and replacing comma and new-line characters with white space. The text, then, was tokenized using TensorFlow-Keras tokenizer. Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise. Seven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer. The architecture of the model can be seen in Figure FIGREF6 . For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0. For each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set. As mentioned before we used the two embedding models, ConceptNet Numberbatch and fastText as the two more modern pre-trained word vector spaces to see how changing the embedding layer can affect the performance. The result of comparison among different embeddings can be seen in Table TABREF10 . It can be seen that the best performance was divided between the two embedding models with minor performance variations.",
+          "FLOAT SELECTED: Figure 1: Bidirectional GRU architecture used in our experiment."
+        ],
+        "highlighted_evidence": [
+          "The architecture of the model can be seen in Figure FIGREF6 .",
+          "FLOAT SELECTED: Figure 1: Bidirectional GRU architecture used in our experiment."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0022",
+        "text": "Our architecture was designed to show that using a model that captures better information about the context and sequential nature of the text can outperform lexicon-based methods commonly used in the literature. As mentioned in the Introduction, Recurrent Neural Networks (RNNs) have been shown to perform well for the verity of tasks in NLP, especially classification tasks. And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+      },
+      {
+        "id": "P0023",
+        "text": "For building the emotion classifier, we have decided to use 7 binary classifiers-one for each emotion- each of which uses the same architecture for detecting a specific emotion. You can see the plot diagram of the model in Figure FIGREF6 . The first layer consists of an embedding lookup layer that will not change during training and will be used to convert each term to its corresponding embedding vector. In our experiments, we tried various word embedding models but saw little difference in their performance. Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions."
+      },
+      {
+        "id": "P0024",
+        "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets. The output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward. The goal is to create an intermediate representation for the tweets that capture the sequential nature of the data. For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two). Then a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole. These partial representations are then were concatenated to create out final hidden representation. For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting. The final layer is a sigmoid layer that generates the final output of the classifier returning the class probability."
+      },
+      {
+        "id": "P0026",
+        "text": "Minimal pre-processing was done by converting text to lower case, removing the hashtags at the end of tweets and separating each punctuation from the connected token (e.g., awesome!! INLINEFORM0 awesome !!) and replacing comma and new-line characters with white space. The text, then, was tokenized using TensorFlow-Keras tokenizer. Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise. Seven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer. The architecture of the model can be seen in Figure FIGREF6 . For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0. For each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set. As mentioned before we used the two embedding models, ConceptNet Numberbatch and fastText as the two more modern pre-trained word vector spaces to see how changing the embedding layer can affect the performance. The result of comparison among different embeddings can be seen in Table TABREF10 . It can be seen that the best performance was divided between the two embedding models with minor performance variations."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "The document does not specify the GRU hidden size; it reports embedding length 35, 300-dimensional embeddings, max/avg-pooling window 2, dense layer 70 nodes, dropout 50%, batch size 250, 20 epochs, Adam optimizer, and binary cross-entropy.",
+        "status": "ok",
+        "answer_f1": 0.3050847457627119,
+        "predicted_evidence_ids": [
+          "P0023",
+          "P0024",
+          "P0026"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\e3a06090d4960efe76d98b749b9d086061ce4b595ea0de01ddbde58a0b00a1ad.json",
+        "visible_blocks": [
+          {
+            "id": "P0022",
+            "text": "Our architecture was designed to show that using a model that captures better information about the context and sequential nature of the text can outperform lexicon-based methods commonly used in the literature. As mentioned in the Introduction, Recurrent Neural Networks (RNNs) have been shown to perform well for the verity of tasks in NLP, especially classification tasks. And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+          },
+          {
+            "id": "P0023",
+            "text": "For building the emotion classifier, we have decided to use 7 binary classifiers-one for each emotion- each of which uses the same architecture for detecting a specific emotion. You can see the plot diagram of the model in Figure FIGREF6 . The first layer consists of an embedding lookup layer that will not change during training and will be used to convert each term to its corresponding embedding vector. In our experiments, we tried various word embedding models but saw little difference in their performance. Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions."
+          },
+          {
+            "id": "P0024",
+            "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets. The output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward. The goal is to create an intermediate representation for the tweets that capture the sequential nature of the data. For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two). Then a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole. These partial representations are then were concatenated to create out final hidden representation. For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting. The final layer is a sigmoid layer that generates the final output of the classifier returning the class probability."
+          },
+          {
+            "id": "P0026",
+            "text": "Minimal pre-processing was done by converting text to lower case, removing the hashtags at the end of tweets and separating each punctuation from the connected token (e.g., awesome!! INLINEFORM0 awesome !!) and replacing comma and new-line characters with white space. The text, then, was tokenized using TensorFlow-Keras tokenizer. Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise. Seven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer. The architecture of the model can be seen in Figure FIGREF6 . For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0. For each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set. As mentioned before we used the two embedding models, ConceptNet Numberbatch and fastText as the two more modern pre-trained word vector spaces to see how changing the embedding layer can affect the performance. The result of comparison among different embeddings can be seen in Table TABREF10 . It can be seen that the best performance was divided between the two embedding models with minor performance variations."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "300-dimensional embeddings; sequence length 35 terms; bidirectional GRU; max- and average-pooling; dense layer with 70 nodes; 50% dropout; batch size 250; 20 epochs; cross-entropy loss",
+        "status": "ok",
+        "answer_f1": 0.35294117647058826,
+        "predicted_evidence_ids": [
+          "P0023",
+          "P0024",
+          "P0026"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\753be94deb76c0596f75e74269ff0d94a7eda59510a64bf6add9a838243b1c01.json",
+        "visible_blocks": [
+          {
+            "id": "P0022",
+            "text": "lexicon-based Recurrent Neural Networks NLP bidirectional RNN GRU"
+          },
+          {
+            "id": "P0023",
+            "text": "emotion classifier 7 binary classifiers architecture Figure first layer embedding lookup term embedding vector embedding models difference ConceptNet Numberbatch BIBREF35 fastText BIBREF36 300 dimensions "
+          },
+          {
+            "id": "P0024",
+            "text": "35 terms size embedding layer 35 added padding shorter tweets output bidirectional GRU layer intermediate representation max-pooling average-pooling layers max-pooling features average-pooling concatenated final representation dense classification layer 70 nodes dropout layer 50% over-fitting sigmoid "
+          },
+          {
+            "id": "P0026",
+            "text": "pre-processing text lower case hashtags punctuation white space text tokenized TensorFlow-Keras tokenizerN terms dictionary=100k joy sadness anger love thankfulness fear surprise Seven classifiers trained emotions batch size 250 20 epochs cross-entropy optimizer architecture Figure balanced dataset tweets 1 random sample 0 80% data training 10% validation 10% test embedding models ConceptNet Numberbatch fastText best performance minor variations "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "300-dimensional embeddings; maximum tweet length 35; global max-pooling/average-pooling with window size 2; dense layer with 70 nodes; dropout rate 50%; batch size 250; 20 epochs; Adam optimizer; binary cross-entropy objective.",
+        "status": "ok",
+        "answer_f1": 0.3571428571428571,
+        "predicted_evidence_ids": [
+          "P0023",
+          "P0024",
+          "P0026"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\9a456e731e786b48186abfa8ae555db054df6a3e3d81fbb1b623c5e64decd5d0.json",
+        "visible_blocks": [
+          {
+            "id": "P0022",
+            "text": "designed to show model captures better information about context sequential nature text outperform lexicon-based methods Recurrent Neural Networks (RNNs) perform well for tasks in NLP especially classification tasks goal to capture more information about context sequential nature text model based on bidirectional RNN bidirectional GRU network to analyze tweets"
+          },
+          {
+            "id": "P0023",
+            "text": "building emotion classifier 7 binary classifiers-one for each emotion same architecture detecting specific emotion plot diagram model in Figure FIGREF6  first layer embedding lookup layer change during training each term to embedding vector experiments tried various word embedding models little difference performance report results for best performance ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 300 dimensions "
+          },
+          {
+            "id": "P0024",
+            "text": "tweets more than 35 terms set size embedding layer to 35 added padding to shorter tweets output to bidirectional GRU layer entirety each tweet before passing output forward goal create intermediate representation for tweets sequential nature data next step concatenation of global max-pooling average-pooling layers window size two). max-pooling important features GRU output average-pooling considers all features representation text partial representations concatenated create final hidden representation classification output passed to dense classification layer with 70 nodes dropout layer rate 50% prevent over-fitting final layer sigmoid layer generates final output classifier returning class probability "
+          },
+          {
+            "id": "P0026",
+            "text": "pre-processing converting text to lower case removing hashtags end tweets separating punctuation from connected token replacing comma new-line characters with white space text tokenized using TensorFlow-Keras tokenizer.N terms selected added dictionary N=100k for higher count emotions joy sadness anger love N=50k thankfulness fear N=25k surprise Seven binary classifiers trained for seven emotions batch size 250 20 epochs binary cross-entropy objective function Adam optimizer architecture model Figure FIGREF6  training each classifier balanced dataset created all tweets target set class 1 random sample same size other classes class 0 each classifier 80% data randomly selected training set 10% validation set 10% test set used two embedding models ConceptNet Numberbatch fastText modern pre-trained word vector spaces changing embedding layer performance result comparison Table TABREF10  best performance divided between embedding models minor variations "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "Embedding dimension 35 with 300-dimensional pretrained embeddings; global max/average pooling with window size 2; dense layer of 70 nodes; dropout rate 50%; batch size 250; 20 epochs; Adam optimizer; binary cross-entropy loss.",
+        "status": "ok",
+        "answer_f1": 0.4482758620689655,
+        "predicted_evidence_ids": [
+          "P0023",
+          "P0024",
+          "P0026"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\23ba4382334e309876dd386e6e99f12e940c2f1b9b15fc7f2e55a2abfe773200.json",
+        "visible_blocks": [
+          {
+            "id": "P0022",
+            "text": "Our architecture was designed to show that using a model that captures better information about the context and sequential nature of the text can outperform lexicon-based methods commonly used in the literature. As mentioned in the Introduction, Recurrent Neural Networks (RNNs) have been shown to perform well for the verity of tasks in NLP, especially classification tasks. And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+          },
+          {
+            "id": "P0023",
+            "text": "For building the emotion classifier, we have decided to use 7 binary classifiers-one for each emotion- each of which uses the same architecture for detecting a specific emotion. You can see the plot diagram of the model in Figure FIGREF6 . The first layer consists of an embedding lookup layer that will not change during training and will be used to convert each term to its corresponding embedding vector. In our experiments, we tried various word embedding models but saw little difference in their performance. Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions. "
+          },
+          {
+            "id": "P0024",
+            "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets. The output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward. The goal is to create an intermediate representation for the tweets that capture the sequential nature of the data. For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two). Then a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole. These partial representations are then were concatenated to create out final hidden representation. For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting. The final layer is a sigmoid layer that generates the final output of the classifier returning the class probability. "
+          },
+          {
+            "id": "P0026",
+            "text": "Minimal pre-processing was done by converting text to lower case, removing the hashtags at the end of tweets and separating each punctuation from the connected token (e.g., awesome!! INLINEFORM0 awesome !!) and replacing comma and new-line characters with white space. The text, then, was tokenized using TensorFlow-Keras tokenizer.Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise. Seven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer. The architecture of the model can be seen in Figure FIGREF6 . For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0. For each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set. As mentioned before we used the two embedding models, ConceptNet Numberbatch and fastText as the two more modern pre-trained word vector spaces to see how changing the embedding layer can affect the performance. The result of comparison among different embeddings can be seen in Table TABREF10 . It can be seen that the best performance was divided between the two embedding models with minor performance variations. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\e73e2d5bab698a8b1d6df9c65157011a70b1ffa34b5265a3bb6183435cbb30be.json",
+        "visible_blocks": [
+          {
+            "id": "P0024",
+            "text": "For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two).\nThen a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole.\nThese partial representations are then were concatenated to create out final hidden representation."
+          },
+          {
+            "id": "P0024",
+            "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets.\nThe output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward.\nThe goal is to create an intermediate representation for the tweets that capture the sequential nature of the data."
+          },
+          {
+            "id": "P0026",
+            "text": "Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise.\nSeven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer.\nThe architecture of the model can be seen in Figure FIGREF6 ."
+          },
+          {
+            "id": "P0022",
+            "text": "And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+          },
+          {
+            "id": "P0024",
+            "text": "For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting.\nThe final layer is a sigmoid layer that generates the final output of the classifier returning the class probability."
+          },
+          {
+            "id": "P0023",
+            "text": "Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\043596a1ce9c6ab3d78510f342c020a4a6c24f493a313b036fa7089cc2e61078.json",
+        "visible_blocks": [
+          {
+            "id": "P0024",
+            "text": "For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two).\nThen a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole.\nThese partial representations are then were concatenated to create out final hidden representation."
+          },
+          {
+            "id": "P0024",
+            "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets.\nThe output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward.\nThe goal is to create an intermediate representation for the tweets that capture the sequential nature of the data."
+          },
+          {
+            "id": "P0026",
+            "text": "Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise.\nSeven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer.\nThe architecture of the model can be seen in Figure FIGREF6 ."
+          },
+          {
+            "id": "P0022",
+            "text": "And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+          },
+          {
+            "id": "P0024",
+            "text": "For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting.\nThe final layer is a sigmoid layer that generates the final output of the classifier returning the class probability."
+          },
+          {
+            "id": "P0023",
+            "text": "Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions."
+          },
+          {
+            "id": "P0023",
+            "text": "For building the emotion classifier, we have decided to use 7 binary classifiers-one for each emotion- each of which uses the same architecture for detecting a specific emotion.\nYou can see the plot diagram of the model in Figure FIGREF6 .\nThe first layer consists of an embedding lookup layer that will not change during training and will be used to convert each term to its corresponding embedding vector.\nIn our experiments, we tried various word embedding models but saw little difference in their performance."
+          },
+          {
+            "id": "P0026",
+            "text": "For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0.\nFor each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "answer_f1": 0,
+        "predicted_evidence_ids": [],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\fe63c430dc587d329f2e73ab1f123c526658f8a06bf4b5625e3ea2d8b32083ee.json",
+        "visible_blocks": [
+          {
+            "id": "P0024",
+            "text": "For the next step, we use a concatenation of global max-pooling and average-pooling layers (with a window size of two).\nThen a max-pooling was used to extract the most important features form the GRU output and an average-pooling layer was used to considers all features to create a representation for the text as a whole.\nThese partial representations are then were concatenated to create out final hidden representation."
+          },
+          {
+            "id": "P0024",
+            "text": "As none of our tweets had more than 35 terms, we set the size of the embedding layer to 35 and added padding to shorter tweets.\nThe output of this layer goes to a bidirectional GRU layer selected to capture the entirety of each tweet before passing its output forward.\nThe goal is to create an intermediate representation for the tweets that capture the sequential nature of the data."
+          },
+          {
+            "id": "P0026",
+            "text": "Top N terms were selected and added to our dictionary where N=100k for higher count emotions joy, sadness, anger, love and N=50k for thankfulness and fear and N=25k for surprise.\nSeven binary classifiers were trained for the seven emotions with a batch size of 250 and for 20 epochs with binary cross-entropy as the objective function and Adam optimizer.\nThe architecture of the model can be seen in Figure FIGREF6 ."
+          },
+          {
+            "id": "P0022",
+            "text": "And as our goal was to capture more information about the context and sequential nature of the text, we decided to use a model based on bidirectional RNN, specifically a bidirectional GRU network to analyze the tweets."
+          },
+          {
+            "id": "P0024",
+            "text": "For classification, the output of the concatenation is passed to a dense classification layer with 70 nodes along with a dropout layer with a rate of 50% to prevent over-fitting.\nThe final layer is a sigmoid layer that generates the final output of the classifier returning the class probability."
+          },
+          {
+            "id": "P0023",
+            "text": "Here we report the results for two which had the best performance among all, ConceptNet Numberbatch BIBREF35 and fastText BIBREF36 both had 300 dimensions."
+          },
+          {
+            "id": "P0023",
+            "text": "For building the emotion classifier, we have decided to use 7 binary classifiers-one for each emotion- each of which uses the same architecture for detecting a specific emotion.\nYou can see the plot diagram of the model in Figure FIGREF6 .\nThe first layer consists of an embedding lookup layer that will not change during training and will be used to convert each term to its corresponding embedding vector.\nIn our experiments, we tried various word embedding models but saw little difference in their performance."
+          },
+          {
+            "id": "P0026",
+            "text": "For training each classifier, a balanced dataset was created with selecting all tweets from the target set as class 1 and a random sample of the same size from other classes as class 0.\nFor each classifier, 80% of the data was randomly selected as the training set, and 10% for the validation set, and 10% as the test set."
+          },
+          {
+            "id": "P0026",
+            "text": "As mentioned before we used the two embedding models, ConceptNet Numberbatch and fastText as the two more modern pre-trained word vector spaces to see how changing the embedding layer can affect the performance.\nThe result of comparison among different embeddings can be seen in Table TABREF10 .\nIt can be seen that the best performance was divided between the two embedding models with minor performance variations."
+          },
+          {
+            "id": "P0022",
+            "text": "Our architecture was designed to show that using a model that captures better information about the context and sequential nature of the text can outperform lexicon-based methods commonly used in the literature.\nAs mentioned in the Introduction, Recurrent Neural Networks (RNNs) have been shown to perform well for the verity of tasks in NLP, especially classification tasks."
+          },
+          {
+            "id": "P0026",
+            "text": "Minimal pre-processing was done by converting text to lower case, removing the hashtags at the end of tweets and separating each punctuation from the connected token (e.g., awesome!!\nINLINEFORM0 awesome !!) and replacing comma and new-line characters with white space.\nThe text, then, was tokenized using TensorFlow-Keras tokenizer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "899ed05c460bf2aa0aa65101cad1986d4f622652",
+    "document_id": "2002.02070",
+    "question": "How big is dataset of car-speak language?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "$3,209$ reviews "
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms. We then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification. Finally, we need to train various classification models and evaluate them."
+        ],
+        "highlighted_evidence": [
+          "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "$3,209$ reviews about 553 different cars from 49 different car manufacturers"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms. We then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification. Finally, we need to train various classification models and evaluate them."
+        ],
+        "highlighted_evidence": [
+          "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms."
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0029",
+        "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms. We then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification. Finally, we need to train various classification models and evaluate them."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "3,209 reviews about 553 different cars from 49 manufacturers, with 10,867 retained words after filtering",
+        "status": "ok",
+        "answer_f1": 0.6923076923076923,
+        "predicted_evidence_ids": [
+          "P0029",
+          "P0031"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\a1d810744cf4006c8aa1dc33e1fb3d3eb70a3d7a78f602894738706d967e2a01.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms. We then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification. Finally, we need to train various classification models and evaluate them."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "3,209 reviews covering 553 cars from 49 manufacturers",
+        "status": "ok",
+        "answer_f1": 0.7368421052631579,
+        "predicted_evidence_ids": [
+          "P0029"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\dbf52894505bcb377ed6eff6fb07eb27042939b60462b70abb3f09eb6ad59a7e.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "data set contains $3,209$ reviews 553 cars 49 manufacturers filter data relevant terms weight each word relevant ideas train classification models evaluate "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "3,209 reviews covering 553 car models from 49 manufacturers; after filtering, 10,867 words remain.",
+        "status": "ok",
+        "answer_f1": 0.56,
+        "predicted_evidence_ids": [
+          "P0029",
+          "P0031"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\b036f13e5223889cb3692531f14a86d23160e3c99f7be2897756490b4a1a2eaa.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. to accomplish goal of translating and classifying car-speak need to filter data set only most relevant terms. to weight each word in each review, determine most relevant ideas in each document for classification., need to train various classification models and evaluate them. "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "3,209 reviews about 553 different cars from 49 different car manufacturers.",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0029"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\6bf34d21f5f818165319056ae8af4418f1dc7d847af37957e6fbcd237dc9cdb0.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers. In order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms. We then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification. Finally, we need to train various classification models and evaluate them. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "3,209 reviews about 553 different cars from 49 different car manufacturers",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0029"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\4a094a9619cefb759b946fe15cbef6f588e992bf24ae3216e4055460dfec5ca4.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers.\nIn order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms.\nWe then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification.\nFinally, we need to train various classification models and evaluate them."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "3,209 reviews about 553 different cars from 49 different car manufacturers",
+        "status": "ok",
+        "answer_f1": 1.0,
+        "predicted_evidence_ids": [
+          "P0029"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\eea603beb74d99077b4adf8116c49c947c78d4530d64e2f6d2f571e213b5299b.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers.\nIn order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms.\nWe then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification.\nFinally, we need to train various classification models and evaluate them."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "3,209 reviews about 553 different cars from 49 manufacturers.",
+        "status": "ok",
+        "answer_f1": 0.9,
+        "predicted_evidence_ids": [
+          "P0029"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\24ecca13e8c4adfa39f1ec4483cd863ee5ecce1008232dc59c3740f87ef53940.json",
+        "visible_blocks": [
+          {
+            "id": "P0029",
+            "text": "Our data set contains $3,209$ reviews about 553 different cars from 49 different car manufacturers.\nIn order to accomplish our goal of translating and classifying car-speak we need to filter our data set so that we only have the most relevant terms.\nWe then need to be able to weight each word in each review, so that we can determine the most relevant ideas in each document for the purpose of classification.\nFinally, we need to train various classification models and evaluate them."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question_id": "de3b1145cb4111ea2d4e113f816b537d052d9814",
+    "document_id": "1907.09369",
+    "question": "What baseline is used?",
+    "reference_annotations": [
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          " Wang et al. BIBREF21",
+          "paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions.",
+          "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets. Using these rules they extracted around 2.5M tweets. After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision. They did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!! INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols. They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags.",
+          "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+        ],
+        "highlighted_evidence": [
+          "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions.\n\nIn the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. ",
+          "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+        ]
+      },
+      {
+        "unanswerable": false,
+        "extractive_spans": [
+          "Wang et al. ",
+          "maximum entropy classifier with bag of words model"
+        ],
+        "yes_no": null,
+        "free_form_answer": "",
+        "evidence": [
+          "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets. Using these rules they extracted around 2.5M tweets. After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision. They did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!! INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols. They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags.",
+          "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+        ],
+        "highlighted_evidence": [
+          "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. ",
+          "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. "
+        ]
+      }
+    ],
+    "source_blocks": [
+      {
+        "id": "P0012",
+        "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions."
+      },
+      {
+        "id": "P0013",
+        "text": "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets. Using these rules they extracted around 2.5M tweets. After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision. They did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!! INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols. They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags."
+      },
+      {
+        "id": "P0014",
+        "text": "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+      }
+    ],
+    "methods": {
+      "full": {
+        "answer": "Two baselines: Wang et al.'s LIBLINEAR logistic-regression classifier using n-grams, LIWC and MPQA lexicons, WordNet-Affect, and POS tags; and Bostan and Klinger's maximum-entropy classifier with a bag-of-words model.",
+        "status": "ok",
+        "answer_f1": 0.2631578947368421,
+        "predicted_evidence_ids": [
+          "P0012",
+          "P0013",
+          "P0014",
+          "P0036"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\full\\artifacts\\5c32ec99a94bb5d8807edc4c53ad394eadf6a736e0d15fa8e22d4f8db3ca8036.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions."
+          },
+          {
+            "id": "P0013",
+            "text": "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets. Using these rules they extracted around 2.5M tweets. After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision. They did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!! INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols. They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags."
+          },
+          {
+            "id": "P0014",
+            "text": "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+          }
+        ]
+      },
+      "llmlingua2/tokens_1024": {
+        "answer": "BOW model maximum entropy classifier (BIBREF33)",
+        "status": "ok",
+        "answer_f1": 0.4705882352941177,
+        "predicted_evidence_ids": [
+          "P0036"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_1024\\artifacts\\e021a937d9e7aec73c18a473475ef31b4788a036cd5589dfdb6c0a97df88bb2f.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "CrowdFlower dataset "
+          },
+          {
+            "id": "P0013",
+            "text": "Wang downloaded 5M tweets 131 emotional hashtags sampled 400 tweets tweets quotations URLs tweets 5 terms emotional hashtags extracted 2.5M tweets hashtags classify tweets 95% precisionpre words lower-case replaced mentions with normalized expressions stripped hash symbols sub-sample two classifiers LIBLINEAR 12 feature sets best results logistic regression LIBLINEAR WordNet-Affect POS tags "
+          },
+          {
+            "id": "P0014",
+            "text": "results BIBREF33 maximum entropy classifier words model emotional datasets result CrowdFlower dataset "
+          }
+        ]
+      },
+      "llmlingua2/tokens_2048": {
+        "answer": "Bag-of-words (BOW) model with a maximum entropy classifier",
+        "status": "ok",
+        "answer_f1": 0.5555555555555556,
+        "predicted_evidence_ids": [
+          "P0036"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_2048\\artifacts\\3cbf2fb636faaee19ec391055a9844a11bf8a8d8e48c9088b355cc32114a3c44.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "compare approach to two other first uses same tweet data training second CrowdFlower dataset annotated for emotions "
+          },
+          {
+            "id": "P0013",
+            "text": "first Wang et al. BIBREF21 downloaded over 5M tweets included 131 emotional hashtags Parrott's three-level categorization emotions categories joy sadness anger love fear thankfulness surprise assess quality hashtags labels sampled 400 tweets randomly annotations hashtag labels heuristics increase quality labeling ignoring tweets with quotations URLs keeping tweets with 5 terms or more emotional hashtags at end rules extracted around 2.5M tweets sampling another 400 random tweets human annotation hashtags classify tweets with 95% precisionpre-processing words lower-case replaced user mentions with @user replaced letters/punctuation repeated more twice with same normalized informal expressions stripped hash symbols used sub-sample dataset best approaches for classification two classifiers (multinomial Naive Bayes and LIBLINEAR 12 feature sets best results using logistic regression branch for LIBLINEAR classifier feature set of n-gram(n=1,2), LIWC MPQA lexicons WordNet-Affect POS tags "
+          },
+          {
+            "id": "P0014",
+            "text": "reported results from paper by BIBREF33 used maximum entropy classifier with bag of words model to classify emotional datasets report part of result for CrowdFlower dataset mapped to seven labels "
+          }
+        ]
+      },
+      "llmlingua2/tokens_4096": {
+        "answer": "Wang et al. (LIBLINEAR with n-gram, LIWC/MPQA lexicons, WordNet-Affect, and POS tags) and Bostan and Klinger (maximum entropy classifier with bag-of-words)",
+        "status": "ok",
+        "answer_f1": 0.43749999999999994,
+        "predicted_evidence_ids": [
+          "P0012",
+          "P0013",
+          "P0014"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\llmlingua2\\tokens_4096\\artifacts\\42540c02bbf76ba996f945632a422bd6e898cc0f26f6142ec643b06acf1d803e.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions. "
+          },
+          {
+            "id": "P0013",
+            "text": "In the first one Wang et al. BIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise. To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets. Using these rules they extracted around 2.5M tweets. After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision.They did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!! INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols. They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags. "
+          },
+          {
+            "id": "P0014",
+            "text": "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets. Here we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels. "
+          }
+        ]
+      },
+      "rag/tokens_1024": {
+        "answer": "Two baselines: one trained on almost the same tweet data—using a LIBLINEAR logistic-regression classifier with n-gram (1,2), LIWC and MPQA lexicons, WordNet-Affect, and POS tags—and the CrowdFlower emotion-annotated dataset.",
+        "status": "ok",
+        "answer_f1": 0.10810810810810811,
+        "predicted_evidence_ids": [
+          "P0012",
+          "P0013",
+          "P0017"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_1024\\artifacts\\8c979857b4ebd1274c98ccdd04874ee6742b162b773cb0ef28c0c51bab0879ed.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions."
+          },
+          {
+            "id": "P0013",
+            "text": "They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags."
+          }
+        ]
+      },
+      "rag/tokens_2048": {
+        "answer": "Two baselines: one trained on almost the same tweet data, and the CrowdFlower dataset annotated for emotions; the first uses a LIBLINEAR classifier with n-gram (1,2), LIWC and MPQA lexicons, WordNet-Affect, and POS tags.",
+        "status": "ok",
+        "answer_f1": 0.0975609756097561,
+        "predicted_evidence_ids": [
+          "P0012",
+          "P0013"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_2048\\artifacts\\120317804c570bbb1781e5ba53326d276551197528758889aafa3b6a2537b27f.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions."
+          },
+          {
+            "id": "P0013",
+            "text": "They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags."
+          },
+          {
+            "id": "P0013",
+            "text": "INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols."
+          }
+        ]
+      },
+      "rag/tokens_4096": {
+        "answer": "Two baselines: Wang et al. using a LIBLINEAR classifier with n-gram, LIWC/MPQA, WordNet-Affect and POS features; and a maximum-entropy bag-of-words classifier on CrowdFlower.",
+        "status": "ok",
+        "answer_f1": 0.31249999999999994,
+        "predicted_evidence_ids": [
+          "P0012",
+          "P0013",
+          "P0014"
+        ],
+        "source_artifact": "outputs\\formal-qasper-50-v4-output2048\\rag\\tokens_4096\\artifacts\\e5adfb94d313c9f311f327800f8857cb2105d7ceeab7e1ff669590828f8b7675.json",
+        "visible_blocks": [
+          {
+            "id": "P0012",
+            "text": "We compare our approach to two other, the first one uses almost the same tweet data as we use for training, and the second one is the CrowdFlower dataset annotated for emotions."
+          },
+          {
+            "id": "P0013",
+            "text": "They used a sub-sample of their dataset to figure out the best approaches for classification, and after trying two different classifiers (multinomial Naive Bayes and LIBLINEAR) and 12 different feature sets, they got their best results using logistic regression branch for LIBLINEAR classifier and a feature set consist of n-gram(n=1,2), LIWC and MPQA lexicons, WordNet-Affect and POS tags."
+          },
+          {
+            "id": "P0013",
+            "text": "INLINEFORM1 !!); normalized some frequently used informal expressions (e.g., ll → will, dnt INLINEFORM2 do not); and stripped hash symbols."
+          },
+          {
+            "id": "P0013",
+            "text": "To assess the quality of using hashtags as labels, the sampled 400 tweets randomly and after comparing human annotations by hashtag labels they came up with simple heuristics to increase the quality of labeling by ignoring tweets with quotations and URLs and only keeping tweets with 5 terms or more that have the emotional hashtags at the end of the tweets.\nUsing these rules they extracted around 2.5M tweets."
+          },
+          {
+            "id": "P0013",
+            "text": "After sampling another 400 random tweets and comparing it to human annotation the saw that hashtags can classify the tweets with 95% precision.\nThey did some pre-processing by making all words lower-case, replaced user mentions with @user, replaced letters/punctuation that is repeated more than twice with the same two letters/punctuation (e.g., ooooh INLINEFORM0 ooh, !!!!!"
+          },
+          {
+            "id": "P0014",
+            "text": "In the second one, the reported results are from a paper by BIBREF33 in which they used maximum entropy classifier with bag of words model to classify various emotional datasets.\nHere we only report part of their result for CrowdFlower dataset that can be mapped to one of our seven labels."
+          },
+          {
+            "id": "P0013",
+            "text": "In the first one Wang et al.\nBIBREF21 downloaded over 5M tweets which included one of 131 emotional hashtags based on Parrott's three-level categorization of emotions in seven categories: joy, sadness, anger, love, fear, thankfulness, surprise."
+          }
+        ]
+      }
+    }
+  }
+]

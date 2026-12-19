@@ -9,4 +9,4 @@
 
 作者：Pradeep Dasigi、Kyle Lo、Iz Beltagy、Arman Cohan、Noah A. Smith、Matt Gardner。发布包的原脚本没有单独的许可证头，本目录保留原文和来源说明。
 
-项目适配在 `ldcqa/evaluate_qasper.py`，不修改官方算法。当前只报告 Answer F1，未实现证据输出，因此不将占位空证据的分数报告为 Evidence F1。原始 EM/F1 继续保留作为调试指标。
+项目适配在 `ldcqa/evaluate_qasper.py`，不修改官方算法。answer-evidence-v3 将模型选中的段落编号映射回原文，报告 Answer F1 和 Evidence F1。旧版只回答实验继续只报告 Answer F1，不将占位空证据的分数报告为 Evidence F1。原始 EM/F1 继续保留作为调试指标。

@@ -8,11 +8,15 @@ from collections import Counter
 from pathlib import Path
 
 
-SYSTEM = ('Answer the question using only the provided document. Output only the answer, '
-          'with no explanation, introduction, or Markdown formatting. For yes/no questions, '
-          'output only yes or no. For names or lists, output only the requested items. '
-          'Keep other answers concise. If the document does not provide an answer, reply exactly: UNANSWERABLE.')
-PROMPT_VERSION = 'concise-answer-v2'
+SYSTEM = ('Answer using only the provided document. Return one JSON object with exactly '
+          'these fields: "answer" (a concise string) and "evidence_ids" (a list of paragraph '
+          'IDs such as ["P0003", "P0010"]). Choose only visible paragraph IDs that support '
+          'your answer; include all necessary supporting paragraphs, not every relevant '
+          'paragraph. Do not invent IDs or quote hidden text. For yes/no questions, the '
+          'answer must be only yes or no. For names or lists, give only the requested items. '
+          'If the document does not support an answer, use "UNANSWERABLE" and an empty '
+          'evidence_ids list. Do not add explanations or Markdown outside the JSON object.')
+PROMPT_VERSION = 'answer-evidence-v3'
 
 
 def response_status(response, mock=False):
@@ -106,9 +110,14 @@ def validate_config(config):
     methods = config.get('methods', [])
     if not methods or len(set(methods)) != len(methods) or any(m not in ('full', 'rag', 'llmlingua2') for m in methods):
         raise ValueError('Select unique methods from full, rag, llmlingua2')
-    ratios = config['budget_ratios']
-    if (not ratios and any(m != 'full' for m in methods)) or len(set(ratios)) != len(ratios) or any(not isinstance(x, (int, float)) or isinstance(x, bool) or not math.isfinite(x) or not 0 < x <= 1 for x in ratios):
+    ratios = config.get('budget_ratios', [])
+    fixed = config.get('token_budgets', [])
+    if ratios and fixed:
+        raise ValueError('Choose token_budgets or legacy budget_ratios, not both')
+    if (not ratios and not fixed and any(m != 'full' for m in methods)) or len(set(ratios)) != len(ratios) or any(not isinstance(x, (int, float)) or isinstance(x, bool) or not math.isfinite(x) or not 0 < x <= 1 for x in ratios):
         raise ValueError('budget_ratios must contain unique numbers in (0, 1]')
+    if len(set(fixed)) != len(fixed) or any(not isinstance(x, int) or isinstance(x, bool) or x <= 0 for x in fixed):
+        raise ValueError('token_budgets must contain unique positive integers')
     for section, keys in [('reader', ['max_context_tokens', 'max_new_tokens']), ('rag', ['chunk_tokens']), ('compression', ['max_attempts'])]:
         for key in keys:
             value = config[section][key]
@@ -118,6 +127,6 @@ def validate_config(config):
         raise ValueError('Reader context must exceed output reserve')
     if config['reader'].get('temperature', 0) != 0:
         raise ValueError('Initial experiment fixes temperature=0')
-    tolerance = config['compression'].get('min_budget_fraction', 0.9)
-    if not 0 < tolerance <= 1:
-        raise ValueError('min_budget_fraction must be in (0, 1]')
+    safety = config['compression'].get('budget_safety_factor', 0.95)
+    if not isinstance(safety, (int, float)) or isinstance(safety, bool) or not math.isfinite(safety) or not 0 < safety <= 1:
+        raise ValueError('budget_safety_factor must be in (0, 1]')

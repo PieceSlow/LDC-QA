@@ -24,6 +24,7 @@ from .baselines.base import BudgetError
 from .baselines.compression import Compression
 from .baselines.lc import LC
 from .baselines.rag import RAG
+from .evidence import document_blocks, parse_answer, render_blocks
 
 
 def software_versions():
@@ -43,7 +44,7 @@ def summarize(results, ratios, mock):
     results = [{**r, 'status': response_status(r, mock) if r['status'] == 'ok' else r['status']} for r in results]
     summary = {'mode': 'mock' if mock else 'real', 'score_definition': 'generic English normalized EM / word-token F1', 'groups': {}, 'paired': {}}
     for row in results:
-        key = row['method'] + ('' if row['method'] == 'full' else f'@{row["budget_ratio"]:g}')
+        key = row['method'] + ('' if row['method'] == 'full' else (f'@tokens_{row["token_budget"]}' if row.get('token_budget') is not None else f'@{row["budget_ratio"]:g}'))
         group = summary['groups'].setdefault(key, {'n': 0, 'ok': 0, 'statuses': {}, 'rows': [], 'all_rows': []})
         group['n'] += 1
         group['all_rows'].append(row)
@@ -54,6 +55,7 @@ def summarize(results, ratios, mock):
     for group in summary['groups'].values():
         all_rows = group.pop('all_rows')
         group['empty_answers'] = sum(not r.get('answer', '').strip() for r in all_rows)
+        group['invalid_evidence_citations'] = sum(bool(r.get('invalid_evidence_ids')) for r in all_rows)
         # 全部尝试的得分保留截断损失；只看正常回答容易遗漏系统失败。
         if not mock:
             group['mean_scores_all_attempts'] = {name: sum(r.get('scores', {}).get(name, 0) for r in all_rows) / len(all_rows) for name in ('em', 'token_f1')}
@@ -65,8 +67,10 @@ def summarize(results, ratios, mock):
             if not mock:
                 group['mean_scores'] = {name: sum(r['scores'][name] for r in rows) / len(rows) for name in ('em', 'token_f1')}
     # 各方法可能失败在不同题目上；配对比较只使用同一批共同成功的题目。
-    by_key = {(r['id'], r['method'], r['budget_ratio']): r for r in results}
-    for ratio in ratios:
+    budget_key = lambda r: ('tokens', r['token_budget']) if r.get('token_budget') is not None else r['budget_ratio']
+    by_key = {(r['id'], r['method'], budget_key(r)): r for r in results}
+    comparisons = list(ratios) + sorted({('tokens', r['token_budget']) for r in results if r.get('token_budget') is not None})
+    for ratio in comparisons:
         ids = sorted({r['id'] for r in results if r['method'] == 'full' and r['status'] == 'ok'})
         paired = [qid for qid in ids if all(by_key.get((qid, method, ratio), {}).get('status') == 'ok' for method in ('rag', 'llmlingua2'))]
         group = {'n': len(paired), 'ids': paired}
@@ -75,7 +79,7 @@ def summarize(results, ratios, mock):
             for method in ('full', 'rag', 'llmlingua2'):
                 rows = [by_key[(qid, method, None if method == 'full' else ratio)] for qid in paired]
                 group['mean_scores'][method] = {name: sum(r['scores'][name] for r in rows) / len(rows) for name in ('em', 'token_f1')}
-        summary['paired'][str(ratio)] = group
+        summary['paired'][f'tokens_{ratio[1]}' if isinstance(ratio, tuple) else str(ratio)] = group
     return summary
 
 
@@ -134,7 +138,8 @@ def run_batch(config, data_path, output_path, mock=False):
         # 窗口需要容纳完整提示，并给生成的答案预留空间。
         usable = []
         for sample in data:
-            prompt_count = tokenizer.chat_count(messages(sample['context'], sample['question']))
+            blocks = document_blocks(sample['context'], sample.get('paragraphs'))
+            prompt_count = tokenizer.chat_count(messages(render_blocks(blocks), sample['question']))
             if prompt_count + config['reader']['max_new_tokens'] > config['reader']['max_context_tokens']:
                 excluded.append({'id': sample['id'], 'document_id': sample['document_id'], 'reason': 'full_context_overflow', 'full_prompt_tokens': prompt_count})
             else:
@@ -147,41 +152,54 @@ def run_batch(config, data_path, output_path, mock=False):
         reader = MockReader() if mock else APIReader(config['reader'], config['seed'])
         # 只加载本次选择的方法，跑全文时不需要检索模型或压缩模型。
         baselines = {}
+        manifest['local_models'] = {}
         if 'full' in config['methods']:
             baselines['full'] = LC(tokenizer)
         if 'rag' in config['methods']:
             encoder = MockEncoder() if mock else DenseEncoder(config['rag'])
             rag = RAG(tokenizer, encoder, config['rag'], mock)
             baselines['rag'] = rag
+            if not mock:
+                manifest['local_models']['rag'] = encoder.source
         if 'llmlingua2' in config['methods']:
             compressor = MockCompressor() if mock else LinguaCompressor(config['compression'])
             compression = Compression(tokenizer, compressor, config['compression'])
             baselines['llmlingua2'] = compression
+            if not mock:
+                manifest['local_models']['compression'] = compressor.source
         manifest['model_load_seconds'] = time.perf_counter() - model_load_start
         manifest['evaluated_sample_count'] = len(usable)
         manifest['status'] = 'running'
         write_json(out / 'manifest.json', manifest)
         with (out / 'results.jsonl').open('w', encoding='utf-8') as stream:
             for sample in usable:
+                blocks = document_blocks(sample['context'], sample.get('paragraphs'))
                 original_tokens = tokenizer.count(sample['context'])
-                tasks = [(method, ratio) for method in config['methods'] for ratio in ([None] if method == 'full' else config['budget_ratios'])]
+                fixed = config.get('token_budgets', [])
+                tasks = [(method, value) for method in config['methods'] for value in ([None] if method == 'full' else (fixed or config.get('budget_ratios', [])))]
                 for method, ratio in tasks:
                     # 比例只限制文档内容；完整聊天输入的长度会在下面另外检查。
-                    budget = original_tokens if ratio is None else max(1, math.floor(original_tokens * ratio))
+                    budget = tokenizer.count(render_blocks(blocks)) if ratio is None else (ratio if fixed else max(1, math.floor(original_tokens * ratio)))
                     record = {
                         'id': sample['id'], 'document_id': sample['document_id'],
-                        'method': method, 'budget_ratio': ratio, 'budget_tokens': budget,
+                        'method': method, 'budget_ratio': None if fixed else ratio,
+                        'token_budget': ratio if fixed else None, 'budget_tokens': budget,
+                        'full_source_fits_cap': tokenizer.count(render_blocks(blocks)) <= budget,
                         'original_document_tokens': original_tokens, 'mode': manifest['mode'],
+                        'selection_status': 'error',
+                        'evidence_output_version': 'paragraph-ids-v1',
                     }
                     # record 保存便于汇总的结果，artifact 保存较长的实际输入和诊断材料。
-                    artifact = {'question': sample['question'], 'method': method, 'budget_tokens': budget}
+                    artifact = {'question': sample['question'], 'method': method, 'budget_tokens': budget,
+                                'source_blocks': blocks}
                     stage = 'selection'
                     select_start = time.perf_counter()
                     try:
                         selection = baselines[method].select(
-                            sample['document_id'], sample['context'], sample['question'], budget)
+                            sample['document_id'], sample['context'], sample['question'], budget, paragraphs=blocks)
                         record['selection_wall_seconds'] = time.perf_counter() - select_start
                         artifact['selection'] = selection
+                        record['selection_cache_hit'] = selection.get('cache_hit', False)
                         text = selection['text']
                         # 用问答模型的分词器重新计数，不能直接采用压缩器内部的长度。
                         actual = tokenizer.count(text)
@@ -194,6 +212,7 @@ def run_batch(config, data_path, output_path, mock=False):
                         if count + config['reader']['max_new_tokens'] > config['reader']['max_context_tokens']:
                             raise BudgetError('Selected chat exceeds model context window', [])
                         record.update(document_tokens=actual, prompt_tokens_local=count,
+                                      selection_status='ok',
                                       actual_retention=actual / original_tokens,
                                       budget_underfilled=actual < 0.9 * budget)
                         artifact['messages'] = prompt
@@ -204,9 +223,23 @@ def run_batch(config, data_path, output_path, mock=False):
                         record['generation_seconds'] = time.perf_counter() - generate_start
                         stage = 'scoring'
                         record.update(response)
+                        record['raw_response'] = response['answer']
+                        state = response_status(response, mock)
+                        record.update(answer='', predicted_evidence=[], predicted_evidence_ids=[])
+                        if state == 'ok':
+                            stage = 'response_parsing'
+                            try:
+                                parsed = parse_answer(response['answer'], selection['visible_blocks'], blocks)
+                            except (ValueError, TypeError) as exc:
+                                record.update(status='format_error', error=str(exc), error_stage=stage)
+                            else:
+                                record.update(parsed)
+                                # 非法引用不映射到金标段落，也不算完整成功输出。
+                                record['status'] = 'invalid_evidence' if parsed['invalid_evidence_ids'] else 'ok'
+                        else:
+                            record['status'] = state
                         if not mock:
-                            record['scores'] = score(response['answer'], sample['answers'])
-                        record['status'] = response_status(response, mock)
+                            record['scores'] = score(record['answer'], sample['answers'])
                     # 单题失败也保存原因，后续题目继续执行，避免只留下成功样本。
                     except BudgetError as exc:
                         record.update(status='budget_error', error=str(exc), error_stage=stage)
@@ -233,14 +266,28 @@ def run_batch(config, data_path, output_path, mock=False):
         # 即使加载模型失败或运行中断，也尽量留下状态、已有结果和耗时。
         manifest['wall_seconds'] = time.perf_counter() - started
         write_json(out / 'manifest.json', manifest)
-        write_json(out / 'summary.json', summarize(results, config['budget_ratios'], mock))
+        write_json(out / 'summary.json', summarize(results, config.get('budget_ratios', []), mock))
         # 文档向量、压缩文本可以复用，这里只记录一次实际处理成本。
-        cost = {'note': 'One-time work is itemized once; result artifacts also retain reusable stage timings.', 'rag_documents': [], 'rag_queries': [], 'compression_documents_per_budget': []}
+        cost = {'note': 'Compression events include successful, failed and interrupted work; cache hits add no compression event. Do not add event totals to legacy successful-document timings.', 'rag_documents': [], 'rag_queries': [], 'compression_documents_per_budget': []}
+        # 完整逐题时间覆盖所有方法及失败情况；不能再加上下面重叠的压缩明细。
+        cost['selection_calls'] = [{'id': r['id'], 'document_id': r['document_id'],
+                                    'method': r['method'], 'budget_tokens': r['budget_tokens'],
+                                    'status': r['selection_status'],
+                                    'cache_hit': r.get('selection_cache_hit', False),
+                                    'seconds': r['selection_wall_seconds']} for r in results]
+        cost['selection_total_seconds'] = sum(r['selection_wall_seconds'] for r in results)
+        cost['generation_total_seconds'] = sum(r.get('generation_seconds', 0) for r in results)
+        cost['model_load_seconds'] = manifest.get('model_load_seconds')
+        cost['timing_definition'] = 'Selection and generation totals include failed calls. Detailed compression and document/query timings overlap selection totals and must not be added again. Diagnostic and other experiment directories remain separate.'
         if rag is not None:
             cost['rag_documents'] = [{'key': key, 'document_id': value['document_id'], 'seconds': value['seconds'], 'chunk_count': len(value['chunks'])} for key, value in rag.documents.items()]
             cost['rag_queries'] = [{'key': key, 'seconds': value['seconds']} for key, value in rag.queries.items()]
         if compression is not None:
             cost['compression_documents_per_budget'] = [{'key': key, 'document_id': value['document_id'], 'budget_tokens': value['budget_tokens'], 'seconds': value['preprocess_seconds'], 'attempts': value['attempts']} for key, value in compression.cache.items()]
+            cost['compression_events'] = compression.events
+            cost['compression_total_seconds'] = sum(e['seconds'] for e in compression.events)
+            cost['compression_success_seconds'] = sum(e['seconds'] for e in compression.events if e['status'] == 'ok')
+            cost['compression_failure_seconds'] = sum(e['seconds'] for e in compression.events if e['status'] != 'ok')
         write_json(out / 'costs.json', cost)
     return manifest
 
@@ -259,17 +306,19 @@ def refresh_summary(out, mock):
     write_json(out / 'summary.json', summarize(results, sorted(ratios), mock))
 
 
-def run(config_path, data_path, output_path, mock=False, methods=None, budget_ratios=None):
+def run(config_path, data_path, output_path, mock=False, methods=None, budget_ratios=None, token_budgets=None):
     """合并命令行与文件配置，检查是否属于同一实验，再调度各个组合。"""
     config = json.loads(Path(config_path).read_text(encoding='utf-8'))
     config['methods'] = methods if methods is not None else config.get('methods', ['full', 'rag', 'llmlingua2'])
-    config['budget_ratios'] = budget_ratios if budget_ratios is not None else config.get('budget_ratios', [])
+    config['budget_ratios'] = budget_ratios if budget_ratios is not None else ([] if token_budgets is not None else config.get('budget_ratios', []))
+    config['token_budgets'] = token_budgets if token_budgets is not None else ([] if budget_ratios is not None else config.get('token_budgets', []))
     validate_config(config)
     data = read_jsonl(data_path)
     out = Path(output_path)
     # 方法和预算允许追加；模型设置、数据和模拟/真实模式必须保持一致。
-    identity_config = {k: v for k, v in config.items() if k not in ('methods', 'budget_ratios')}
+    identity_config = {k: v for k, v in config.items() if k not in ('methods', 'budget_ratios', 'token_budgets')}
     identity = {'config': identity_config, 'input_sha256': digest(data), 'mode': 'mock' if mock else 'real',
+                'selection_version': 'fixed-cap-whole-document-compression-v4',
                 'prompt_version': PROMPT_VERSION, 'system_prompt_sha256': digest(SYSTEM)}
     identity['identity_sha256'] = digest(identity)
     experiment_path = out / 'experiment.json'
@@ -282,9 +331,9 @@ def run(config_path, data_path, output_path, mock=False, methods=None, budget_ra
     # 先检查所有目标目录，再开始运行，防止跑到一半才发现会覆盖旧结果。
     jobs = []
     for method in config['methods']:
-        for ratio in ([None] if method == 'full' else config['budget_ratios']):
+        for ratio in ([None] if method == 'full' else (config['token_budgets'] or config['budget_ratios'])):
             # 保留比例的精度，避免两个不同预算被四舍五入到同一个文件夹。
-            relative = Path('full') if ratio is None else Path(method) / ('ratio_' + repr(float(ratio)))
+            relative = Path('full') if ratio is None else Path(method) / (('tokens_' + str(ratio)) if config['token_budgets'] else ('ratio_' + repr(float(ratio))))
             target = out / relative
             if target.exists() and any(target.iterdir()):
                 raise ValueError(f'Result directory is not empty: {target}; choose an unrun method/budget or a new experiment')
@@ -295,7 +344,9 @@ def run(config_path, data_path, output_path, mock=False, methods=None, budget_ra
     try:
         for method, ratio, target in jobs:
             # 每组独立运行和保存；不同预算之间不共享内存缓存。
-            child_config = {**config, 'methods': [method], 'budget_ratios': [] if ratio is None else [ratio]}
+            child_config = {**config, 'methods': [method],
+                            'budget_ratios': [ratio] if ratio is not None and not config['token_budgets'] else [],
+                            'token_budgets': [ratio] if ratio is not None and config['token_budgets'] else []}
             result = run_batch(child_config, data_path, target, mock)
             statuses.append(result['status'])
     finally:
@@ -310,10 +361,12 @@ def main():
     parser.add_argument('--data', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--methods', nargs='+', choices=['full', 'rag', 'llmlingua2'], help='Baselines to run; defaults to config or all three')
-    parser.add_argument('--budget-ratios', nargs='+', type=float, help='Document retention ratios, e.g. 0.1 0.25 0.5; required for RAG/compression if absent from config')
+    budget_args = parser.add_mutually_exclusive_group()
+    budget_args.add_argument('--token-budgets', nargs='+', type=int, help='Fixed local document token caps, e.g. 1024 2048 4096')
+    budget_args.add_argument('--budget-ratios', nargs='+', type=float, help='Legacy reproduction only: document retention ratios')
     parser.add_argument('--mock', action='store_true', help='Offline plumbing check; no model inference or QA scores')
     args = parser.parse_args()
-    result = run(args.config, args.data, args.output, args.mock, args.methods, args.budget_ratios)
+    result = run(args.config, args.data, args.output, args.mock, args.methods, args.budget_ratios, args.token_budgets)
     print('Run status:', result['status'])
     return 0 if result['status'] == 'completed' else 1
 

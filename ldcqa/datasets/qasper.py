@@ -61,6 +61,7 @@ def convert(source, output, split, max_documents, seed, include_unanswerable=Fal
                 counts['unanswerable_excluded' if unanswerable and not answerable else 'questions_without_answers'] += 1
                 continue
             rows.append({'id': str(qa['question_id']), 'document_id': str(paper_id), 'context': context,
+                         'paragraphs': [p for p in parts if isinstance(p, str) and p.strip()],
                          'question': qa['question'], 'answers': list(dict.fromkeys(references)),
                          'evidence': evidence,
                          'metadata': {'dataset': 'qasper', 'split': split, 'title': paper.get('title'),

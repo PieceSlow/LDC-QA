@@ -1,0 +1,68 @@
+{
+  "definition": "Improved/worsened refer to official lexical Answer F1, not manual semantic correctness.",
+  "rag_to_compression_1024": {
+    "worsened": 75,
+    "unchanged": 50,
+    "improved": 36
+  },
+  "budget_changes": {
+    "rag:1024_to_2048": {
+      "improved": 49,
+      "unchanged": 69,
+      "worsened": 43
+    },
+    "rag:1024_to_4096": {
+      "unchanged": 66,
+      "worsened": 48,
+      "improved": 47
+    },
+    "llmlingua2:1024_to_2048": {
+      "worsened": 35,
+      "unchanged": 59,
+      "improved": 67
+    },
+    "llmlingua2:1024_to_4096": {
+      "improved": 77,
+      "unchanged": 55,
+      "worsened": 29
+    }
+  },
+  "source_paragraph_visibility": {
+    "full": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 135,
+      "visible_but_answer_f1_zero": 13
+    },
+    "llmlingua2/tokens_1024": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 128,
+      "visible_but_answer_f1_zero": 35
+    },
+    "llmlingua2/tokens_2048": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 134,
+      "visible_but_answer_f1_zero": 21
+    },
+    "llmlingua2/tokens_4096": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 135,
+      "visible_but_answer_f1_zero": 13
+    },
+    "rag/tokens_1024": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 102,
+      "visible_but_answer_f1_zero": 9
+    },
+    "rag/tokens_2048": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 117,
+      "visible_but_answer_f1_zero": 10
+    },
+    "rag/tokens_4096": {
+      "questions_with_fully_mappable_text_evidence_annotation": 135,
+      "all_reference_paragraph_ids_visible": 129,
+      "visible_but_answer_f1_zero": 10
+    }
+  },
+  "visibility_definition": "An original paragraph ID is visible when ANY of its text survives. This does not establish that gold answer facts survive. Uses best-covered fully mappable nonempty text annotation; denominator is limited accordingly."
+}

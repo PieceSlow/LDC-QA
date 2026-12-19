@@ -57,14 +57,14 @@ class ExperimentTests(unittest.TestCase):
                 self.calls += 1
                 return super().compress(context, rate)
         backend = CountingCompressor()
-        strategy = Compression(self.tokenizer, backend, {'max_attempts': 4, 'min_budget_fraction': 0.9})
+        strategy = Compression(self.tokenizer, backend, {'max_attempts': 4, 'budget_safety_factor': 0.95})
         context = ' '.join('word' + str(i) for i in range(100))
         first = strategy.select('doc', context, 'First question?', 25)
         second = strategy.select('doc', context, 'A different question?', 25)
         self.assertFalse(first['cache_hit'])
         self.assertTrue(second['cache_hit'])
         self.assertEqual(backend.calls, 1)
-        self.assertEqual(self.tokenizer.count(first['text']), 25)
+        self.assertEqual(self.tokenizer.count(first['text']), 23)
 
     def test_compression_fails_explicitly_instead_of_truncating(self):
         class NoCompression:

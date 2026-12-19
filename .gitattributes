@@ -1,0 +1,4 @@
+# 保留官方脚本和原始数据字节，避免换行转换使来源哈希失效。
+/third_party/qasper/qasper_evaluator.py -text
+/data/qasper/raw/*.json -text
+/data/qasper/processed/**/*.jsonl -text whitespace=cr-at-eol

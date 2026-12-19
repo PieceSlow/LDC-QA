@@ -21,7 +21,7 @@ def preflight(config_path, data_path):
     rows = read_jsonl(data_path)
     print('Model:', config['reader']['model'])
     print('Questions:', len(rows), 'Documents:', len({r['document_id'] for r in rows}))
-    print('Plan: full document + RAG at 50% + compression at 50%')
+    print('Plan: full document + RAG/compression at fixed token caps (see command/config).')
     print('Local checks passed. No API request has been sent.', flush=True)
     return config
 
@@ -30,10 +30,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--config', default='configs/matpool-deepseek.json')
-    parser.add_argument('--data', default='data/qasper/processed/qasper-dev-pilot.jsonl')
+    parser.add_argument('--data', default='data/qasper/processed/qasper-dev-pilot-evidence.jsonl')
     parser.add_argument('--output', help='不指定时自动生成带时间的实验目录')
+    parser.add_argument('--token-budgets', nargs='+', type=int, help='Fixed local token caps; defaults to config')
     args = parser.parse_args()
     config = preflight(args.config, args.data)
+    budgets = args.token_budgets or config['token_budgets']
+    if any(b <= 0 for b in budgets):
+        raise ValueError('Token budgets must be positive')
+    print('Fixed token caps:', budgets, flush=True)
     if args.check_only:
         return 0
     load_local_env()
@@ -52,7 +57,7 @@ def main():
     # 实验目录由 run.py 创建；父目录提前准备好，以便写旁边的日志。
     command = [sys.executable, '-u', '-m', 'ldcqa.run', '--config', args.config,
                '--data', args.data, '--output', str(out), '--methods',
-               'full', 'rag', 'llmlingua2', '--budget-ratios', '0.5']
+               'full', 'rag', 'llmlingua2', '--token-budgets', *map(str, budgets)]
     env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
     print('Output:', out, '\nLog:', log_path, flush=True)
     with log_path.open('x', encoding='utf-8') as log:

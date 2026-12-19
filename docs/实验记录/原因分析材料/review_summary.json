@@ -1,0 +1,17 @@
+{
+  "unit": "question × method × budget; LC once",
+  "total_rows": 1127,
+  "primary_category_counts": {
+    "unreviewed": 868,
+    "full_score_unreviewed": 222,
+    "wording_score_difference": 1,
+    "relation_damaged": 2,
+    "output_truncated": 27,
+    "answer_fact_missing": 5,
+    "format_error": 1,
+    "facts_visible_answer_failed": 1
+  },
+  "manual_case_questions": 8,
+  "manual_reviewed_rows": 9,
+  "definition": "内容分类不代表总体原因频率；满分记录不等于已独立审阅语义正确性。"
+}
