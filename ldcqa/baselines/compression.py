@@ -68,7 +68,8 @@ class Compression:
                 result = self.compressor.compress(context, rate)
                 attempt['profile'] = result.get('profile')
                 if paragraphs is not None:
-                    result = label_compressed_text(result, paragraphs, rate)
+                    result = label_compressed_text(
+                        result, paragraphs, rate, getattr(self.compressor, 'normalize_source_paragraphs', None))
                 actual = self.tokenizer.count(result['text'])
                 attempt.update(actual_tokens=actual, status='ok')
             except BaseException as exc:

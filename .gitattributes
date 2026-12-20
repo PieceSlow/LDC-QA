@@ -2,3 +2,7 @@
 /third_party/qasper/qasper_evaluator.py -text
 /data/qasper/raw/*.json -text
 /data/qasper/processed/**/*.jsonl -text whitespace=cr-at-eol
+/third_party/musique/evaluate_v1.0.py -text
+/third_party/musique/metrics/*.py -text
+/third_party/musique/LICENSE -text
+/data/musique/processed/**/*.jsonl -text whitespace=cr-at-eol

@@ -5,6 +5,7 @@ from ldcqa.backends import MockCompressor, MockTokenizer
 from ldcqa.baselines.compression import Compression
 from ldcqa.compression_evidence import label_compressed_text
 from ldcqa.evidence import document_blocks
+from ldcqa.restore_negation import restore_selection
 
 
 class WholeDocumentCompressionTests(unittest.TestCase):
@@ -70,10 +71,38 @@ class WholeDocumentCompressionTests(unittest.TestCase):
             label_compressed_text({'text': 'invented', 'word_labels':
                                   [{'word': 'apple', 'keep': True}, {'word': 'pear', 'keep': False}]}, blocks, 0.5)
 
+    def test_tokenizer_normalization_recovers_source_paragraph_without_changing_output(self):
+        blocks = document_blocks('apple\u200e\n\npearᵻ.')
+        result = {'text': ' pear.', 'word_labels': [
+            {'word': 'apple', 'keep': False}, {'word': 'pear.', 'keep': True},
+        ]}
+        mapped = label_compressed_text(result, blocks, 0.5, lambda texts: ['apple', 'pear.'])
+        self.assertEqual(mapped['visible_blocks'], [{'id': 'P0001', 'text': ' pear.'}])
+        self.assertEqual(mapped['unmarked_compressed_text'], result['text'])
+        self.assertEqual(mapped['evidence_alignment'], 'whole-document-tokenizer-normalized-word-labels-v1')
+        with self.assertRaisesRegex(ValueError, 'align'):
+            label_compressed_text(result, blocks, 0.5, lambda texts: ['apple', 'other.'])
+
     def test_rate_one_does_not_use_incomplete_regex_labels(self):
         blocks = document_blocks('apple,\n\npear.')
         mapped = label_compressed_text({'text': 'apple, pear.', 'word_labels': 'apple 1'}, blocks, 1)
         self.assertEqual([b['id'] for b in mapped['visible_blocks']], ['P0000', 'P0001'])
+
+    def test_negation_restores_the_anchored_phrase_within_the_token_cap(self):
+        blocks = document_blocks('Similar words.\n\nIt does not have similar words.')
+        labels = [{'word': word, 'keep': keep} for word, keep in (
+            ('Similar', True), ('words.', True), ('It', False), ('does', False),
+            ('not', False), ('have', False), ('similar', True), ('words.', True),
+        )]
+        selection = label_compressed_text({'text': 'Similar words.\n\nsimilar words.', 'word_labels': labels}, blocks, 0.5)
+        selection['attempts'] = [{'rate': 0.5}]
+        tokenizer = MockTokenizer()
+        restored = restore_selection(selection, blocks, tokenizer, budget=10, extra_tokens=3)
+        self.assertEqual([b['text'] for b in restored['visible_blocks']], ['Similar words.\n\n', 'does not have similar words.'])
+        self.assertEqual([edit['paragraph_id'] for edit in restored['edits']], ['P0001'])
+        blocked = restore_selection(selection, blocks, tokenizer, budget=restored['tokens'] - 1, extra_tokens=3)
+        self.assertEqual(blocked['text'], selection['text'])
+        self.assertEqual(blocked['edits'], [])
 
     def test_each_retry_receives_original_whole_document(self):
         class RecordingCompressor(MockCompressor):

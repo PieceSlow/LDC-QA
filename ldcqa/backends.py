@@ -144,6 +144,12 @@ class LinguaCompressor:
         """rate 是期望保留的比例；同时取回词标签，供失败分析使用。"""
         return self.compress_blocks([context], rate)
 
+    def normalize_source_paragraphs(self, paragraphs):
+        """复现 LLMLingua-2 的 tokenizer 字符规范化与未知词跳过，用于段落溯源。"""
+        tokenizer = self.model.tokenizer
+        input_ids = tokenizer(paragraphs, add_special_tokens=False, verbose=False)['input_ids']
+        return tokenizer.batch_decode(input_ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+
     def compress_blocks(self, contexts, rate):
         """官方多 context 接口；基线只传一个整篇 context，分段仅用于耗时对照。"""
         profile = {'source_context_count': len(contexts), 'forward_calls': 0,

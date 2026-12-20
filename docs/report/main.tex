@@ -1,0 +1,138 @@
+\documentclass[UTF8,fontset=none,11pt,a4paper]{ctexart}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\geometry{margin=24mm}
+\setCJKmainfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+\setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue}
+\title{长文档问答中的全文、检索与压缩\\固定 token 上限下的跨数据集比较}
+\author{LDC-QA 课程项目组}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+我们固定问答模型和提示词，比较全文输入、稠密检索和查询无关的 LLMLingua-2 压缩。在 Qasper 的固定 50 篇、161 题上，1,024 文档 token 档 RAG 的 Answer F1 为 48.09\%，比压缩高 9.99 个百分点（95\% 配对区间 $[4.68,15.63]$）。在 MuSiQue 的固定 48 题上，RAG 与压缩的 Answer F1 分别为 39.94\% 与 49.57\%，差值为 $-9.63$ 个百分点（$[-23.24,4.17]$），Qasper 的领先方向未复现。MuSiQue 的 RAG 失分集中在至少缺一条支持段落的题目上。Qasper 的局部否定短语恢复纠正了具体关系错误，整体相对原版的增益仍不确定。结果给出了同一预算上限下证据保留、答案质量与实际用量之间的取舍。
+\end{abstract}
+
+\section{引言}
+长文档问答可以把全文交给生成模型，也可以先检索相关片段或压缩原文。三种方式改变了模型实际看到的信息、输入长度和前处理开销。本文检验同一读者模型下的两个问题。一是在固定文档 token 上限内，检索和压缩的表现是否随数据集改变。二是错误能否通过逐题证据与压缩消融解释。
+
+本文提供三个可复现基线、跨 Qasper 与 MuSiQue 的固定样本比较，以及关于支持段落缺失和段内否定丢失的案例分析。全文用于比较质量与成本，固定上限实验允许方法使用不同的实际长度。
+
+\section{相关工作}
+Laitenberger 等比较 RAG 与长上下文并考察检索后文档排序~\cite{2025-emnlp-main-1656}，Li 等构建两者的混合路由~\cite{2024-emnlp-industry-66}。Lost in the Middle 揭示信息位置对长上下文使用的影响~\cite{2024-tacl-1-9}，Goldman 等区分从长输入中检索答案与真正需要整合上下文的任务~\cite{2024-emnlp-main-924}。本文固定检索顺序与读者设置，考察一套具体实现的质量和成本。
+
+LLMLingua、LLMLingua-2 和 LongLLMLingua 分别研究提示压缩、任务无关压缩与长上下文条件下的压缩~\cite{2023-emnlp-main-825,2024-findings-acl-57,2024-acl-long-91}。CompAct 探索检索后主动压缩~\cite{2024-emnlp-main-1194}。Adaptive-$k$ 以自适应方式选择上下文~\cite{2025-emnlp-main-1017}。本文将查询感知的稠密检索与查询无关的压缩分开，在统一上限下做受控比较。Attribute or Abstain 研究证据归因和拒答~\cite{2024-emnlp-main-463}。本文在 Qasper 科学论文问答~\cite{2021-naacl-main-365} 和 MuSiQue 多跳问答~\cite{2022-tacl-1-31} 上同时报告答案与证据指标。
+
+\section{方法}
+\subsection{共同流程}
+处理流程如图~\ref{fig:pipeline}。文档保留源段落编号。生成提示包含任务指令、处理后的文档和问题，要求输出答案及可见证据编号。金标只参与评测与诊断。全文超出窗口的题目对各方法共同排除。本文使用 MatPool 返回的 \texttt{deepseek/deepseek-v4.1-flash-1214}，温度为 0，生成上限为 2,048 token（包含推理），服务端请求不发送 seed。
+
+\begin{figure}[ht]
+\centering
+\fbox{\parbox{0.88\linewidth}{\centering
+原文段落与问题
+$\longrightarrow$ 全文 / 稠密检索 / 查询无关压缩
+$\longrightarrow$ 统一问答提示\\[4pt]
+$\longrightarrow$ DeepSeek 生成答案与证据编号
+$\longrightarrow$ 官方评分与用量统计}}
+\caption{统一问答与评测流程。压缩器只读取文档，检索器使用问题选段。}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{三种基线与消融}
+\begin{description}
+\item[全文 LC] 按原顺序输入全部带编号段落。
+\item[稠密 RAG] 使用固定版本的 Snowflake Arctic Embed M v1.5。在每个原段落内分块，每块最多 100 个本地 token，无重叠。按问题向量的余弦相似度降序依次装入。遇到首个超限块时停止。
+\item[LLMLingua-2] 使用固定版本 XLM-R Large MeetingBank 权重，将整篇文档作为一个输入，不使用问题。按预算估计保留比例并留 5\% 余量，超限时降低比例，最多尝试四次。使用词标签恢复段落编号，计入最终预算。MuSiQue 的 8 篇在同一分词器重编码各源段落后完成溯源，压缩正文保持原样。
+\end{description}
+
+消融对照包括原版、强制保留七个英语否定词，以及利用原版词标签恢复局部 \texttt{not}/\texttt{non} 短语。短语版要求压缩文本已保留至少一个相关实词，每篇最多额外使用 24 token，并守住 1,024 的绝对上限。
+
+\section{实验}
+\subsection{数据、指标与统计}
+Qasper v0.3 dev 按长度分层固定 50 篇、161 道可回答文本题。MuSiQue-Ans v1.0 dev 固定 48 题，2、3、4 跳各 16 题，各跳数再均衡分布于长短两层。跳过已入样题目共享的单跳子问题 ID。随机种子为 42。MuSiQue 样本全文为 1,300--3,530 token，全部需要为 1,024 档削减输入。本实验使用文档和段落的公开发布数据，来源、许可与校验值见仓库数据说明。
+
+本地文档 token 使用 \texttt{cl100k\_base} 估计并计入段落标记。质量以两个数据集各自的官方 Answer F1 为主。Qasper 报告文本 Evidence F1，MuSiQue 报告 Answer EM 和 Support F1。另记录真实 API 用量、前处理耗时与输出失败。主表计入输出截断与格式失败。置信区间使用 2,000 次配对 bootstrap。Qasper 按文章重采样，MuSiQue 在跳数和长度的六层内配对重采样。各比较未做多重比较校正。
+
+\subsection{质量与成本}
+\begin{table}[ht]
+\centering
+\caption{Qasper 结果。F1 以百分数报告，长度按题平均。}
+\begin{tabular}{lrrr}
+\toprule
+方法 & Answer F1 & Evidence F1 & 文档 token \\
+\midrule
+全文 LC & 47.54 & 63.34 & 5,049 \\
+RAG 1,024 & 48.09 & 62.41 & 988 \\
+RAG 2,048 & 47.56 & 63.72 & 2,006 \\
+RAG 4,096 & 48.43 & 63.54 & 3,660 \\
+压缩 1,024 & 38.09 & 50.81 & 855 \\
+压缩 2,048 & 43.08 & 60.13 & 1,852 \\
+压缩 4,096 & 50.30 & 62.78 & 3,482 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qasper 上，RAG 的 Answer F1 在三个预算档近似稳定，压缩从 38.09\% 增至 50.30\%。4,096 档压缩相对 RAG 的差值为 1.87 个百分点，区间为 $[-1.33,5.38]$。1,024 档的 RAG 用约五分之一的全文文档 token 取得接近的答案分数。Qasper 基线共使用 3,566,610 个服务端 token，包含 27 次截断及 1 次格式失败。CPU 压缩 1,024 档有一项约 1,550 秒的异常耗时，稳态速度以单篇中位数为更合适的参照。
+
+\begin{table}[ht]
+\centering
+\caption{MuSiQue-Ans 结果。比较涵盖固定 48 题。}
+\begin{tabular}{lrrrr}
+\toprule
+方法 & Answer EM/F1 & Support F1 & 文档 token & API 总 token \\
+\midrule
+全文 LC & 37.50 / 50.40 & 64.74 & 2,441 & 155,896 \\
+RAG 1,024 & 33.33 / 39.94 & 49.22 & 991 & 87,765 \\
+压缩 1,024 & 37.50 / 49.57 & 55.35 & 952 & 90,126 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MuSiQue 中，压缩的答案点估计比 RAG 高 9.63 个百分点，但区间仍覆盖零。RAG 和压缩相对全文分别节省 43.7\% 和 42.2\% 的总 API token。压缩的文档输入更短，同时输出更多，实际服务端总量略高于 RAG。该批次用量为 333,787 token，14 次达到输出上限。
+
+\subsection{错误案例与证据分析}
+MuSiQue 的 RAG 在 25 题保留了全部金标支持段落，Answer F1 为 66.69\%，同题压缩为 49.89\%。其余 23 题至少缺一段，RAG 为 10.87\%，同题压缩为 49.23\%。分组依赖已观测检索与金标，题目难度与证据结构也可能不同。段落可见只要求至少出现一个片段。
+
+\begin{enumerate}
+\item \textbf{桥接证据缺失。} 一道《使女的故事》设定地相关的人口题需要三条支持段落。RAG 只保留提到新英格兰的段落，缺少州面积和人口的证据并拒答。全文和压缩答出 1,335,907。
+\item \textbf{否定关系丢失。} Qasper 文档 1910.03634 将 “does not have similar words” 压成 “similar words”。模型也将限制反向解释为有相似词。局部恢复后，诊断回答恢复了缺少相似词的事实。
+\item \textbf{否定词与修饰对象分离。} Qasper 文档 1603.01514 的原版 4,096 档把 “non significant improvements” 压成 “significant improvements”，输出 yes。1,024 档的短语恢复能在原位置补全这三个词，配对诊断由 yes 改为正确的 no。
+\end{enumerate}
+
+按题计，Qasper 全文长度中位数为 5,033 token，MuSiQue 为 2,392。事后限制 Qasper 到 MuSiQue 样本的全文长度区间后，54 题（15 篇）上 RAG 与压缩的 Answer F1 为 52.33\% 与 52.78\%。此切片说明篇幅也要纳入解释。两套数据的内容与题型仍有差异。
+
+\subsection{否定关系消融}
+\begin{table}[ht]
+\centering
+\caption{Qasper 1,024 档消融。文档 token 按题平均。}
+\begin{tabular}{lrrr}
+\toprule
+变体 & Answer F1 & Evidence F1 & 文档 token \\
+\midrule
+原版 & 38.09\% & 50.81\% & 854.89 \\
+单词保护 & 35.22\% & 49.55\% & 854.95 \\
+短语恢复 & 39.17\% & 51.23\% & 860.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+短语恢复相对单词保护高 3.95 个百分点（$[0.68,7.69]$），相对原版高 1.07（$[-3.97,6.35]$）。与历史原版逐字相同的 28 道提示在新批次仍出现分数波动。诊断案例和总体评分分别支持局部修复能力和当前收益不确定性。
+
+\section{结论与局限}
+固定紧预算下，Qasper 的 RAG 优势在 MuSiQue 未复现。MuSiQue 的 RAG 失分与支持段落缺失相伴，压缩保留更广的段落覆盖，但仍可能删掉关键关系。局部否定恢复适合用作针对性诊断，目前无法确认其总体收益。结论限于固定样本、一个读者模型和各一种检索压缩实现。MuSiQue 样本较小，两数据集的长度和结构不同。后续可扩大样本并进行匹配长度与证据结构的对照。
+
+\appendix
+\section{复现、AI 使用与分工}
+数据与运行说明在 \texttt{README.md} 及各数据集目录。MuSiQue 基线运行入口为 \texttt{python -m ldcqa.run}，固定预算用 \texttt{--token-budgets 1024}。两组官方评测入口为 \texttt{ldcqa.evaluate\_qasper} 和 \texttt{ldcqa.evaluate\_musique}。归档包含固定配置、依赖、日志、原始预测、逐题官方评分及用量。读者 API 的权重和服务端调度由服务提供方管理。
+
+Codex 用于数据转换与评测适配、实验编排、逐题对照与文稿整理。开发过程中用单元测试、官方 CLI、一致性哈希和逐题核对复查结果。原先仅强制保留否定词的方案作为消融保留，指标显示不宜将其作为最终改进。对原版全部重跑的建议暂未采纳，已有固定配置结果及截断记录可用于主分析。成员实名和各自确认的贡献在提交前补齐，现阶段的 Git 记录可用于对照归属。
+
+\bibliographystyle{plain}
+\bibliography{../文献调研/references}
+\end{document}

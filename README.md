@@ -1,10 +1,14 @@
-# LDC-QA：长文档问答的初期基线实验
+# LDC-QA：长文档问答中全文、检索与压缩的受控比较
 
-当前Qasper正式50篇、161题基线已完成。交接入口见[阶段交接说明](docs/实验记录/阶段交接说明.md)，包括结果恢复、离线复核命令、错误分类及后续分工。完整正式结果归档在`data/qasper/results/`，无需重新调用模型即可复核。
+已完成 Qasper 正式基线（50 篇、161 题）、MuSiQue-Ans 正式基线（48 题）、Qasper 否定词与短语恢复消融，以及跨数据集的逐题证据分析。实验结果已归档，可离线复核。当前处于报告与交接整理阶段。
 
-研究长文档问答中，全文输入、问题相关检索与查询无关压缩的质量及输入成本。当前先建立三种通用实现，检查实际结果和失败样本，再结合文献确定深入分析与扩充实验。
+- [中文 Markdown 报告（含结果图）](docs/report/report.md)和[阶段交接说明](docs/实验记录/阶段交接说明.md)
+- [Qasper 正式结果](docs/实验记录/正式50篇实验结果分析.md)、[MuSiQue 正式结果](docs/实验记录/MuSiQue正式结果.md)和[否定关系消融](docs/实验记录/否定关系恢复实验.md)
+- [跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)、[Qasper 结果归档](data/qasper/results/README.md)和[扩展结果归档](data/extension-results/README.md)
 
-## 第一轮范围
+在 1,024 文档 token 上限下，RAG 在 Qasper 上领先原版压缩 9.99 个 Answer F1 百分点。在 MuSiQue 上，压缩的点估计领先 9.63 个百分点，95% 区间跨零。否定短语恢复修复了具体案例，相对原版的总体收益仍不确定。
+
+## 方法与评测范围
 
 | 基线 | 文档如何进入问答模型 | 当前实现 |
 | --- | --- | --- |
@@ -12,24 +16,27 @@
 | `rag`：普通稠密 RAG | 按问题相似度选择原文片段，并按相似度从高到低排列 | Sentence Transformers 编码、余弦相似度、token 预算约束 |
 | `llmlingua2`：查询无关压缩 | 仅根据文档生成压缩文本，再与问题拼接 | 官方 MeetingBank 权重、词级过滤 |
 
-三个基线共享问答模型、问题、任务提示、解码参数与评测样本。RAG 和压缩的预算由命令行 `--token-budgets` 指定，例如 `1024 2048 4096`；全文在完整长度上作为参照。预算指问答模型 tokenizer 计算的文档内容长度。
+三个基线共享问答模型、问题、任务提示、解码参数与评测样本。RAG 和压缩通过 `--token-budgets` 指定固定的本地文档 token 上限，包含段落编号。正式实验用 `cl100k_base` 估算文档长度，服务端用量另计。全文在完整长度上作为参照。
 
-第一轮不加入 DOS RAG、重排器、检索后压缩或其他消融。DOS RAG 文献用于理解顺序可能产生的影响；需要解释具体失败时，再设计相应扩充。
+Qasper 使用 1,024、2,048、4,096 三档。MuSiQue 和否定关系消融使用 1,024 档。正式 RAG 采用相似度排序，DOS RAG、重排和检索后压缩仍为文献调研范围。
 
 三个基线分别在独立文件中实现相同的 `select(document_id, context, question, budget, paragraphs=None)` 接口，返回处理后的 `text`、可见段落和诊断记录。`run.py` 调度所选基线，再统一执行问答生成、评分和结果保存。压缩基线不使用问题参数，全文基线不截断文档。
 
-当前基线统一输出答案和证据，采用 `answer-evidence-v3` 提示。此前的31题为答案输出版本的预实验，保留其数据与结果作调试记录，扩大实验统一使用新版。
+正式基线统一采用 `answer-evidence-v3` 提示，输出答案和证据。31 题预实验保留作历史调试记录。
 
-当前代码提供真实后端适配、Qasper 转换、逐题记录和离线流程检查。真实后端通过 OpenAI-compatible Chat Completions 服务运行同一个问答模型。
+代码提供 Qasper 和 MuSiQue 数据转换、官方评测、逐题记录及离线流程检查。正式问答使用 MatPool 的 DeepSeek-V4.1-Flash。
 
 ## 仓库结构
 
 ```text
-configs/pilot.json            初期真实实验配置示例
+configs/matpool-deepseek.json 正式实验配置
+configs/pilot.json            历史试跑配置示例
 configs/smoke.json            离线流程检查配置
 data/examples/demo.jsonl      人工构造的流程样例
 data/qasper/raw/             Qasper 原始数据与下载记录
 data/qasper/processed/       Qasper 抽样结果与样本清单
+data/musique/                MuSiQue 固定样本、金标及运行说明
+data/extension-results/      MuSiQue 与否定消融结果归档
 ldcqa/core.py                 统一提示、数据校验、基础 EM/F1
 ldcqa/evidence.py             原文段落编号、模型JSON解析和证据映射
 ldcqa/compression_evidence.py 整篇压缩输出的保留词核对与原段落溯源
@@ -42,6 +49,7 @@ ldcqa/datasets/qasper.py      官方 Qasper JSON 转统一 JSONL
 ldcqa/run.py                  三个基线的共用实验入口
 tests/test_experiments.py     预算、数据隔离、复用和完整流程检查
 docs/文献调研/                调研与论文阅读报告
+docs/report/                 中文 Markdown 报告和 LaTeX 源稿
 outputs/                     本地运行结果，默认不提交 Git
 ```
 
@@ -138,7 +146,7 @@ python -m ldcqa.run --config configs/matpool-deepseek.json --data data/qasper/pr
 
 首次试跑分析见 [实验记录](docs/实验记录/2026-12-18_首次基线试跑分析.md)。离线复核现有结果可执行 `python -m ldcqa.analyze --experiment outputs/实验目录`，新增 `analysis.json`。新代码将截断标记为 `truncated`，空回答标记为 `empty_answer`，其他异常结束标记为 `unexpected_finish`；全样本得分与完整回答子集分开统计。提示版本也纳入实验身份，修改提示后使用新实验目录。
 
-**当前 MatPool 配置用于初期试跑。** 提供的示例没有包含官方 tokenizer 或上下文上限，因此暂用 `cl100k_base` 估算长度，并将输入加输出的本地预检上限设为 32,768；这不是已确认的模型窗口规格。配置中的 `tokenizer_backend=tiktoken_estimate` 会让结果清楚记录 `token_unit=estimated_tokens`。服务实际返回的 token 数保留在每题 `usage` 中，两种计数分别保存。正式研究中的等 token 预算结论，需要先确认该模型的官方分词器或服务端计数方式；不能把当前估算值当作 DeepSeek 的实际 token 数。
+**正式 MatPool 实验采用本地预算口径。** 文档长度用 `cl100k_base` 估算，输入与输出预留的本地预检上限设为 32,768。归档将本地估算标为 `estimated_tokens`，另在每题 `usage` 保存服务端实际用量。结果比较的是共同的本地上限，实际输入长度及服务端 token 数均另行报告。
 
 数据按数据集归档：每个数据集在 `data/<数据集名称>/` 下拥有自己的 `raw/` 和 `processed/`；对应转换代码放在 `ldcqa/datasets/`。原始数据、处理结果和样本清单允许提交 Git，供组员共享相同数据；下载来源、许可证和哈希一并保留。`.env` 密钥与 `outputs/` 本地运行结果仍由 Git 忽略。
 
@@ -169,19 +177,13 @@ python -m ldcqa.datasets.qasper --source data/qasper/raw/qasper-dev-v0.3.json --
 
 ## 运行三个基线
 
-确认 `configs/pilot.json` 中的模型、revision、设备和窗口设置后执行：
+以下是复跑 Qasper 正式设置的示例，会发起真实 API 请求。评审已有结果可直接解压 [Qasper 归档](data/qasper/results/README.md)。
 
 ```powershell
-python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot-evidence.jsonl --output outputs/qasper-pilot-001 --methods full rag llmlingua2 --token-budgets 1024 2048 4096
+python -m ldcqa.run --config configs/matpool-deepseek.json --data data/qasper/processed/protocol-v1/qasper-dev-50-evidence.jsonl --output outputs/qasper-formal-rerun --methods full rag llmlingua2 --token-budgets 1024 2048 4096
 ```
 
-上述命令每题运行全文一次，另外在三个固定预算下各运行一次 RAG 和压缩，共七次问答。也可以分别执行下面三条命令，结果进入同一实验目录：
-
-```powershell
-python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot-evidence.jsonl --output outputs/qasper-pilot-002 --methods full
-python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot-evidence.jsonl --output outputs/qasper-pilot-002 --methods rag --token-budgets 1024 2048 4096
-python -m ldcqa.run --config configs/pilot.json --data data/qasper/processed/qasper-dev-pilot-evidence.jsonl --output outputs/qasper-pilot-002 --methods llmlingua2 --token-budgets 1024 2048 4096
-```
+上述命令每题运行全文一次，另在三档下各运行一次 RAG 和压缩，共 1,127 次问答。MuSiQue 的固定样本、运行和评分入口见 [MuSiQue 数据说明](data/musique/README.md)。
 
 `--methods` 可选一个或多个；省略时使用配置中的方法列表。`--token-budgets` 指定正整数文档长度上限。MatPool配置默认1,024/2,048/4,096，启动脚本采用该设置，不再使用50%。`--budget-ratios`仅为历史复现保留，与固定上限互斥。全文始终只运行一次。生效参数保存到每组的 `config.json`。
 
@@ -267,7 +269,7 @@ outputs/qasper-pilot-002/
 ### Qasper 官方评测
 
 ```powershell
-.venv\Scripts\python.exe -m ldcqa.evaluate_qasper --experiment outputs/matpool-pilot-20261218-135144-253867 --gold data/qasper/raw/qasper-dev-v0.3.json
+.venv\Scripts\python.exe -m ldcqa.evaluate_qasper --experiment outputs/formal-qasper-50-v4-output2048 --gold data/qasper/raw/qasper-dev-v0.3.json --text-evidence-only
 ```
 
 程序直接调用 `third_party/qasper/qasper_evaluator.py`，该文件来自官方 v0.3 发布包，原样保存并校验哈希。使用原始 JSON 中的全部参考标注，按每组 `sample_ids.json` 的 evaluated 清单限定评测范围，防止把未抽样的问题误计为缺失；范围内缺失预测按官方规则计零。保留截断及空回答，不只评分正常回答。
@@ -275,7 +277,7 @@ outputs/qasper-pilot-002/
 每组生成 `qasper_official/`，包含官方格式的 `predictions.jsonl`、原始标注子集 `gold_subset.json`、逐题 `per_question.json` 和 `metrics.json`；根目录生成 `qasper_official_summary.json`。旧答案和旧统计不会被覆盖。可独立运行原脚本复核：
 
 ```powershell
-python third_party/qasper/qasper_evaluator.py --predictions outputs/matpool-pilot-20261218-135144-253867/full/qasper_official/predictions.jsonl --gold outputs/matpool-pilot-20261218-135144-253867/full/qasper_official/gold_subset.json
+python third_party/qasper/qasper_evaluator.py --predictions outputs/formal-qasper-50-v4-output2048/full/qasper_official/predictions.jsonl --gold outputs/formal-qasper-50-v4-output2048/full/qasper_official/gold_subset.json --text_evidence_only
 ```
 
 主指标为官方 **Answer F1**，范围0–1；同时保存 extractive、abstractive、boolean、none 的分项。官方脚本按最高分参考答案的类型归类，多类型标注时与固定题型分组不同；未出现的类型官方输出0，不代表实际评测了该类型。
@@ -284,14 +286,12 @@ python third_party/qasper/qasper_evaluator.py --predictions outputs/matpool-pilo
 
 纯文本实验推荐在官方评测命令后加 `--text-evidence-only`，排除图表金标证据。省略时使用完整官方金标。两种口径都会保存开关值，报告时需明确区分。
 
-证据标注与实际输入一并保存，第一轮先人工检查关键失败样本。重点看必要事实或条件被删、检索只找到部分材料，以及全文输入中证据存在但回答错误的情况。
+证据标注与实际输入一并保存。关键失败样本的核对见 [Qasper 原因分析](docs/实验记录/正式实验原因分析.md)和[跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)。
 
 成本分别查看文档处理、每问题选择和问答生成。`costs.json` 的一次性记录只计一次；不要直接把每题 artifact 中附带的可复用耗时相加。模型加载单独记录。服务返回的 token 用量也与本地计数一起保存。
 
-## 下一步
+## 交接与历史记录
 
-正式实验的长度统计、文献预算核对与50篇抽样设计见 [预算与抽样方案](docs/实验记录/2026-12-18_正式实验预算与抽样方案.md)。已离线生成 `data/qasper/processed/protocol-v1/qasper-dev-50-evidence.jsonl`（50篇、161题）。`configs/protocol-v1-plan.json` 是研究计划，不是可直接交给run.py的运行配置。推荐固定1,024/2,048/4,096本地token上限；必须先通过证据诊断、离线预算可行性检查并实现固定token入口，不能用比例参数直接替代。
-
-先完成小规模真实运行，确认预算利用率、输出格式和失败数量。随后逐例分析三个方法的差异，再决定是否需要顺序消融、其他预算档位或针对性的改进。相关文献和方法细节见 [文献调研](docs/文献调研/README.md)。
+当前待核对事项为成员实名、实际分工和最终提交信息，见[分工核对表](docs/report/contributions.md)。当前实验的适用范围见[中文报告](docs/report/report.md)。`configs/protocol-v1-plan.json` 和 [2026-12-18 预算与抽样方案](docs/实验记录/2026-12-18_正式实验预算与抽样方案.md)是 Qasper 正式运行前的设计记录，复跑使用 `configs/matpool-deepseek.json`。
 
 短文档规则：上限不要求必须用满。RAG始终按相似度选择和排列，不自动换成原序全文；压缩的保留率最多为1，原文加编号已在预算内时无需删减。每题记录实际用量和 `full_source_fits_cap`，不将两种方法输入视为相同。
