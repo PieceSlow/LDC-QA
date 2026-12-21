@@ -1,0 +1,43 @@
+{
+  "version": "project-references-v1",
+  "questions": [
+    {
+      "id": "b6f15fb6279b82e34a5bf4828b7b5ddabfdf1d54",
+      "paper_id": "1912.01214",
+      "question": "which multilingual approaches do they compare with?",
+      "original": [
+        "BIBREF19, BIBREF20",
+        "multilingual NMT (MNMT) BIBREF19"
+      ],
+      "answer": "Pivot-based translation, multilingual neural machine translation (MNMT), and cross-lingual transfer without pretraining.",
+      "section": "Experiments ::: Main Results",
+      "evidence": "Table TABREF19 and TABREF26 report zero-shot results on Europarl and Multi-UN evaluation sets, respectively. We compare our approaches with related approaches of pivoting, multilingual NMT (MNMT) BIBREF19, and cross-lingual transfer without pretraining BIBREF16. The results show that our approaches consistently outperform other approaches across languages and datasets, especially surpass pivoting, which is a strong baseline in the zero-shot scenario that multilingual NMT systems often fail to beat BIBREF19, BIBREF20, BIBREF23. Pivoting translates source to pivot then to target in two steps, causing inefficient translation process. Our approaches use one encoder-decoder model to translate between any zero-shot directions, which is more efficient than pivoting. Regarding the comparison between transfer approaches, our cross-lingual pretraining based transfer outperforms transfer method that does not use pretraining by a large margin.",
+      "rationale": "原参考仅列引文编号或单个方法，未覆盖实验段落明确并列的三类方法。"
+    },
+    {
+      "id": "5a8cc8f80509ea77d8213ed28c5ead501c68c725",
+      "paper_id": "1902.09666",
+      "question": "What is the definition of offensive language?",
+      "original": [
+        " Most prior work focuses on a different aspect of offensive language such as abusive language BIBREF0 , BIBREF1 , (cyber-)aggression BIBREF2 , (cyber-)bullying BIBREF3 , BIBREF4 , toxic comments INLINEFORM0 , hate speech BIBREF5 , BIBREF6 , BIBREF7 , BIBREF8 , BIBREF9 , BIBREF10 , and offensive language BIBREF11 . Prior work has focused on these aspects of offensive language in Twitter BIBREF3 , BIBREF7 , BIBREF8 , BIBREF11 , Wikipedia comments, and Facebook posts BIBREF2 ."
+      ],
+      "answer": "Offensive posts contain profanity or a targeted offense, whether direct or veiled. Insults, threats, and swearing are examples.",
+      "section": "Level A: Offensive language Detection",
+      "evidence": "Offensive (OFF): We label a post as offensive if it contains any form of non-acceptable language (profanity) or a targeted offense, which can be veiled or direct. This category includes insults, threats, and posts containing profane language or swear words.",
+      "rationale": "原参考回顾相关研究领域；论文在 Level A 给出了本数据集使用的操作性定义。"
+    },
+    {
+      "id": "56a8826cbee49560592b2d4b47b18ada236a12b9",
+      "paper_id": "1712.05999",
+      "question": "How did they determine fake news tweets?",
+      "original": [
+        "an expert annotator determined if the tweet fell under a specific category",
+        "Exposure, Characterization, Polarization"
+      ],
+      "answer": "An expert manually labeled tweets as fake news when their text fit one of the fake-news categories described by Rubin et al.",
+      "section": "Introduction",
+      "evidence": "For our study, we used the number of retweets to single-out those that went viral within our sample. Tweets within that subset (viral tweets hereafter) are varied and relate to different topics. We consider that a tweet contains fake news if its text falls within any of the following categories described by Rubin et al. BIBREF7 (see next section for the details of such categories): serious fabrication, large-scale hoaxes, jokes taken at face value, slanted reporting of real facts and stories where the truth is contentious. The dataset BIBREF8 , manually labelled by an expert, has been publicly released and is available to researchers and interested parties.",
+      "rationale": "第一条原标注描述专家和分类但未明确分类依据；第二条列的是分析传播因素的三个维度。原文明确说明判定规则和标注者。"
+    }
+  ]
+}

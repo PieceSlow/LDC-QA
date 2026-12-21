@@ -5,6 +5,7 @@
 - [中文 Markdown 报告（含结果图）](docs/report/report.md)和[阶段交接说明](docs/实验记录/阶段交接说明.md)
 - [Qasper 正式结果](docs/实验记录/正式50篇实验结果分析.md)、[MuSiQue 正式结果](docs/实验记录/MuSiQue正式结果.md)和[否定关系消融](docs/实验记录/否定关系恢复实验.md)
 - [跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)、[Qasper 结果归档](data/qasper/results/README.md)和[扩展结果归档](data/extension-results/README.md)
+- [Qasper 基线实验与分析（独立 Markdown）](docs/report/qasper_baseline_analysis.md)汇总预算效应、置信区间、成本和 4,096 档分组诊断；逐题核查、补充指标及试评记录见[实验记录索引](docs/实验记录/README.md)。
 
 在 1,024 文档 token 上限下，RAG 在 Qasper 上领先原版压缩 9.99 个 Answer F1 百分点。在 MuSiQue 上，压缩的点估计领先 9.63 个百分点，95% 区间跨零。否定短语恢复修复了具体案例，相对原版的总体收益仍不确定。
 
@@ -30,11 +31,13 @@ Qasper 使用 1,024、2,048、4,096 三档。MuSiQue 和否定关系消融使用
 
 ```text
 configs/matpool-deepseek.json 正式实验配置
+configs/matpool-qwen-judge.json  Qwen-Plus 语义裁判配置
 configs/pilot.json            历史试跑配置示例
 configs/smoke.json            离线流程检查配置
 data/examples/demo.jsonl      人工构造的流程样例
 data/qasper/raw/             Qasper 原始数据与下载记录
 data/qasper/processed/       Qasper 抽样结果与样本清单
+data/qasper/results/         正式运行归档与原参考、修订参考两套逐题语义评分
 data/musique/                MuSiQue 固定样本、金标及运行说明
 data/extension-results/      MuSiQue 与否定消融结果归档
 ldcqa/core.py                 统一提示、数据校验、基础 EM/F1
@@ -47,6 +50,9 @@ ldcqa/baselines/compression.py LLMLingua-2 压缩、预算调整与缓存
 ldcqa/baselines/base.py       共用接口与预算异常
 ldcqa/datasets/qasper.py      官方 Qasper JSON 转统一 JSONL
 ldcqa/run.py                  三个基线的共用实验入口
+ldcqa/semantic_judge.py       根据已有回答和指定参考计算语义得分
+ldcqa/evidence_pr.py          离线计算 Qasper 最终引用证据的 Precision 和 Recall
+ldcqa/plot_semantic_accuracy.py 从两套正式评分及成本表重画 Accuracy 图
 tests/test_experiments.py     预算、数据隔离、复用和完整流程检查
 docs/文献调研/                调研与论文阅读报告
 docs/report/                 中文 Markdown 报告和 LaTeX 源稿
@@ -291,6 +297,8 @@ python third_party/qasper/qasper_evaluator.py --predictions outputs/formal-qaspe
 成本分别查看文档处理、每问题选择和问答生成。`costs.json` 的一次性记录只计一次；不要直接把每题 artifact 中附带的可复用耗时相加。模型加载单独记录。服务返回的 token 用量也与本地计数一起保存。
 
 ## 交接与历史记录
+
+Qasper 已有回答可以另外按整题语义评分。评分尺度、离线预检和正式评分命令见[答案语义判分协议](docs/实验记录/Qasper答案语义判分协议.md)。
 
 当前待核对事项为成员实名、实际分工和最终提交信息，见[分工核对表](docs/report/contributions.md)。当前实验的适用范围见[中文报告](docs/report/report.md)。`configs/protocol-v1-plan.json` 和 [2026-12-18 预算与抽样方案](docs/实验记录/2026-12-18_正式实验预算与抽样方案.md)是 Qasper 正式运行前的设计记录，复跑使用 `configs/matpool-deepseek.json`。
 

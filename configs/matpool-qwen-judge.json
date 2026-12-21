@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "reader": {
+    "model": "Qwen-Plus",
+    "base_url": "https://token.matpool.com/v1",
+    "base_url_env": "LDCQA_JUDGE_BASE_URL",
+    "api_key_env": "LDCQA_JUDGE_API_KEY",
+    "require_api_key": true,
+    "max_new_tokens": 2048,
+    "send_seed": false,
+    "timeout_seconds": 180
+  }
+}

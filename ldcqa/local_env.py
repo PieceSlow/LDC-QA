@@ -14,7 +14,7 @@ def load_local_env(path=None):
             continue
         name, value = line.split('=', 1)
         name, value = name.strip(), value.strip()
-        if name not in ('LDCQA_API_KEY', 'LDCQA_BASE_URL'):
+        if name not in ('LDCQA_API_KEY', 'LDCQA_BASE_URL', 'LDCQA_JUDGE_API_KEY', 'LDCQA_JUDGE_BASE_URL'):
             continue
         if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
             value = value[1:-1]

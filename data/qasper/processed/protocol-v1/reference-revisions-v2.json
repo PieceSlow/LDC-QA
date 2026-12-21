@@ -1,0 +1,234 @@
+{
+  "version": "project-references-v2",
+  "questions": [
+    {
+      "id": "b6f15fb6279b82e34a5bf4828b7b5ddabfdf1d54",
+      "paper_id": "1912.01214",
+      "question": "which multilingual approaches do they compare with?",
+      "original": [
+        "BIBREF19, BIBREF20",
+        "multilingual NMT (MNMT) BIBREF19"
+      ],
+      "answer": "Pivot-based translation, multilingual neural machine translation (MNMT), and cross-lingual transfer without pretraining.",
+      "section": "Experiments ::: Main Results",
+      "evidence": "Table TABREF19 and TABREF26 report zero-shot results on Europarl and Multi-UN evaluation sets, respectively. We compare our approaches with related approaches of pivoting, multilingual NMT (MNMT) BIBREF19, and cross-lingual transfer without pretraining BIBREF16. The results show that our approaches consistently outperform other approaches across languages and datasets, especially surpass pivoting, which is a strong baseline in the zero-shot scenario that multilingual NMT systems often fail to beat BIBREF19, BIBREF20, BIBREF23. Pivoting translates source to pivot then to target in two steps, causing inefficient translation process. Our approaches use one encoder-decoder model to translate between any zero-shot directions, which is more efficient than pivoting. Regarding the comparison between transfer approaches, our cross-lingual pretraining based transfer outperforms transfer method that does not use pretraining by a large margin.",
+      "rationale": "原参考仅列引文编号或单个方法，未覆盖实验段落明确并列的三类方法。"
+    },
+    {
+      "id": "5a8cc8f80509ea77d8213ed28c5ead501c68c725",
+      "paper_id": "1902.09666",
+      "question": "What is the definition of offensive language?",
+      "original": [
+        " Most prior work focuses on a different aspect of offensive language such as abusive language BIBREF0 , BIBREF1 , (cyber-)aggression BIBREF2 , (cyber-)bullying BIBREF3 , BIBREF4 , toxic comments INLINEFORM0 , hate speech BIBREF5 , BIBREF6 , BIBREF7 , BIBREF8 , BIBREF9 , BIBREF10 , and offensive language BIBREF11 . Prior work has focused on these aspects of offensive language in Twitter BIBREF3 , BIBREF7 , BIBREF8 , BIBREF11 , Wikipedia comments, and Facebook posts BIBREF2 ."
+      ],
+      "answer": "Offensive posts contain profanity or a targeted offense, whether direct or veiled. Insults, threats, and swearing are examples.",
+      "section": "Level A: Offensive language Detection",
+      "evidence": "Offensive (OFF): We label a post as offensive if it contains any form of non-acceptable language (profanity) or a targeted offense, which can be veiled or direct. This category includes insults, threats, and posts containing profane language or swear words.",
+      "rationale": "原参考回顾相关研究领域；论文在 Level A 给出了本数据集使用的操作性定义。"
+    },
+    {
+      "id": "56a8826cbee49560592b2d4b47b18ada236a12b9",
+      "paper_id": "1712.05999",
+      "question": "How did they determine fake news tweets?",
+      "original": [
+        "an expert annotator determined if the tweet fell under a specific category",
+        "Exposure, Characterization, Polarization"
+      ],
+      "answer": "An expert manually labeled tweets as fake news when their text fit one of the fake-news categories described by Rubin et al.",
+      "section": "Introduction",
+      "evidence": "For our study, we used the number of retweets to single-out those that went viral within our sample. Tweets within that subset (viral tweets hereafter) are varied and relate to different topics. We consider that a tweet contains fake news if its text falls within any of the following categories described by Rubin et al. BIBREF7 (see next section for the details of such categories): serious fabrication, large-scale hoaxes, jokes taken at face value, slanted reporting of real facts and stories where the truth is contentious. The dataset BIBREF8 , manually labelled by an expert, has been publicly released and is available to researchers and interested parties.",
+      "rationale": "第一条原标注描述专家和分类但未明确分类依据；第二条列的是分析传播因素的三个维度。原文明确说明判定规则和标注者。"
+    },
+    {
+      "id": "bcc0cd4e262f2db4270429ab520971bcf39414cf",
+      "paper_id": "2001.09215",
+      "question": "How many tweets were collected?",
+      "original": [
+        "$19,300$, added 2500 randomly sampled tweets",
+        "$19,300$ tweets"
+      ],
+      "answer": "19,300 tweets were collected with the extracted lexicons and another 2,500 were sampled randomly (21,800 together).",
+      "section": "Proposed Methodology",
+      "evidence": "We aimed to mimic the presence of sparse/noisy content distribution, mandating the need to curate a novel dataset via specific lexicons. We scraped 500 random posts from recognized transport forum. A pool of 50 uni/bi-grams was created based on tf-idf representations, extracted from the posts, which was further pruned by annotators. Querying posts on Twitter with extracted lexicons led to a collection of $19,300$ tweets. In order to have lexical diversity, we added 2500 randomly sampled tweets to our dataset. In spite of the sparse nature of these posts, the lexical characteristics act as information cues.",
+      "rationale": "两条标注统计范围不同，区分按词表检索数与合并后总数。"
+    },
+    {
+      "id": "05887a8466e0a2f0df4d6a5ffc5815acd7d9066a",
+      "paper_id": "1706.06894",
+      "question": "Which SVM approach resulted in the best performance?",
+      "original": [
+        "Target-1"
+      ],
+      "answer": "For Target-1, the stronger target overall, unigrams alone outperform adding hashtag presence. On Target-2 adding the hashtag feature improves F-measure relative to unigrams alone.",
+      "section": "Stance Detection Experiments Using SVM Classifiers",
+      "evidence": "When the results given in Table TABREF2 are compared with the results in Table TABREF1 , a slight decrease in F-Measure (0.5%) for Target-1 is observed, while the overall F-Measure value for Target-2 has increased by 1.8%. Although we could not derive sound conclusions mainly due to the relatively small size of our data set, the increase in the performance of the SVM classifier Target-2 is an encouraging evidence for the exploitation of hashtags in a stance detection system. We leave other ways of exploiting hashtags for stance detection as a future work.",
+      "rationale": "Target-1 是俱乐部目标，并非 SVM 特征配置；按目标说明结果。"
+    },
+    {
+      "id": "1be54c5b3ea67d837ffba2290a40c1e720d9587f",
+      "paper_id": "1806.00738",
+      "question": "Is the position in the sequence part of the input?",
+      "original": [
+        "No",
+        "Yes"
+      ],
+      "answer": "The sequence order is encoded implicitly by successive LSTM inputs and by having a different decoder for each image position; no separate numerical position feature is described.",
+      "section": "Conclusions and Future Work",
+      "evidence": "Our visual storyteller incorporates a context encoder and multiple independent decoders to the image description architecture by BIBREF0 to generate stories from image sequences. Having an independent decoder for each position of the image sequence, allowed our visual storyteller to build more specific language models using the context vector as its first state and the image embedding as its first input. In the internal track of the Visual Storytelling Challenge 2018, we obtained competitive METEOR scores in both the public and hidden test sets and performed well in the human evaluation.",
+      "rationale": "原参考同时接受 Yes 和 No；区分显式位置输入和隐式顺序。"
+    },
+    {
+      "id": "c37f65c9f0d543a35c784263b79236ccf1c44fac",
+      "paper_id": "1806.00738",
+      "question": "What model is used to encode the images?",
+      "original": [
+        "a Convolutional Neural Network (CNN)",
+        "LSTM"
+      ],
+      "answer": "Inception V3 (a CNN) extracts the image representations; an LSTM encodes their ordered sequence.",
+      "section": "Encoder",
+      "evidence": "The model's first component is a Recurrent Neural Network (RNN), more precisely an LSTM that summarizes the sequence of images. At every timestep $t$ the network takes as input an image $I_i$ where $i\\in \\lbrace 1,2,3,4,5\\rbrace $ from the sequence. At time $t=5$ , the LSTM has encoded the 5 images and provides the sequence's context through its last hidden state denoted by $h_e^{(t)}$ . The representation of the images was obtained through Inception V3.",
+      "rationale": "两个原答案分别指图像特征提取器和序列编码器，单列模型名会混淆两层。"
+    },
+    {
+      "id": "5260cb56b7d127772425583c5c28958c37cb9bea",
+      "paper_id": "1701.04056",
+      "question": "How long of dialog history is captured?",
+      "original": [
+        "two previous turns",
+        "160"
+      ],
+      "answer": "The current turn directly uses the preceding two turns: the last state of turn k-1 supplies context and the last state of turn k-2 initializes the current turn.",
+      "section": "Interactive Dialog Context LM",
+      "evidence": "The previously proposed contextual language models, such as DRNNLM and CCDCLM, treat dialog history as a sequence of inputs, without modeling dialog interactions. A dialog turn from one speaker may not only be a direct response to the other speaker's query, but also likely to be a continuation of his own previous statement. Thus, when modeling turn $k$ in a dialog, we propose to connect the last RNN state of turn $k-2$ directly to the starting RNN state of turn $k$ , instead of letting it to propagate through the RNN for turn $k-1$ . The last RNN state of turn $k-1$ serves as the context vector to turn $k$ , which is fed to turn $k$ 's RNN hidden state at each time step together with the word input. The model architecture is as shown in Figure 2 . The context vector $c$ and the initial RNN hidden state for the $k$ th turn $h^{\\mathbf {U}_k}_{0}$ are defined as: ",
+      "rationale": "160 是单轮的长度上限，不能作为对话历史的轮数。"
+    },
+    {
+      "id": "e4a315e9c190cf96493eefe04ce4ba6ae6894550",
+      "paper_id": "1909.01296",
+      "question": "How does PolyResponse architecture look like?",
+      "original": [
+        "Henderson:2017, MobileNet model"
+      ],
+      "answer": "PolyResponse encodes dialogue contexts and candidate responses for retrieval; a photo encoder on a pretrained MobileNet maps images into the same response space for similarity-based search.",
+      "section": "PolyResponse: Conversational Search ::: Data Source 2: Yelp.",
+      "evidence": "Once the text encoding sub-networks are trained, a photo encoder is learned on top of a pretrained MobileNet CNN, using data taken from the Yelp Open dataset: it contains around 200K photos and their captions. Training of the multi-modal sub-network then maximises the similarity of captions encoded with the response encoder $h_r$ to the photo representation $h_p$. As a result, we can compute the score of a photo given a context using the cosine similarity of the respective vectors. A photo will be scored highly if it looks like its caption would be a good response to the current context.",
+      "rationale": "原参考只给引文和模型名，遗漏系统如何匹配上下文、回复和图片。"
+    },
+    {
+      "id": "6bbbb9933aab97ce2342200447c6322527427061",
+      "paper_id": "1912.03804",
+      "question": "How id Depechemood trained?",
+      "original": [
+        "By multiplying crowd-annotated document-emotion matrix with emotion-word matrix. ",
+        "researchers asked subjects to report their emotions after reading each article, multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words, Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories"
+      ],
+      "answer": "Readers label their emotions after reading news articles. The document-emotion and word-document matrices are combined to derive emotion scores for words.",
+      "section": "Method ::: Emotion detection",
+      "evidence": "Depechemood is a lexicon-based emotion detection method gathered from crowd-annotated news BIBREF24. Drawing on approximately 23.5K documents with average of 500 words per document from rappler.com, researchers asked subjects to report their emotions after reading each article. They then multiplied the document-emotion matrix and word-document matrix to derive emotion-word matrix for these words. Due to limitations of their experiment setup, the emotion categories that they present does not exactly match the emotions from the Plutchik wheel categories. However, they still provide a good sense of the general feeling of an individual after reading an article. The emotion categories of Depechemood are: AFRAID, AMUSED, ANGRY, ANNOYED, DON'T CARE, HAPPY, INSPIRED, SAD. Depechemood simply creates dictionaries of words where each word has scores between 0 and 1 for all of these 8 emotion categories. We present our finding using this approach in the result section.",
+      "rationale": "一条原参考把输出的 emotion-word 矩阵当成输入。"
+    },
+    {
+      "id": "968b7c3553a668ba88da105eff067d57f393c63f",
+      "paper_id": "1712.05999",
+      "question": "What is their definition of tweets going viral?",
+      "original": [
+        "Viral tweets are the ones that are retweeted more than 1000 times",
+        "those that contain a high number of retweets"
+      ],
+      "answer": "In this study a tweet is viral if it was retweeted more than 1,000 times.",
+      "section": "Data and Methodology",
+      "evidence": "One straightforward way of sharing information on Twitter is by using the retweet functionality, which enables a user to share a exact copy of a tweet with his followers. Among the reasons for retweeting, Body et al. BIBREF15 reported the will to: 1) spread tweets to a new audience, 2) to show one’s role as a listener, and 3) to agree with someone or validate the thoughts of others. As indicated, our initial interest is to characterize tweets containing fake news that went viral (as they are the most harmful ones, as they reach a wider audience), and understand how it differs from other viral tweets (that do not contain fake news). For our study, we consider that a tweet went viral if it was retweeted more than 1000 times.",
+      "rationale": "原参考中的“许多”缺少论文操作性定义中的阈值。"
+    },
+    {
+      "id": "49eb52b3ec0647e165a5e41488088c80a20cc78f",
+      "paper_id": "1905.10851",
+      "question": "What aspects of discussion are relevant to instructor intervention, according to the attention mechanism?",
+      "original": [
+        "context inference"
+      ],
+      "answer": "The relevant context is the sequence of student posts that motivates an intervention; attention selects the relevant portion of the thread rather than treating all posts as equally relevant.",
+      "section": "Conclusion",
+      "evidence": "We predict instructor intervention on student discussions by first inferring the optimal size of the context needed to decide on the intervention decision for the intervened post. We first show that a structured representation of the complete thread as the context is better than a bag-of-words, feature-rich representation. We then propose attention-based models to infer and select a context – defined as a contiguous subsequence of student posts – to improve over a model that always takes the complete thread as a context to prediction intervention. Our Any Post Attention (APA) model enables instructors to tune the model to predict intervention early or late. We posit our APA model will enable MOOC instructors employing varying pedagogical styles to use the model equally well. We introspect the attention models' performance across threads of varying lengths and show that APA predicts intervention on longer threads, which possesses more candidate contexts, better.",
+      "rationale": "context inference 只给任务名，未说明关注的讨论内容。"
+    },
+    {
+      "id": "113d791df6fcfc9cecfb7b1bebaf32cc2e4402ab",
+      "paper_id": "1708.01464",
+      "question": "how is model compactness measured?",
+      "original": [
+        "Using file size on disk",
+        "15.4 MB"
+      ],
+      "answer": "By the storage size of the model files, measured in MB.",
+      "section": "High Resource Results",
+      "evidence": "Even if LangID-High does not present a more accurate result, it does present a more compact one: LangID-High is 15.4 MB, while the combined wFST high resource models are 197.5 MB.",
+      "rationale": "15.4 MB 是一个模型的测量结果，问题询问测量方式。"
+    },
+    {
+      "id": "4a4ce942a7a6efd1fa1d6c91dedf7a89af64b729",
+      "paper_id": "1608.08188",
+      "question": "How is the data used for training annotated?",
+      "original": [
+        "The number of redundant answers to collect from the crowd is predicted to efficiently capture the diversity of all answers from all visual questions."
+      ],
+      "answer": "Ten crowdsourced answers are collected per visual question. Agreement is labeled when at least nine answers match exactly after preprocessing; otherwise the label is disagreement.",
+      "section": "Prediction Systems",
+      "evidence": "A visual question is assigned either an answer agreement or disagreement label. To assign labels, we employ 10 crowdsourced answers for each visual question. A visual question is assigned an answer agreement label when there is an exact string match for 9 of the 10 crowdsourced answers (after answer pre-preprocessing, as discussed in the previous section) and an answer disagreement label otherwise. Our rationale is to permit the possibility of up to one “careless/spam\" answer per visual question. The outcome of our labeling scheme is that a disagreement label is agnostic to the specific cause of disagreement and rather represents the many causes (described above).",
+      "rationale": "原参考描述下游预算分配，论文单独给出了训练标签生成规则。"
+    },
+    {
+      "id": "16535db1d73a9373ffe9d6eedaa2369cefd91ac4",
+      "paper_id": "2004.03354",
+      "question": "What in-domain text did they use?",
+      "original": [
+        "PubMed+PMC",
+        "PubMed+PMC (the data used for BioBERTv1.0) and/or CORD-19 (Covid-19 Open Research Dataset)"
+      ],
+      "answer": "PubMed and PMC biomedical text and the CORD-19 corpus for the coronavirus-domain experiments; the combination depends on the experiment.",
+      "section": "Introduction",
+      "evidence": "In Section SECREF4, we use the proposed method to domain-adapt BERT on PubMed+PMC (the data used for BioBERTv1.0) and/or CORD-19 (Covid-19 Open Research Dataset). We improve over general-domain BERT on eight out of eight biomedical NER tasks, using a fraction of the compute cost associated with BioBERT. In Section SECREF5, we show how to quickly adapt an existing Question Answering model to text about the Covid-19 pandemic, without any target-domain Language Model pretraining or finetuning.",
+      "rationale": "原参考只列 PubMed+PMC 时遗漏另一项实验使用的 CORD-19。"
+    },
+    {
+      "id": "2c59528b6bc5b5dc28a7b69b33594b274908cca6",
+      "paper_id": "1905.11268",
+      "question": "What is a semicharacter architecture?",
+      "original": [
+        "A semi-character based RNN (ScRNN) treats the first and last characters individually, and is agnostic to the ordering of the internal characters",
+        "processes a sentence of words with misspelled characters, predicting the correct words at each step"
+      ],
+      "answer": "ScRNN represents the first and last characters separately and the interior characters as an unordered bag; this semi-character representation is used for word recognition.",
+      "section": "ScRNN with Backoff",
+      "evidence": "Inspired by the psycholinguistic studies BIBREF5 , BIBREF4 , BIBREF7 proposed a semi-character based RNN (ScRNN) that processes a sentence of words with misspelled characters, predicting the correct words at each step. Let $s = \\lbrace w_1, w_2, \\dots , w_n\\rbrace $ denote the input sentence, a sequence of constituent words $w_i$ . Each input word ( $w_i$ ) is represented by concatenating (i) a one hot vector of the first character ( $\\mathbf {w_{i1}}$ ); (ii) a one hot representation of the last character ( $\\mathbf {w_{il}}$ , where $l$ is the length of word $w_i$ ); and (iii) a bag of characters representation of the internal characters ( $\\sum _{j=2}^{l-1}\\mathbf {w_{ij}})$ . ScRNN treats the first and the last characters individually, and is agnostic to the ordering of the internal characters. Each word, represented accordingly, is then fed into a BiLSTM cell. At each sequence step, the training target is the correct corresponding word (output dimension equal to vocabulary size), and the model is optimized with cross-entropy loss.",
+      "rationale": "单独描述纠错任务未回答表示结构。结构和用途一起列明。"
+    },
+    {
+      "id": "bc730e4d964b6a66656078e2da130310142ab641",
+      "paper_id": "1912.00667",
+      "question": "What type of classifiers are used?",
+      "original": [
+        "probabilistic model",
+        "Logistic Regression, Multilayer Perceptron"
+      ],
+      "answer": "Logistic regression and a multilayer perceptron (MLP).",
+      "section": "Experiments and Results ::: Experimental Setup",
+      "evidence": "Comparison Methods. To demonstrate the generality of our approach on different event detection models, we consider Logistic Regression (LR) BIBREF1 and Multilayer Perceptron (MLP) BIBREF2 as the target models. As the goal of our experiments is to demonstrate the effectiveness of our approach as a new model training technique, we use these widely used models. Also, we note that in our case other neural network models with more complex network architectures for event detection, such as the bi-directional LSTM BIBREF17, turn out to be less effective than a simple feedforward network. For both LR and MLP, we evaluate our proposed human-AI loop approach for keyword discovery and expectation estimation by comparing against the weakly supervised learning method proposed by BIBREF1 (BIBREF1) and BIBREF17 (BIBREF17) where only one initial keyword is used with an expectation estimated by an individual expert.",
+      "rationale": "probabilistic model 只给模型类别，未指明实际测试的分类器。"
+    },
+    {
+      "id": "fd8e23947095fe2230ffe1a478945829b09c8c95",
+      "paper_id": "1811.00147",
+      "question": "How are meaningful chains in the graph selected?",
+      "original": [
+        "No",
+        "utilize the machinery of language modeling using deep neural networks to learn Dolores embeddings."
+      ],
+      "answer": "Entity-relation chains are sampled by second-order random walks on the graph using the node2vec bias parameters p and q to control the walk.",
+      "section": "Dolores: Path Generator",
+      "evidence": "Let S denote the set of entity-relation chains obtained by doing random walks in the knowledge graph. We adopt a component of node2vec BIBREF30 to construct S. In particular, we perform a 2nd order random walk with two parameters p and q that determine the degree of breadth-first sampling and depth-first sampling. Specifically as Grover and Leskovec ( BIBREF30 ) described, p controls the likelihood of immediately revisiting a node in the walk whereas q controls whether the walk is biased towards nodes close to starting node or away from starting node. We emphasize that while node2vec has additional steps to learn dense continuous representations of nodes, we adopt only its first component to generate a corpus of random walks representing paths in knowledge graphs.",
+      "rationale": "一条参考为 No，另一条描述路径生成后的嵌入训练；二者均未给选链方法。"
+    }
+  ]
+}
