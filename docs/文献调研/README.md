@@ -1,4 +1,4 @@
-# 长文档问答文献调研
+# 长文档问答文献调研-Slow
 
 本轮主题：压缩、检索与全文长上下文的受控比较，以及可能产生方法改进的失败机制与现实约束。核实日期：**2026-12-09**。
 
@@ -16,12 +16,12 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [01 受控比较与长上下文机制](01_受控比较与长上下文机制.md) | DOS RAG、SELF-ROUTE、位置效应、Diffusion/Scope、证据归因、真实上下文利用 |
-| [02 压缩方法](02_压缩方法.md) | LLMLingua、LLMLingua-2、LongLLMLingua、CompAct |
-| [03 检索实现与现实成本](03_检索实现与现实成本.md) | RAG 实践、Adaptive-k、SetR、SAKI-RAG、LongRAG、TurboRAG |
-| [04 数据集与评测](04_数据集与评测.md) | LongBench、LongBench v2、Qasper、MuSiQue |
-| [05 阶段结论与后续问题](05_阶段结论与后续问题.md) | 已有研究覆盖范围、可能深入的机制、下一步精读与小实验建议 |
-| [06 DOS RAG 与 LLMLingua-2 深入阅读](06_DOS-RAG与LLMLingua-2深入阅读报告.md) | 正文与附录分析、关键结果、官方实现接口、第一轮基线与诊断建议；2026-12-14 新增 |
+| [01 受控比较与长上下文机制](01_受控比较与长上下文机制-Slow.md) | DOS RAG、SELF-ROUTE、位置效应、Diffusion/Scope、证据归因、真实上下文利用 |
+| [02 压缩方法](02_压缩方法-Slow.md) | LLMLingua、LLMLingua-2、LongLLMLingua、CompAct |
+| [03 检索实现与现实成本](03_检索实现与现实成本-Slow.md) | RAG 实践、Adaptive-k、SetR、SAKI-RAG、LongRAG、TurboRAG |
+| [04 数据集与评测](04_数据集与评测-Slow.md) | LongBench、LongBench v2、Qasper、MuSiQue |
+| [05 阶段结论与后续问题](05_阶段结论与后续问题-Slow.md) | 已有研究覆盖范围、可能深入的机制、下一步精读与小实验建议 |
+| [06 DOS RAG 与 LLMLingua-2 深入阅读](06_DOS-RAG与LLMLingua-2深入阅读报告-Slow.md) | 正文与附录分析、关键结果、官方实现接口、第一轮基线与诊断建议；2026-12-14 新增 |
 | [defense.txt](defense.txt) | 第 06 份报告的防御性说明与审阅备忘 |
 | [参考文献 BibTeX](references.bib) | 20 篇论文的引用条目；最终写报告前建议再核对作者名与 LaTeX 兼容性 |
 
@@ -39,3 +39,7 @@
 - `sources/verified_papers.json` 保存逐篇官方元数据和英文摘要；`sources/*.html` 为本轮读取的官方目录/论文页面快照。
 - `reading_notes.json` 保存中文译文与独立分析；`collect_sources.py`、`build_review.py` 用于收集公开来源和整理文档。这些是调研辅助文件，未启动问答 baseline 或实验代码实现。
 - 初始选题提及的 LaRA、SARA、SCBench 等缩写，本轮未完成其对应论文的正式发表核实，故不把它们写入已核实清单。SARA、CompAct、LongRAG 等名称存在或可能存在重名，后续必须以原题、作者和正式链接定位。
+
+## 第四条基线的选型
+
+[查询感知压缩基线选型](08_查询感知压缩基线选型-Slow.md) 比较 LongLLMLingua 与 CompAct，并记录固定预算、段落引用和成本统计的接入条件。

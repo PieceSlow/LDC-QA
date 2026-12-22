@@ -108,8 +108,10 @@ def score(prediction, answers):
 def validate_config(config):
     """提前拒绝非法方法、比例和长度设置，避免加载模型后才发现配置错误。"""
     methods = config.get('methods', [])
-    if not methods or len(set(methods)) != len(methods) or any(m not in ('full', 'rag', 'llmlingua2') for m in methods):
-        raise ValueError('Select unique methods from full, rag, llmlingua2')
+    if not methods or len(set(methods)) != len(methods) or any(m not in ('full', 'rag', 'llmlingua2', 'longllmlingua') for m in methods):
+        raise ValueError('Select unique baseline methods')
+    if 'longllmlingua' in methods and not (config.get('longllmlingua', {}).get('contexts') and config.get('token_budgets')):
+        raise ValueError('longllmlingua requires --prepared-contexts and fixed token budgets')
     ratios = config.get('budget_ratios', [])
     fixed = config.get('token_budgets', [])
     if ratios and fixed:

@@ -21,13 +21,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('original', 'revised', 'experiment', 'costs', 'output'):
         parser.add_argument('--' + key, type=Path, required=True)
+    parser.add_argument('--additional-original', type=Path)
+    parser.add_argument('--additional-revised', type=Path)
     args = parser.parse_args()
     original, revised = read_scores(args.original), read_scores(args.revised)
+    for target, path in ((original, args.additional_original), (revised, args.additional_revised)):
+        if path:
+            extra = read_scores(path)
+            if target.keys() & extra.keys():
+                raise ValueError('Duplicate score groups')
+            target.update(extra)
     with args.costs.open(encoding='utf-8-sig') as stream:
         rows = list(csv.DictReader(stream))
     groups = {(args.experiment / r['group']).resolve() for r in rows}
-    if len(groups) != 7 or groups != original.keys() or groups != revised.keys():
-        raise ValueError('Expected seven matching baseline groups')
+    if groups != original.keys() or groups != revised.keys():
+        raise ValueError('Expected matching baseline groups')
     for row in rows:
         group = (args.experiment / row['group']).resolve()
         ids = set(json.loads((group / 'sample_ids.json').read_text())['evaluated'])
@@ -56,6 +64,8 @@ def main():
     fig.suptitle('Qasper 长文档问答：回答正确率与成本', fontsize=17, y=.97)
     methods = {'full': ('LC 全文', '#343434'), 'rag': ('RAG', '#2474b5'),
                'llmlingua2': ('LLMLingua-2', '#c45e2c')}
+    if any(r['method'] == 'longllmlingua' for r in rows):
+        methods['longllmlingua'] = ('LongLLMLingua', '#3a9660')
     markers = {'': '*', '1024': 'o', '2048': 's', '4096': '^'}
     legend = [Line2D([], [], color=color, lw=2, label=name) for name, color in methods.values()]
     legend += [Line2D([], [], color='#666', marker=m, ls='none', label=b or '全文')
@@ -82,7 +92,9 @@ def main():
             ax.grid(axis='y', alpha=.22)
             ax.spines[['top','right']].set_visible(False)
         axis_row[0].set_ylabel(('原参考' if index == 0 else '项目修订参考') + ' · Accuracy（%）')
-    fig.text(.09,.045,'每点 161 题，4/4 分计为答对。成本取自基线实验；压缩 1024 的原始耗时含一次约 1550 秒的异常记录。',fontsize=9)
+    note = '每点 161 题，4/4 分计为答对。旧基线为 CPU，LongLLMLingua 为 TITAN RTX；耗时未含模型加载。'
+    fig.text(.09,.045,note if args.additional_original else
+             '每点 161 题，4/4 分计为答对。成本取自基线实验；压缩 1024 的原始耗时含一次约 1550 秒的异常记录。',fontsize=9)
     for ext in ('pdf','png'):
         fig.savefig(args.output / ('cost_accuracy.' + ext), dpi=180)
     plt.close(fig)

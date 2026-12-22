@@ -3,9 +3,9 @@
 已完成 Qasper 正式基线（50 篇、161 题）、MuSiQue-Ans 正式基线（48 题）、Qasper 否定词与短语恢复消融，以及跨数据集的逐题证据分析。实验结果已归档，可离线复核。当前处于报告与交接整理阶段。
 
 - [中文 Markdown 报告（含结果图）](docs/report/report.md)和[阶段交接说明](docs/实验记录/阶段交接说明.md)
-- [Qasper 正式结果](docs/实验记录/正式50篇实验结果分析.md)、[MuSiQue 正式结果](docs/实验记录/MuSiQue正式结果.md)和[否定关系消融](docs/实验记录/否定关系恢复实验.md)
+- [Qasper 正式结果](docs/实验记录/正式50篇实验结果分析-Slow.md)、[MuSiQue 正式结果](docs/实验记录/MuSiQue正式结果.md)和[否定关系消融](docs/实验记录/否定关系恢复实验.md)
 - [跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)、[Qasper 结果归档](data/qasper/results/README.md)和[扩展结果归档](data/extension-results/README.md)
-- [Qasper 基线实验与分析（独立 Markdown）](docs/report/qasper_baseline_analysis.md)汇总预算效应、置信区间、成本和 4,096 档分组诊断；逐题核查、补充指标及试评记录见[实验记录索引](docs/实验记录/README.md)。
+- [Qasper 基线实验与分析（独立 Markdown）](docs/report/qasper_baseline_analysis-Slow.md)汇总预算效应、置信区间、成本和 4,096 档分组诊断；逐题核查、补充指标及试评记录见[实验记录索引](docs/实验记录/README.md)。
 
 在 1,024 文档 token 上限下，RAG 在 Qasper 上领先原版压缩 9.99 个 Answer F1 百分点。在 MuSiQue 上，压缩的点估计领先 9.63 个百分点，95% 区间跨零。否定短语恢复修复了具体案例，相对原版的总体收益仍不确定。
 
@@ -150,7 +150,7 @@ python -m ldcqa.run --config configs/matpool-deepseek.json --data data/qasper/pr
 .venv\Scripts\python.exe -m ldcqa.start_pilot --data data/qasper/processed/qasper-dev-diagnostic-evidence.jsonl
 ```
 
-首次试跑分析见 [实验记录](docs/实验记录/2026-12-18_首次基线试跑分析.md)。离线复核现有结果可执行 `python -m ldcqa.analyze --experiment outputs/实验目录`，新增 `analysis.json`。新代码将截断标记为 `truncated`，空回答标记为 `empty_answer`，其他异常结束标记为 `unexpected_finish`；全样本得分与完整回答子集分开统计。提示版本也纳入实验身份，修改提示后使用新实验目录。
+首次试跑分析见 [实验记录](docs/实验记录/2026-12-18_首次基线试跑分析-Slow.md)。离线复核现有结果可执行 `python -m ldcqa.analyze --experiment outputs/实验目录`，新增 `analysis.json`。新代码将截断标记为 `truncated`，空回答标记为 `empty_answer`，其他异常结束标记为 `unexpected_finish`；全样本得分与完整回答子集分开统计。提示版本也纳入实验身份，修改提示后使用新实验目录。
 
 **正式 MatPool 实验采用本地预算口径。** 文档长度用 `cl100k_base` 估算，输入与输出预留的本地预检上限设为 32,768。归档将本地估算标为 `estimated_tokens`，另在每题 `usage` 保存服务端实际用量。结果比较的是共同的本地上限，实际输入长度及服务端 token 数均另行报告。
 
@@ -211,7 +211,7 @@ Qasper转换器保存 `paragraphs` 列表，保持原始段落字符串。模型
 
 程序保留 `raw_response`、解析后的 `answer`、`predicted_evidence_ids` 和 `predicted_evidence`。答案字段单独评分；JSON错误记为 `format_error`，不存在或未显示的引用记为 `invalid_evidence`，不从参考证据补全。
 
-先使用四题的 `qasper-dev-diagnostic-evidence.jsonl` 验证格式和输出额度，再扩大实验；默认启动入口使用31题的 `qasper-dev-pilot-evidence.jsonl`。旧版无证据实验保留作预实验，不再单独扩样。详见 [统一方案](docs/实验记录/2026-12-18_统一答案与证据输出方案.md)。
+先使用四题的 `qasper-dev-diagnostic-evidence.jsonl` 验证格式和输出额度，再扩大实验；默认启动入口使用31题的 `qasper-dev-pilot-evidence.jsonl`。旧版无证据实验保留作预实验，不再单独扩样。详见 [统一方案](docs/实验记录/2026-12-18_统一答案与证据输出方案-Slow.md)。
 
 ### 检索规则
 
@@ -292,14 +292,30 @@ python third_party/qasper/qasper_evaluator.py --predictions outputs/formal-qaspe
 
 纯文本实验推荐在官方评测命令后加 `--text-evidence-only`，排除图表金标证据。省略时使用完整官方金标。两种口径都会保存开关值，报告时需明确区分。
 
-证据标注与实际输入一并保存。关键失败样本的核对见 [Qasper 原因分析](docs/实验记录/正式实验原因分析.md)和[跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)。
+证据标注与实际输入一并保存。关键失败样本的核对见 [Qasper 原因分析](docs/实验记录/正式实验原因分析-Slow.md)和[跨数据集证据分析](docs/实验记录/跨数据集证据分析.md)。
 
 成本分别查看文档处理、每问题选择和问答生成。`costs.json` 的一次性记录只计一次；不要直接把每题 artifact 中附带的可复用耗时相加。模型加载单独记录。服务返回的 token 用量也与本地计数一起保存。
 
 ## 交接与历史记录
 
-Qasper 已有回答可以另外按整题语义评分。评分尺度、离线预检和正式评分命令见[答案语义判分协议](docs/实验记录/Qasper答案语义判分协议.md)。
+Qasper 已有回答可以另外按整题语义评分。评分尺度、离线预检和正式评分命令见[答案语义判分协议](docs/实验记录/Qasper答案语义判分协议-Slow.md)。
 
-当前待核对事项为成员实名、实际分工和最终提交信息，见[分工核对表](docs/report/contributions.md)。当前实验的适用范围见[中文报告](docs/report/report.md)。`configs/protocol-v1-plan.json` 和 [2026-12-18 预算与抽样方案](docs/实验记录/2026-12-18_正式实验预算与抽样方案.md)是 Qasper 正式运行前的设计记录，复跑使用 `configs/matpool-deepseek.json`。
+当前待核对事项为成员实名、实际分工和最终提交信息，见[分工核对表](docs/report/contributions.md)。当前实验的适用范围见[中文报告](docs/report/report.md)。`configs/protocol-v1-plan.json` 和 [2026-12-18 预算与抽样方案](docs/实验记录/2026-12-18_正式实验预算与抽样方案-Slow.md)是 Qasper 正式运行前的设计记录，复跑使用 `configs/matpool-deepseek.json`。
 
 短文档规则：上限不要求必须用满。RAG始终按相似度选择和排列，不自动换成原序全文；压缩的保留率最多为1，原文加编号已在预算内时无需删减。每题记录实际用量和 `full_source_fits_cap`，不将两种方法输入视为相同。
+
+## 查询感知压缩小样
+
+LongLLMLingua 分两步运行。服务器读取与本地同一批题目的 `id`、`document_id`、`context`、`paragraphs`、`question`，输出压缩正文、可见段号和逐题处理时间。可以从服务器输入文件中删除答案和证据标注。下载的因果语言模型目录和版本由运行者传入。
+
+```sh
+python -m ldcqa.prepare_longllmlingua --data questions.jsonl --model-dir model --model-revision REVISION --token-budgets 1024 2048 4096 --output contexts.json
+```
+
+将 `contexts.json` 传回本地，使用同一批题目的带答案 JSONL 和原回答配置运行。输出目录与原基线分开。每条记录的文档、段落、问题和预算都必须能与压缩包匹配。
+
+```sh
+python -m ldcqa.run --config configs/matpool-deepseek.json --methods longllmlingua --prepared-contexts contexts.json --data pilot.jsonl --token-budgets 1024 2048 4096 --output outputs/query-aware-pilot-answers
+```
+
+`selection_wall_seconds` 包含服务器逐题压缩耗时和本地读取该题上下文的耗时，服务器的模型加载时间单列在 manifest 的 local_models.longllmlingua 中。两个设备的配置应随耗时一起报告。选型与三档预算的分析目的见[查询感知压缩基线选型](docs/文献调研/08_查询感知压缩基线选型-Slow.md)。

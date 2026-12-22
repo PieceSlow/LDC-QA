@@ -23,6 +23,7 @@ from .core import (PROMPT_VERSION, SYSTEM, digest, messages, read_jsonl,
 from .baselines.base import BudgetError
 from .baselines.compression import Compression
 from .baselines.lc import LC
+from .baselines.longllmlingua import PreparedContexts, selection_key
 from .baselines.rag import RAG
 from .evidence import document_blocks, parse_answer, render_blocks
 
@@ -153,6 +154,15 @@ def run_batch(config, data_path, output_path, mock=False):
         # 只加载本次选择的方法，跑全文时不需要检索模型或压缩模型。
         baselines = {}
         manifest['local_models'] = {}
+        if 'longllmlingua' in config['methods']:
+            prepared = PreparedContexts(config['longllmlingua']['contexts'])
+            for s in usable:
+                blocks = document_blocks(s['context'], s.get('paragraphs'))
+                for budget in config['token_budgets']:
+                    if selection_key(s['document_id'], blocks, s['question'], budget) not in prepared.rows:
+                        raise ValueError(f"Missing prepared context for {s['id']} at {budget} tokens")
+            baselines['longllmlingua'] = prepared
+            manifest['local_models']['longllmlingua'] = prepared.metadata
         if 'full' in config['methods']:
             baselines['full'] = LC(tokenizer)
         if 'rag' in config['methods']:
@@ -248,6 +258,12 @@ def run_batch(config, data_path, output_path, mock=False):
                         record.update(status='error', error_type=type(exc).__name__, error=str(exc), error_stage=stage)
                     if 'selection_wall_seconds' not in record:
                         record['selection_wall_seconds'] = time.perf_counter() - select_start
+                    if method == 'longllmlingua':
+                        key = selection_key(sample['document_id'], blocks, sample['question'], budget)
+                        remote_row = prepared.rows.get(key)
+                        if remote_row is not None:
+                            record['remote_selection_seconds'] = remote_row['seconds']
+                            record['selection_wall_seconds'] += remote_row['seconds']
                     if stage == 'generation' and 'generation_seconds' not in record:
                         record['generation_seconds'] = time.perf_counter() - generate_start
                     artifact['references'] = {'answers': sample['answers'], 'evidence': sample.get('evidence', []), 'metadata': sample.get('metadata', {})}
@@ -306,9 +322,12 @@ def refresh_summary(out, mock):
     write_json(out / 'summary.json', summarize(results, sorted(ratios), mock))
 
 
-def run(config_path, data_path, output_path, mock=False, methods=None, budget_ratios=None, token_budgets=None):
+def run(config_path, data_path, output_path, mock=False, methods=None, budget_ratios=None, token_budgets=None, prepared_contexts=None):
     """合并命令行与文件配置，检查是否属于同一实验，再调度各个组合。"""
     config = json.loads(Path(config_path).read_text(encoding='utf-8'))
+    if prepared_contexts:
+        path = Path(prepared_contexts).resolve()
+        config['longllmlingua'] = {'contexts': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
     config['methods'] = methods if methods is not None else config.get('methods', ['full', 'rag', 'llmlingua2'])
     config['budget_ratios'] = budget_ratios if budget_ratios is not None else ([] if token_budgets is not None else config.get('budget_ratios', []))
     config['token_budgets'] = token_budgets if token_budgets is not None else ([] if budget_ratios is not None else config.get('token_budgets', []))
@@ -360,13 +379,14 @@ def main():
     parser.add_argument('--config', required=True)
     parser.add_argument('--data', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--methods', nargs='+', choices=['full', 'rag', 'llmlingua2'], help='Baselines to run; defaults to config or all three')
+    parser.add_argument('--methods', nargs='+', choices=['full', 'rag', 'llmlingua2', 'longllmlingua'], help='Baselines to run')
+    parser.add_argument('--prepared-contexts', help='Context bundle exported by prepare_longllmlingua')
     budget_args = parser.add_mutually_exclusive_group()
     budget_args.add_argument('--token-budgets', nargs='+', type=int, help='Fixed local document token caps, e.g. 1024 2048 4096')
     budget_args.add_argument('--budget-ratios', nargs='+', type=float, help='Legacy reproduction only: document retention ratios')
     parser.add_argument('--mock', action='store_true', help='Offline plumbing check; no model inference or QA scores')
     args = parser.parse_args()
-    result = run(args.config, args.data, args.output, args.mock, args.methods, args.budget_ratios, args.token_budgets)
+    result = run(args.config, args.data, args.output, args.mock, args.methods, args.budget_ratios, args.token_budgets, args.prepared_contexts)
     print('Run status:', result['status'])
     return 0 if result['status'] == 'completed' else 1
 

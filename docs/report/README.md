@@ -1,6 +1,6 @@
 # 课程报告
 
-- [Qasper 基线实验与结果分析](qasper_baseline_analysis.md)是独立的阶段性 Markdown 稿，集中讨论三种基线、语义评分、置信区间和长短文档分组，供撰写终稿时取用。
+- [Qasper 基线实验与结果分析](qasper_baseline_analysis-Slow.md)是独立的阶段性 Markdown 稿，集中讨论三种基线、语义评分、置信区间和长短文档分组，供撰写终稿时取用。
 
 - [中文 Markdown 报告](report.md)可直接阅读，含主表、两张成本图、消融、失败案例和复核说明。
 - [LaTeX 源稿](main.tex)及[参考文献](../文献调研/references.bib)保留在仓库内。
