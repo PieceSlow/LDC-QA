@@ -24,6 +24,7 @@ from .baselines.base import BudgetError
 from .baselines.compression import Compression
 from .baselines.lc import LC
 from .baselines.longllmlingua import PreparedContexts, selection_key
+from .baselines.sentence_compression_11 import SentenceCompression
 from .baselines.rag import RAG
 from .evidence import document_blocks, parse_answer, render_blocks
 
@@ -177,6 +178,13 @@ def run_batch(config, data_path, output_path, mock=False):
             baselines['llmlingua2'] = compression
             if not mock:
                 manifest['local_models']['compression'] = compressor.source
+        if 'llmlingua2_sentence' in config['methods']:
+            sentence = SentenceCompression(tokenizer, config['compression'])
+            baselines['llmlingua2_sentence'] = sentence
+            if compression is None:
+                compression = sentence
+            if not mock:
+                manifest['local_models']['sentence_compression'] = sentence.source
         manifest['model_load_seconds'] = time.perf_counter() - model_load_start
         manifest['evaluated_sample_count'] = len(usable)
         manifest['status'] = 'running'
@@ -379,7 +387,7 @@ def main():
     parser.add_argument('--config', required=True)
     parser.add_argument('--data', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--methods', nargs='+', choices=['full', 'rag', 'llmlingua2', 'longllmlingua'], help='Baselines to run')
+    parser.add_argument('--methods', nargs='+', choices=['full', 'rag', 'llmlingua2', 'llmlingua2_sentence', 'longllmlingua'], help='Baselines to run')
     parser.add_argument('--prepared-contexts', help='Context bundle exported by prepare_longllmlingua')
     budget_args = parser.add_mutually_exclusive_group()
     budget_args.add_argument('--token-budgets', nargs='+', type=int, help='Fixed local document token caps, e.g. 1024 2048 4096')

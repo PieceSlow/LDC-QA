@@ -1,0 +1,77 @@
+{
+  "dataset": "Qasper dev, 50 documents, 161 questions",
+  "budget_tokens": 1024,
+  "methods": {
+    "full": {
+      "n": 161,
+      "answer_f1": 0.47540432127905935,
+      "evidence_f1": 0.6333730451742874
+    },
+    "rag": {
+      "n": 161,
+      "answer_f1": 0.4808646059975482,
+      "evidence_f1": 0.6240905057675245
+    },
+    "token": {
+      "n": 161,
+      "answer_f1": 0.3809496578991078,
+      "evidence_f1": 0.5080906670968782
+    },
+    "sentence": {
+      "n": 161,
+      "answer_f1": 0.33932785213808087,
+      "evidence_f1": 0.4256482303066154
+    }
+  },
+  "sentence_minus_token": {
+    "mean": -0.041621805761026934,
+    "ci95": [
+      -0.09939384059847087,
+      0.014081533502927124
+    ]
+  },
+  "sentence_minus_rag": {
+    "mean": -0.14153675385946732,
+    "ci95": [
+      -0.1948595430341545,
+      -0.09217223285736846
+    ]
+  },
+  "sentence_minus_full": {
+    "mean": -0.13607646914097848,
+    "ci95": [
+      -0.18986855339002703,
+      -0.08674322246686955
+    ]
+  },
+  "win_tie_loss_sentence_vs_token": {
+    "sentence_wins": 42,
+    "ties": 58,
+    "token_wins": 61
+  },
+  "common_ok": {
+    "n": 149,
+    "token_answer_f1": 0.41163016726010976,
+    "sentence_answer_f1": 0.3501156275141795,
+    "sentence_wins": 37,
+    "ties": 51,
+    "token_wins": 61
+  },
+  "common_ok_sentence_minus_token": {
+    "mean": -0.06151453974593025,
+    "ci95": [
+      -0.12075828040479401,
+      -0.0033188252546841636
+    ]
+  },
+  "token_status": {
+    "ok": 150,
+    "truncated": 11
+  },
+  "sentence_status": {
+    "ok": 158,
+    "truncated": 3
+  },
+  "token_document_tokens": 854.8944099378882,
+  "sentence_document_tokens": 850.9192546583851
+}

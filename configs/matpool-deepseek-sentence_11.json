@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "methods": [
+    "llmlingua2_sentence"
+  ],
+  "reader": {
+    "model": "DeepSeek-V4.1-Flash",
+    "base_url": "https://token.matpool.com/v1",
+    "base_url_env": "LDCQA_BASE_URL",
+    "api_key_env": "LDCQA_API_KEY",
+    "require_api_key": true,
+    "tokenizer_backend": "tiktoken_estimate",
+    "tokenizer_encoding": "cl100k_base",
+    "max_context_tokens": 32768,
+    "max_new_tokens": 2048,
+    "temperature": 0,
+    "send_seed": false,
+    "timeout_seconds": 180
+  },
+  "rag": {
+    "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+    "revision": "e58a8f756156a1293d763f17e3aae643474e9b8a",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "chunk_tokens": 100,
+    "batch_size": 16,
+    "device": "cpu"
+  },
+  "compression": {
+    "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+    "revision": "ebaba9b0e874dadd3003ffcff828e4397e568089",
+    "device": "cpu",
+    "force_tokens": [],
+    "max_attempts": 4,
+    "budget_safety_factor": 0.95,
+    "sentence_labels_from": "outputs/formal-qasper-50-v4-output2048/llmlingua2/tokens_1024",
+    "sentence_length_match": "baseline_actual",
+    "sentence_strategy": "paragraph_cover"
+  },
+  "token_budgets": [
+    1024
+  ]
+}
