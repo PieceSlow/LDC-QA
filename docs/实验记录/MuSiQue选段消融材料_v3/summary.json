@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "group": "A",
+      "n": 48,
+      "accuracy": 0.3958333333333333,
+      "full_credit": 19,
+      "mean_semantic": 0.40625,
+      "answer_f1": 0.402,
+      "support_f1": 0.442,
+      "truncated": 2,
+      "unanswerable": 21,
+      "all_support_visible": 24,
+      "mean_support_recall": 0.7638888888888888,
+      "mean_tokens": 864.0833333333334,
+      "common_ok_n": 42,
+      "common_ok_correct": 19
+    },
+    {
+      "group": "C",
+      "n": 48,
+      "accuracy": 0.20833333333333334,
+      "full_credit": 10,
+      "mean_semantic": 0.21875,
+      "answer_f1": 0.212,
+      "support_f1": 0.266,
+      "truncated": 4,
+      "unanswerable": 28,
+      "all_support_visible": 11,
+      "mean_support_recall": 0.5625,
+      "mean_tokens": 856.0625,
+      "common_ok_n": 42,
+      "common_ok_correct": 9
+    }
+  ],
+  "paired": {
+    "accuracy": {
+      "difference_pp": 18.75,
+      "ci95_pp": [
+        6.25,
+        31.302083333333048
+      ]
+    },
+    "answer_f1": {
+      "difference_pp": 18.99896978021978,
+      "ci95_pp": [
+        6.8461920024420015,
+        31.746031746031743
+      ]
+    },
+    "support_recall": {
+      "difference_pp": 20.138888888888893,
+      "ci95_pp": [
+        9.023437499999998,
+        31.427951388888868
+      ]
+    }
+  }
+}

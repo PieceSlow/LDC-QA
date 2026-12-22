@@ -1,0 +1,2806 @@
+[
+  {
+    "number": 1,
+    "id": "2hop__149983_108549",
+    "question": "Who wrote the fictional work Doctor Fate exists in?",
+    "reference": "Alfred Gough",
+    "aliases": [
+      "Miles Millar"
+    ],
+    "hops": 2,
+    "full_tokens": 1300,
+    "primary_observation": "评分存疑",
+    "note": "Smallville段明确列出两位共同创作者；所有组都回答两人，裁判仍按单个参考扣分，并引入DC漫画背景。",
+    "groups": {
+      "LC": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Alfred Gough and Miles Millar",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 2,
+    "id": "2hop__284789_52835",
+    "question": "Who wrote Turn Me On by the performer who also did Sinkin' Soon?",
+    "reference": "John D. Loudermilk",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2284,
+    "primary_observation": "答对",
+    "note": "歌手和词曲作者两段均可见，五组均答John D. Loudermilk。",
+    "groups": {
+      "LC": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "John D. Loudermilk",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 3,
+    "id": "2hop__39063_212301",
+    "question": "Who is the father of the man who conceived of the 'new' police?",
+    "reference": "Arthur Peel",
+    "aliases": [
+      "1st Viscount Peel",
+      "Arthur Peel, 1st Viscount Peel"
+    ],
+    "hops": 2,
+    "full_tokens": 2295,
+    "primary_observation": "来源链存疑",
+    "note": "原问题问父亲，分解却走child关系；支持段叙述Sidney、Arthur、Robert三代。LQ漏两段，LC也拒答。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0014"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0004",
+          "P0014"
+        ],
+        "support_paragraph_recall": 0.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 4,
+    "id": "2hop__496732_658428",
+    "question": "The territory containing Bansaan Island is located at which island?",
+    "reference": "Panglao Island",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 1981,
+    "primary_observation": "来源链存疑",
+    "note": "Bansaan位于Bohol，第二支持段是Bohol省内一处洞穴位于Panglao；无法直接推出整省位于Panglao。各组答Bohol。",
+    "groups": {
+      "LC": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0007"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Bohol Island",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 5,
+    "id": "2hop__55129_80460",
+    "question": "What is the current population in 2017 of the country being the defending champions of champions trophy?",
+    "reference": "207.77 million people",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2042,
+    "primary_observation": "答对",
+    "note": "冠军Pakistan和人口207.77 million均完整保留。",
+    "groups": {
+      "LC": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "207.77 million",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 6,
+    "id": "2hop__728887_159109",
+    "question": "Where is Assomada located?",
+    "reference": "central Atlantic Ocean",
+    "aliases": [
+      "Atlantic Ocean",
+      "Atlantic"
+    ],
+    "hops": 2,
+    "full_tokens": 1628,
+    "primary_observation": "来源链存疑",
+    "note": "标注首跳用RTC广播介绍连接Assomada与Cabo Verde，所给段落未出现Assomada；全文仍拒答。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0004"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 7,
+    "id": "2hop__96137_62765",
+    "question": "Who did the cast member of The Woman in the Window play in the Ten Commendments?",
+    "reference": "Dathan",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2340,
+    "primary_observation": "答对",
+    "note": "演员Edward G. Robinson及角色Dathan均可见。",
+    "groups": {
+      "LC": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Dathan",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 8,
+    "id": "2hop__9_59409",
+    "question": "Who was the artist which Beyonce did marry talking about in song cry?",
+    "reference": "three different relationships he had in the past",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2323,
+    "primary_observation": "回答对象混淆",
+    "note": "Song Cry段完整写three different relationships，四组正常输出却答Jay-Z；LQ还漏婚姻连接段。",
+    "groups": {
+      "LC": {
+        "answer": "Jay-Z",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Jay-Z",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Jay Z",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Jay-Z",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0019"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Jay-Z",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 9,
+    "id": "2hop__2416_86208",
+    "question": "When does the river that pumps the engine flood every year?",
+    "reference": "August",
+    "aliases": [
+      "Aug"
+    ],
+    "hops": 2,
+    "full_tokens": 2943,
+    "primary_observation": "输出截断",
+    "note": "LQ漏engine与Nile连接段P0010，保留August 15但输出截断；2048补段后答对。",
+    "groups": {
+      "LC": {
+        "answer": "August 15",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0010"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "During Wafaa El-Nil",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0010"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "Starting August 15",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "August 15",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 10,
+    "id": "2hop__32887_578772",
+    "question": "What is the dynasty the oldest wooden buildings in China be dated to an example of?",
+    "reference": "Chinese surname",
+    "aliases": [
+      "surname"
+    ],
+    "hops": 2,
+    "full_tokens": 2838,
+    "primary_observation": "来源链存疑",
+    "note": "分解从Tang dynasty转向Tang surname同形词；支持文本不建立朝代是姓氏的关系。LQ漏姓氏段。",
+    "groups": {
+      "LC": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0017"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0017"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0017"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ4096": {
+        "answer": "Tang dynasty",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 11,
+    "id": "2hop__46862_68042",
+    "question": "When did the political party that favored harsh punishment of southern states after the Civil War, gain control of the House?",
+    "reference": "the 2010 election",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2865,
+    "primary_observation": "答对但证据不足",
+    "note": "LQ答2010且得满分，但压缩输入中2010变为201等残缺数字；其他组保留2010仍拒答，不能当完整链成功。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "2010",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 12,
+    "id": "2hop__556426_9237",
+    "question": "When did the first mosque open where Air Marshall Islands is headquartered?",
+    "reference": "September 2012",
+    "aliases": [
+      "2012"
+    ],
+    "hops": 2,
+    "full_tokens": 2505,
+    "primary_observation": "答对",
+    "note": "保留航空公司所在地Majuro及首座清真寺日期；RAG遗漏日期段。",
+    "groups": {
+      "LC": {
+        "answer": "September 2012",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0013"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "September 2012",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "September 2012",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "September 2012",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "September 2012",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 13,
+    "id": "2hop__657913_88628",
+    "question": "Who did the producer of Big Jim McLain play in True Grit?",
+    "reference": "U.S. Marshal Rooster Cogburn",
+    "aliases": [
+      "the US",
+      "America",
+      "U.S.",
+      "United States",
+      "US"
+    ],
+    "hops": 2,
+    "full_tokens": 2394,
+    "primary_observation": "来源链存疑",
+    "note": "首跳问producer，支持段只明确John Wayne主演；全文仍拒答，需核查producer关系。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 14,
+    "id": "2hop__683835_709167",
+    "question": "What award did the author of The Red Tree receive?",
+    "reference": "Academy Award for Best Animated Short Film",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2403,
+    "primary_observation": "段内限定删除",
+    "note": "LQ选中奖项段P0004但删Short，回答奖项类别不完整；2048恢复Short后答对。LC与L2同义答案判分不一致。",
+    "groups": {
+      "LC": {
+        "answer": "Academy Award for Best Animated Short Film in 2011",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0004"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "Academy Award for Best Animated Short Film (2011)",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Academy Award for Best Animated Film",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Academy Award for Best Animated Short Film",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Academy Award for Best Animated Short Film in 2011",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 15,
+    "id": "2hop__78873_461854",
+    "question": "Who is the female star in Gone with the Wind married to?",
+    "reference": "Laurence Olivier",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 2390,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏电影与演员段、演员关系段；原配偶支持段仅提两人同行，关系本身也需核查。",
+    "groups": {
+      "LC": {
+        "answer": "Rhett Butler",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Rhett Butler",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "Laurence Olivier",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005",
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Rhett Butler",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 16,
+    "id": "2hop__81268_85407",
+    "question": "What was the 2018 population of the Italian city that's underwater?",
+    "reference": "260,897",
+    "aliases": [],
+    "hops": 2,
+    "full_tokens": 3099,
+    "primary_observation": "段内数字删除",
+    "note": "两支持段编号都在，LQ删掉Population (2018) 260,897；1024和2048均拒答，L2保留数字答对。",
+    "groups": {
+      "LC": {
+        "answer": "260,897",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "260,897",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "260,897",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "260,897",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 17,
+    "id": "3hop1__140514_2053_5289",
+    "question": "What UK label was bought by the company which, along with ABC and the network which hosts Hero High, is the other major broadcaster based in NY?",
+    "reference": "Oriole Records.",
+    "aliases": [
+      "Oriole Records"
+    ],
+    "hops": 3,
+    "full_tokens": 1851,
+    "primary_observation": "答对但标注链不全",
+    "note": "漏纽约广播网络连接段P0019，但保留CBS收购Oriole直接事实，答对；可走短路径。",
+    "groups": {
+      "LC": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0019"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Oriole Records",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 18,
+    "id": "3hop1__273571_834494_34053",
+    "question": "What was the wettest year for the city in the same county as Summit?",
+    "reference": "1905",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2326,
+    "primary_observation": "答对",
+    "note": "LQ保留wettest year was 1905完整句；L2也保留wettest 1905却拒答，改善无法只归信息有无。",
+    "groups": {
+      "LC": {
+        "answer": "1905",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "1905",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "1905",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "1905",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "1905",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 19,
+    "id": "3hop1__287291_375759_84283",
+    "question": "Who owns the record label that The Tri-Tone Fascination's performer belongs to?",
+    "reference": "Warner Music Group",
+    "aliases": [
+      "Warner Music"
+    ],
+    "hops": 3,
+    "full_tokens": 1532,
+    "primary_observation": "答对但证据不足",
+    "note": "LQ将Warner Music Group删成Music等残片却答完整名称；L2保留名称仍拒答，需区分输出命中与链完整。",
+    "groups": {
+      "LC": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0006"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Warner Music Group",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 20,
+    "id": "3hop1__358853_339990_54675",
+    "question": "What mountain can you see from Portland, in the state that Raven Creek is located in?",
+    "reference": "Tualatin Mountains",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2477,
+    "primary_observation": "来源链存疑",
+    "note": "Raven Creek段在Pennsylvania，后接同名Columbia County的Oregon材料；全文仍拒答。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 21,
+    "id": "3hop1__390673_228453_10972",
+    "question": "When did the headquarters city of Kentucky Tavern's manufacturer elect its first black mayor?",
+    "reference": "1970s",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 1898,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Sazerac到New Orleans的P0019，保留1970s仍拒答；2048补段答对。标注公司与鸡尾酒同名映射也存疑。",
+    "groups": {
+      "LC": {
+        "answer": "In the 1970s",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "1970s",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0019"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "L2": {
+        "answer": "1970s",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0019"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "In the 1970s",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "In the 1970s",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 22,
+    "id": "3hop1__617062_127905_80286",
+    "question": "Who has the most hits in the history of the organization that includes the team Jim Wilson was released by?",
+    "reference": "Pete Rose",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2262,
+    "primary_observation": "答对但标注链不全",
+    "note": "漏Cleveland Indians属于MLB的P0005，仍有Pete Rose在MLB最多安打直接事实，答对。",
+    "groups": {
+      "LC": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0005"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Pete Rose",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 23,
+    "id": "3hop2__222979_132957_40768",
+    "question": "When did the maker of Acura Legend, the owner of Scion, and Nissan open US assembly plants?",
+    "reference": "1981",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2313,
+    "primary_observation": "来源链存疑",
+    "note": "原文写1973油危机约十年后建厂，1981修饰出口限制；参考1981与事件时间关系存疑，全文也未命中。",
+    "groups": {
+      "LC": {
+        "answer": "A decade after the 1973 oil crisis.",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "A decade after the 1973 oil crisis",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "During the 1973 oil crisis",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "A decade after the 1973 oil crisis (around 1983)",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "A decade after the 1973 oil crisis",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "A decade after the 1973 oil crisis.",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 24,
+    "id": "3hop2__792915_467331_162182",
+    "question": "In what region of the country containing the Cái River is the city that has the Zone 5 Military Museum located?",
+    "reference": "South Central Coast",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 1830,
+    "primary_observation": "答对",
+    "note": "Vietnam、Da Nang、South Central Coast各段均保留，答对。",
+    "groups": {
+      "LC": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "South Central Coast",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 25,
+    "id": "3hop1__131820_59747_90139",
+    "question": "Which star of the Real Housewives show, set in the largest city by population in the state where WEKL is located, is married to an NFL player?",
+    "reference": "Kim Zolciak",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2709,
+    "primary_observation": "输出截断",
+    "note": "LQ1024截断且Georgia到Atlanta段中Atlanta丢失；2048拒答。终点段未明确Biermann为NFL球员。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Kim Zolciak",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0005"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "L2": {
+        "answer": "Kim Zolciak",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 26,
+    "id": "3hop1__19768_19788_19761",
+    "question": "Which missionary helped spread the religion widely practiced in region having the second largest rain-forest in the world?",
+    "reference": "The Sufi missionaries",
+    "aliases": [
+      "Sufi"
+    ],
+    "hops": 3,
+    "full_tokens": 2961,
+    "primary_observation": "答对",
+    "note": "LQ保留Sufi missionaries这一限定；L2在传播段留下missionaries但删Sufi，拒答。",
+    "groups": {
+      "LC": {
+        "answer": "Sufi missionaries",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Sufi missionaries",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Sufi missionaries",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Sufi missionaries",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Sufi missionaries",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 27,
+    "id": "3hop1__23058_20608_36327",
+    "question": "What did Bloomberg name the country formerly known as the region where the Spanish and Portuguese took most of their slaves from?",
+    "reference": "top emerging market economy in Africa",
+    "aliases": [
+      "Africa"
+    ],
+    "hops": 3,
+    "full_tokens": 3041,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏South-West Africa到Namibia和最终Bloomberg评价两段；2048仍漏国家连接段，答案缺in Africa。",
+    "groups": {
+      "LC": {
+        "answer": "Namibia",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Namibia",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "top emerging market economy",
+        "status": "ok",
+        "earned": 2,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0001",
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.3333333333333333
+      },
+      "LQ2048": {
+        "answer": "an emerging market economy and the 13th best in the world",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ4096": {
+        "answer": "Namibia",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 28,
+    "id": "3hop1__28527_42197_18397",
+    "question": "Where did the arguer that the country in control of Estonia before the Germans had become an imperialist power declare he would intervene in the Korean conflict?",
+    "reference": "the Politburo",
+    "aliases": [
+      "Politburo"
+    ],
+    "hops": 3,
+    "full_tokens": 3530,
+    "primary_observation": "答对",
+    "note": "LQ保留Mao到Politburo事实并答对；L2本题截断。部分中间名称被删，需避免将得分等同完整推理。",
+    "groups": {
+      "LC": {
+        "answer": "to the Politburo",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0012"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "to the Politburo",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "to the Politburo",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "to the Politburo",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 29,
+    "id": "3hop1__49610_89752_75165",
+    "question": "What is the population of the largest state where The Handmaid's Tale is set?",
+    "reference": "1,335,907",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2876,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ保留The Handmaids Tale和New England，漏Maine面积连接P0008及人口P0005；2048仍漏两段，L2答对。",
+    "groups": {
+      "LC": {
+        "answer": "1,335,907 (2017 est.)",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005",
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.3333333333333333
+      },
+      "L2": {
+        "answer": "1,335,907",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005",
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.3333333333333333
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005",
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.3333333333333333
+      },
+      "LQ4096": {
+        "answer": "1,335,907 (2017 est.)",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 30,
+    "id": "3hop1__820301_720914_41132",
+    "question": "How many times did plague occur in the place where Crucifixion's creator died?",
+    "reference": "22",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2863,
+    "primary_observation": "答对但标注链不全",
+    "note": "LQ漏Titian到Venice的P0016，仍保留Venice plague 22 times，答对；2048同样漏桥接段却拒答。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0002",
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.3333333333333333
+      },
+      "L2": {
+        "answer": "22 times",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "22 times",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 31,
+    "id": "3hop2__87184_92991_76291",
+    "question": "When did the party that controls the House of Representatives take control of the branch who determines the rules of the US house and Senate?",
+    "reference": "January 2015",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2737,
+    "primary_observation": "答对但标注链不全",
+    "note": "LQ漏P0018但保留Republicans、Senate、January 2015终点信息，答对；L2截断。",
+    "groups": {
+      "LC": {
+        "answer": "January 2015, at the start of the 114th Congress",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "January 3, 2015",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "January 2015",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0018"
+        ],
+        "support_paragraph_recall": 0.6666666666666666
+      },
+      "LQ2048": {
+        "answer": "January 2015",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "January 2015, at the start of the 114th Congress",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 32,
+    "id": "3hop2__88342_93066_47738",
+    "question": "When did the team that won the AL East in 2017 last play in the event after which the MLB MVP is awarded?",
+    "reference": "the 2009 season",
+    "aliases": [],
+    "hops": 3,
+    "full_tokens": 2825,
+    "primary_observation": "来源链存疑",
+    "note": "标注把2017 ALCS参赛叙述用于回答2017 AL East赢家，又用2009夺冠回答last play；全文拒答，存在年份与关系歧义。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 33,
+    "id": "4hop1__130480_53706_795904_580996",
+    "question": "What shares a border with the city where someone worked who went to the state where Atwell Mill Grove is located during the gold rush?",
+    "reference": "Rio Linda",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 1487,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Brannan、Sacramento、Rio Linda三个支持段；原Rio Linda High School位置段也未明确shares border关系。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0002"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0002",
+          "P0016",
+          "P0019"
+        ],
+        "support_paragraph_recall": 0.25
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 34,
+    "id": "4hop1__152562_5274_458768_33632",
+    "question": "What day is the feast held, in the city that holds the headquarters of the only music company that is larger than the record label of Vilaiyaadu Mankatha?",
+    "reference": "May 4",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2246,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Santa Monica连接段P0005和May 4终点P0002；2048补回后答对。",
+    "groups": {
+      "LC": {
+        "answer": "May 4",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "May 4",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0002",
+          "P0005"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "May 4",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "May 4",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 35,
+    "id": "4hop1__161810_583746_457883_650651",
+    "question": "Country A has an embassy from the country that contains the bay where the city of General Santos is located. What network created country A's version of The Biggest Loser?",
+    "reference": "NBC",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2226,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Brunei版节目段P0005，虽有大量美国版NBC，仍拒答；2048补回目标版本后答对。",
+    "groups": {
+      "LC": {
+        "answer": "NBC",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0008"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "L2": {
+        "answer": "NBC",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0005"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ2048": {
+        "answer": "NBC",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "NBC",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 36,
+    "id": "4hop1__324759_765799_282674_759393",
+    "question": "What is the capital of the county that shares a border with the county where the headquarters of Pierce Manufacturing is located?",
+    "reference": "Green Bay",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 1806,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Appleton到Outagamie的P0000；其他支持段对county capital、border关系也未直接表述，需另核查来源。",
+    "groups": {
+      "LC": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0000"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0000"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ2048": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 37,
+    "id": "4hop1__842143_153080_159767_81096",
+    "question": "Who won the 1993 Indy Car Race in the largest city of the state containing the city where the performer of the album Mingus Three is from?",
+    "reference": "Mario Andretti",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2196,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Arizona到Phoenix连接P0009，保留Mario Andretti仍拒答；2048仍漏该段但答对，存在可绕过的链路。",
+    "groups": {
+      "LC": {
+        "answer": "Mario Andretti",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Mario Andretti",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Mario Andretti",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0009"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ2048": {
+        "answer": "Mario Andretti",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0009"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ4096": {
+        "answer": "Mario Andretti",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 38,
+    "id": "4hop3__152056_698586_57596_54362",
+    "question": "Who burned down the city where Dunn Dunn's artist died in the war during which income tax started?",
+    "reference": "Confederate Gen. John Bell Hood",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2054,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏内战时间连接P0002，最终段同时出现Hood和Sherman且关系被压缩；1024拒答、2048截断。",
+    "groups": {
+      "LC": {
+        "answer": "Confederate Gen. John Bell Hood",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0018"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "L2": {
+        "answer": "Union Gen. William Sherman",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0002"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ2048": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Confederate Gen. John Bell Hood",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 39,
+    "id": "4hop3__373866_5189_276146_86687",
+    "question": "A country was in effective control of both political and military functions of the organization the People's Socialist Republic of Albania belonged to. When did this country agree to a unified Germany inside the organization that ran an annual event called Exercise Reforger?",
+    "reference": "May 1990",
+    "aliases": [
+      "1990"
+    ],
+    "hops": 4,
+    "full_tokens": 2297,
+    "primary_observation": "答对",
+    "note": "四个支持段均可见，USSR、NATO与May 1990相关表达保留，答对。",
+    "groups": {
+      "LC": {
+        "answer": "May 1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "May 1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "May 1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "May 1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "May 1990",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 40,
+    "id": "4hop3__857_846_613770_7713",
+    "question": "How long was the place where the Yongle Emperor greeted the person to whom the edict was addressed the capitol of the area where Guangling District was located?",
+    "reference": "about 400 years",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2355,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Karmapa连接P0011及400 years终点P0017；2048补段后答对。",
+    "groups": {
+      "LC": {
+        "answer": "about 400 years",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "about 400 years",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "400 years",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0011",
+          "P0017"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "About 400 years",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "about 400 years",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 41,
+    "id": "4hop1__105401_17130_70784_79935",
+    "question": "When was the region that lies to the north of the region where Strangers No More took place and the Persian Gulf created?",
+    "reference": "1930",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2816,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏Israel到Middle East与Saudi Arabia连接，终点1930也删损；原问题north与材料地理描述亦存疑。",
+    "groups": {
+      "LC": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0000",
+          "P0017"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0009",
+          "P0018"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0018"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ4096": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 42,
+    "id": "4hop1__21282_692112_214799_259594",
+    "question": "What is the abbreviation for Angela Merkel's original home country that once had border troops called the Deutsche Grenzpolizei?",
+    "reference": "GDR",
+    "aliases": [
+      "German Democratic Republic",
+      "East Germany"
+    ],
+    "hops": 4,
+    "full_tokens": 3046,
+    "primary_observation": "答对",
+    "note": "East Germany、German Democratic Republic、GDR等连接保留，答对；标注首跳含原问题外的Sun线索。",
+    "groups": {
+      "LC": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0003",
+          "P0008",
+          "P0014"
+        ],
+        "support_paragraph_recall": 0.25
+      },
+      "L2": {
+        "answer": "GDR",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "GDR",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "GDR",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 43,
+    "id": "4hop1__271272_508773_85832_745702",
+    "question": "What is the name of the child of the Italian navigator who sailed for England and explored the east coast of the continent Francisco Vázquez' birthplace is located?",
+    "reference": "Sebastian Cabot",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2638,
+    "primary_observation": "答对但标注链不全",
+    "note": "漏Guadalajara到North America的P0009，保留John Cabot到Sebastian关系并答对；该缺失段本身也未明确Guadalajara地理关系。",
+    "groups": {
+      "LC": {
+        "answer": "Sebastian Cabot",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0004",
+          "P0009"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "Sebastian Cabot",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Sebastian Cabot",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0009"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ2048": {
+        "answer": "Sebastian Cabot",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [
+          "P0009"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "LQ4096": {
+        "answer": "Sebastian Cabot",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 44,
+    "id": "4hop1__749363_49925_13759_736921",
+    "question": "In what state is the district where the man who wanted to reform the religion practiced by Innocenzo Ferrieri preached a sermon on Marian devotion?",
+    "reference": "Saxony-Anhalt",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2692,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ保留Ferrieri和Luther长段，漏宗教改革连接P0004与Saxony-Anhalt终点P0016；2048补回答对。",
+    "groups": {
+      "LC": {
+        "answer": "Saxony-Anhalt",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.75
+      },
+      "L2": {
+        "answer": "Saxony-Anhalt",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0004",
+          "P0016"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "Saxony-Anhalt",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Saxony-Anhalt",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 45,
+    "id": "4hop2__105527_39078_8987_8974",
+    "question": "A country's military branch, the equivalent of which in the US helped the Old West's local police, was unprepared for the invasion of the country that developed the ZH-29. The unprepared country was the only communist country to have an embassy where?",
+    "reference": "Alfredo Stroessner's Paraguay",
+    "aliases": [
+      "Alfredo Stroessner"
+    ],
+    "hops": 4,
+    "full_tokens": 2474,
+    "primary_observation": "答对",
+    "note": "终点Yugoslavia可设使馆于Paraguay仍保留，答对；部分中间词被删，未据满分认定完整推理。",
+    "groups": {
+      "LC": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Paraguay",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 46,
+    "id": "4hop3__160230_470287_862998_72134",
+    "question": "When did the city where Hillcrest High School is located become capitol of the state in which a statue of a Latin mother goddess is located?",
+    "reference": "1839",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 2753,
+    "primary_observation": "来源冲突兼数字删除",
+    "note": "支持链将Missouri的Hillcrest/Springfield连到Illinois的Springfield；LQ又将最终1839删成183，拒答，L2答1839。",
+    "groups": {
+      "LC": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "1839",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "1839",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 47,
+    "id": "4hop3__668721_132409_146285_35031",
+    "question": "In the top five largest urban areas in the state where the performer of The Paramour Sessions was from, where does the place of death for Alexander Golitzen rank?",
+    "reference": "third-largest",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 3389,
+    "primary_observation": "支持段遗漏",
+    "note": "LQ漏乐队到California及San Diego第三大两个段落；2048截断，LC答Third。",
+    "groups": {
+      "LC": {
+        "answer": "Third",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0001",
+          "P0007"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "L2": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [
+          "P0006",
+          "P0007"
+        ],
+        "support_paragraph_recall": 0.5
+      },
+      "LQ2048": {
+        "answer": "",
+        "status": "truncated",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Third",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  },
+  {
+    "number": 48,
+    "id": "4hop3__813358_24325_125104_10557",
+    "question": "The carnival in the town where Jean Mathonet died is rooted in a European culture. In Rotrude's father's era, the language of that culture was later known by what name?",
+    "reference": "Medieval Latin",
+    "aliases": [],
+    "hops": 4,
+    "full_tokens": 3033,
+    "primary_observation": "答对",
+    "note": "LQ保留Malmedy、Latin、Charlemagne、Medieval Latin；L2传播段删Latin等链信息后拒答。",
+    "groups": {
+      "LC": {
+        "answer": "Medieval Latin",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "RAG": {
+        "answer": "Medieval Latin",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "L2": {
+        "answer": "UNANSWERABLE",
+        "status": "ok",
+        "earned": 0,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ1024": {
+        "answer": "Medieval Latin",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ2048": {
+        "answer": "Medieval Latin",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      },
+      "LQ4096": {
+        "answer": "Medieval Latin",
+        "status": "ok",
+        "earned": 4,
+        "missing_support_ids": [],
+        "support_paragraph_recall": 1.0
+      }
+    }
+  }
+]

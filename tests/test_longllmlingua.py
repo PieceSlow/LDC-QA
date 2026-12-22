@@ -50,3 +50,16 @@ class QueryAwareTests(unittest.TestCase):
         self.assertEqual(result['decoding_replacement_count'], 1)
         self.assertEqual(result['visible_blocks'][0]['id'], 'P0010')
         self.assertIn('\ufffd', result['text'])
+
+    def test_fine_aware_off_removes_question_prefix_and_comparison(self):
+        class Engine:
+            def compress_prompt(self, texts, **kwargs):
+                self.options = kwargs
+                self.selected_indices = [0]
+                return {'compressed_prompt': 'a d'}
+
+        engine = Engine()
+        compress(self.blocks, 'which?', 10, self.tokenizer, engine, fine_aware=False)
+        self.assertEqual(engine.options['condition_in_question'], 'after')
+        self.assertFalse(engine.options['condition_compare'])
+        self.assertEqual(engine.options['question'], 'which?')

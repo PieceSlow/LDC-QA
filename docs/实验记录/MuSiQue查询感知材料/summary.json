@@ -1,0 +1,74 @@
+[
+  {
+    "group": "LC",
+    "n": 48,
+    "answer_em": 0.375,
+    "answer_f1": 0.504,
+    "support_f1": 0.647,
+    "semantic_accuracy": 0.5416666666666666,
+    "semantic_mean": 0.5625,
+    "full_credit": 26,
+    "truncated": 4,
+    "mean_document_tokens": 2441.0208333333335
+  },
+  {
+    "group": "RAG 1024",
+    "n": 48,
+    "answer_em": 0.333,
+    "answer_f1": 0.399,
+    "support_f1": 0.492,
+    "semantic_accuracy": 0.3958333333333333,
+    "semantic_mean": 0.40625,
+    "full_credit": 19,
+    "truncated": 4,
+    "mean_document_tokens": 991.0833333333334
+  },
+  {
+    "group": "LLMLingua-2 1024",
+    "n": 48,
+    "answer_em": 0.375,
+    "answer_f1": 0.496,
+    "support_f1": 0.553,
+    "semantic_accuracy": 0.4791666666666667,
+    "semantic_mean": 0.5,
+    "full_credit": 23,
+    "truncated": 6,
+    "mean_document_tokens": 952.3125
+  },
+  {
+    "group": "LongLLMLingua 1024",
+    "n": 48,
+    "answer_em": 0.292,
+    "answer_f1": 0.402,
+    "support_f1": 0.442,
+    "semantic_accuracy": 0.3958333333333333,
+    "semantic_mean": 0.40625,
+    "full_credit": 19,
+    "truncated": 2,
+    "mean_document_tokens": 864.0833333333334
+  },
+  {
+    "group": "LongLLMLingua 2048",
+    "n": 48,
+    "answer_em": 0.396,
+    "answer_f1": 0.495,
+    "support_f1": 0.536,
+    "semantic_accuracy": 0.5,
+    "semantic_mean": 0.5104166666666666,
+    "full_credit": 24,
+    "truncated": 5,
+    "mean_document_tokens": 1683.8125
+  },
+  {
+    "group": "LongLLMLingua 4096",
+    "n": 48,
+    "answer_em": 0.375,
+    "answer_f1": 0.504,
+    "support_f1": 0.647,
+    "semantic_accuracy": 0.5416666666666666,
+    "semantic_mean": 0.5625,
+    "full_credit": 26,
+    "truncated": 4,
+    "mean_document_tokens": 2441.0208333333335
+  }
+]

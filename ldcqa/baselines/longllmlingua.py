@@ -11,6 +11,15 @@ def load_engine(model_path, device):
     from llmlingua import PromptCompressor
 
     class TracedCompressor(PromptCompressor):
+        coarse_aware = True
+
+        def get_rank_results(self, context, question, rank_method,
+                             condition_in_question, context_tokens_length):
+            if not self.coarse_aware:
+                question, rank_method, condition_in_question = '', 'llmlingua', 'none'
+            return super().get_rank_results(context, question, rank_method,
+                                            condition_in_question, context_tokens_length)
+
         def control_context_budget(self, *args, **kwargs):
             result = super().control_context_budget(*args, **kwargs)
             self.selected_indices = list(result[2])
@@ -20,20 +29,22 @@ def load_engine(model_path, device):
                             model_config={'trust_remote_code': False, 'local_files_only': True})
 
 
-def compress(blocks, question, budget, tokenizer, engine):
+def compress(blocks, question, budget, tokenizer, engine, fine_aware=True,
+             target_token=None, max_attempts=4):
     full = render_blocks(blocks)
     if tokenizer.count(full) <= budget:
         return {'text': full, 'visible_blocks': blocks, 'path': 'full', 'attempts': []}
 
     # 段间双换行交给官方 keep_split 保护，段内换行统一为空格。
     texts = [' '.join(b['text'].split()) for b in blocks]
-    target = max(1, int(budget * 0.95))
+    target = max(1, int(budget * 0.95)) if target_token is None else target_token
     attempts = []
-    for _ in range(4):
+    for _ in range(max_attempts):
         engine.selected_indices = [0]  # 只有一段时，作者实现跳过段落筛选。
         result = engine.compress_prompt(
             texts, question=question, target_token=target, rank_method='longllmlingua',
-            condition_in_question='after_condition', condition_compare=True,
+            condition_in_question='after_condition' if fine_aware else 'after',
+            condition_compare=fine_aware,
             reorder_context='sort', dynamic_context_compression_ratio=0.3,
             keep_split=True, concate_question=False)
         parts = result['compressed_prompt'].split('\n\n')

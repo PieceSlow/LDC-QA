@@ -1,0 +1,26 @@
+[
+  {
+    "comparison": "LongLLMLingua 1024 - RAG 1024",
+    "difference_pp": 0.2564102564102555,
+    "ci95_pp": [
+      -13.632478632478632,
+      13.707799145299141
+    ]
+  },
+  {
+    "comparison": "LongLLMLingua 1024 - LLMLingua-2 1024",
+    "difference_pp": -9.373219373219372,
+    "ci95_pp": [
+      -25.30261752136752,
+      5.789351851851838
+    ]
+  },
+  {
+    "comparison": "LongLLMLingua 1024 - LC",
+    "difference_pp": -10.20076566951567,
+    "ci95_pp": [
+      -21.644297542735043,
+      1.604789886039885
+    ]
+  }
+]
