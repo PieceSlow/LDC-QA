@@ -1,0 +1,81 @@
+{
+  "dataset": "Qasper v0.3 dev; 50 documents; 161 questions",
+  "budget_tokens": 1024,
+  "groups": [
+    "rag/tokens_1024",
+    "llmlingua2/tokens_1024"
+  ],
+  "all": {
+    "n": 161,
+    "rag_wins": 75,
+    "compression_wins": 36,
+    "ties": 50,
+    "rag_answer_f1": 0.4808646059975482,
+    "compression_answer_f1": 0.3809496578991078,
+    "rag_evidence_f1": 0.6240905057675245,
+    "compression_evidence_f1": 0.5080906670968782,
+    "rag_document_tokens": 988.0310559006211,
+    "compression_document_tokens": 854.8944099378882,
+    "answer_f1_difference": 0.09991494809844037,
+    "answer_f1_ci95": [
+      0.046823721372956435,
+      0.1563185700085498
+    ],
+    "rag_status": {
+      "ok": 157,
+      "truncated": 3,
+      "format_error": 1
+    },
+    "compression_status": {
+      "ok": 150,
+      "truncated": 11
+    },
+    "rag_unanswerable": 27,
+    "compression_unanswerable": 20
+  },
+  "common_ok": {
+    "n": 146,
+    "rag_wins": 66,
+    "compression_wins": 34,
+    "ties": 46,
+    "rag_answer_f1": 0.4949074920074398,
+    "compression_answer_f1": 0.4075312437563221,
+    "answer_f1_difference": 0.08737624825111769,
+    "answer_f1_ci95": [
+      0.036451795721854065,
+      0.14112261451279967
+    ]
+  },
+  "mapped_evidence_subset": {
+    "n": 135,
+    "rag_wins": 70,
+    "compression_wins": 29,
+    "ties": 36,
+    "rag_answer_f1": 0.5115660611335365,
+    "compression_answer_f1": 0.37915314885488444,
+    "rag_mean_recall": 0.8157142857142857,
+    "comp_mean_recall": 0.9802380952380952,
+    "rag_all_visible": 102,
+    "comp_all_visible": 128
+  },
+  "unmapped_evidence_subset": {
+    "n": 26,
+    "rag_wins": 5,
+    "compression_wins": 7,
+    "ties": 14,
+    "rag_answer_f1": 0.32145320432991664,
+    "compression_answer_f1": 0.3902776856287293
+  },
+  "rag_wins_decomposition": {
+    "comp_truncated": 9,
+    "comp_unanswerable": 6,
+    "other": 60
+  },
+  "compression_wins_decomposition": {
+    "rag_truncated_or_format": 2,
+    "rag_unanswerable": 8,
+    "other": 26
+  },
+  "visibility_definition": "One gold evidence annotation's paragraphs all appear as IDs in the actual input; best of annotations is used for recall. Only questions with at least one fully mappable nonempty text evidence annotation are included (135/161).",
+  "refusal_definition": "Prediction answer equals UNANSWERABLE after stripping; this is a prompt behavior, not a separate gold label."
+}

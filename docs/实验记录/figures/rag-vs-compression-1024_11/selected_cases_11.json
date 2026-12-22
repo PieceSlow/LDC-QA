@@ -1,0 +1,302 @@
+[
+  {
+    "id": "58ee0cbf1d8e3711c617b1cd3d7aca8620e26187",
+    "document_id": "1910.03634",
+    "question": "What limitations do the authors demnostrate of their model?",
+    "reference_types": [
+      "extractive"
+    ],
+    "rag_answer_f1": 0.5818181818181818,
+    "compression_answer_f1": 0.28,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "The generated English poem may not work well with Shakespeare style transfer when the style transfer training set lacks similar words, resulting in a low average content score.",
+    "compression_answer": "Low content score for \"Starry Night\"; the style-transfer dataset contains similar words; the dataset should be expanded; and better representation is needed.",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "33554065284110859a8ea3ca7346474ab2cab100",
+    "document_id": "1911.01371",
+    "question": "How large is the Twitter dataset?",
+    "reference_types": [
+      "extractive"
+    ],
+    "rag_answer_f1": 1.0,
+    "compression_answer_f1": 0.4444444444444445,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "1,873 Twitter conversation threads, roughly 14k tweets",
+    "compression_answer": "1,873 threads",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "6bbbb9933aab97ce2342200447c6322527427061",
+    "document_id": "1912.03804",
+    "question": "How id Depechemood trained?",
+    "reference_types": [
+      "abstractive",
+      "extractive"
+    ],
+    "rag_answer_f1": 0.475,
+    "compression_answer_f1": 0.10344827586206896,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "It is gathered from crowd-annotated news: about 23.5K documents from rappler.com, with subjects reporting their emotions after reading each article; the document-emotion matrix and word-document matrix are multiplied to derive an emotion-word matrix and word-score dictionaries.",
+    "compression_answer": "A Depechemood dictionary was aggregated and normalized using emotions from 100 Reuters articles.",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "b06512c17d99f9339ffdab12cedbc63501ff527e",
+    "document_id": "1811.00147",
+    "question": "Is fine-tuning required to incorporate these embeddings into existing models?",
+    "reference_types": [
+      "boolean"
+    ],
+    "rag_answer_f1": 1.0,
+    "compression_answer_f1": 0,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "no",
+    "compression_answer": "UNANSWERABLE",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "899ed05c460bf2aa0aa65101cad1986d4f622652",
+    "document_id": "2002.02070",
+    "question": "How big is dataset of car-speak language?",
+    "reference_types": [
+      "extractive"
+    ],
+    "rag_answer_f1": 1.0,
+    "compression_answer_f1": 0.7368421052631579,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "3,209 reviews about 553 different cars from 49 different car manufacturers",
+    "compression_answer": "3,209 reviews covering 553 cars from 49 manufacturers",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "600b097475b30480407ce1de81c28c54a0b3b2f8",
+    "document_id": "1806.11432",
+    "question": "What are the baselines used in the paper?",
+    "reference_types": [
+      "abstractive",
+      "none"
+    ],
+    "rag_answer_f1": 1.0,
+    "compression_answer_f1": 0,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "truncated",
+    "rag_answer": "UNANSWERABLE",
+    "compression_answer": "",
+    "rag_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    },
+    "compression_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    }
+  },
+  {
+    "id": "4dcf67b5e7bd1422e7e70c657f6eacccd8de06d3",
+    "document_id": "1609.00559",
+    "question": "How many humans participated?",
+    "reference_types": [
+      "abstractive",
+      "none"
+    ],
+    "rag_answer_f1": 1.0,
+    "compression_answer_f1": 0,
+    "outcome": "rag",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "UNANSWERABLE",
+    "compression_answer": "12 (nine coders and three physicians)",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 0.0,
+      "all_visible": false,
+      "annotation_count": 1
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 1
+    }
+  },
+  {
+    "id": "de3b1145cb4111ea2d4e113f816b537d052d9814",
+    "document_id": "1907.09369",
+    "question": "What baseline is used?",
+    "reference_types": [
+      "extractive"
+    ],
+    "rag_answer_f1": 0.10810810810810811,
+    "compression_answer_f1": 0.4705882352941177,
+    "outcome": "compression",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "Two baselines: one trained on almost the same tweet data—using a LIBLINEAR logistic-regression classifier with n-gram (1,2), LIWC and MPQA lexicons, WordNet-Affect, and POS tags—and the CrowdFlower emotion-annotated dataset.",
+    "compression_answer": "BOW model maximum entropy classifier (BIBREF33)",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 0.6666666666666666,
+      "all_visible": false,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 1.0,
+      "all_visible": true,
+      "annotation_count": 2
+    }
+  },
+  {
+    "id": "6b6d498546f856ac20958f666fc3fd55811347e2",
+    "document_id": "1907.09369",
+    "question": "What are the hyperparameters of the bi-GRU?",
+    "reference_types": [
+      "abstractive"
+    ],
+    "rag_answer_f1": 0,
+    "compression_answer_f1": 0.35294117647058826,
+    "outcome": "compression",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "UNANSWERABLE",
+    "compression_answer": "300-dimensional embeddings; sequence length 35 terms; bidirectional GRU; max- and average-pooling; dense layer with 70 nodes; 50% dropout; batch size 250; 20 epochs; cross-entropy loss",
+    "rag_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    },
+    "compression_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    }
+  },
+  {
+    "id": "06be47e2f50b902b05ebf1ff1c66051925f5c247",
+    "document_id": "1802.00396",
+    "question": "Do they use number of votes as an indicator of preference?",
+    "reference_types": [
+      "boolean"
+    ],
+    "rag_answer_f1": 0,
+    "compression_answer_f1": 1.0,
+    "outcome": "compression",
+    "rag_status": "ok",
+    "compression_status": "ok",
+    "rag_answer": "UNANSWERABLE",
+    "compression_answer": "yes",
+    "rag_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    },
+    "compression_visibility": {
+      "mapped": false,
+      "best_recall": null,
+      "all_visible": false,
+      "annotation_count": 0
+    }
+  },
+  {
+    "id": "0602a974a879e6eae223cdf048410b5a0111665e",
+    "document_id": "1908.09246",
+    "question": "What baseline approaches does this approach out-perform?",
+    "reference_types": [
+      "extractive"
+    ],
+    "rag_answer_f1": 0,
+    "compression_answer_f1": 1.0,
+    "outcome": "compression",
+    "rag_status": "truncated",
+    "compression_status": "ok",
+    "rag_answer": "",
+    "compression_answer": "K-means, LEM, DPEMM",
+    "rag_visibility": {
+      "mapped": true,
+      "best_recall": 0.4,
+      "all_visible": false,
+      "annotation_count": 2
+    },
+    "compression_visibility": {
+      "mapped": true,
+      "best_recall": 0.8,
+      "all_visible": false,
+      "annotation_count": 2
+    }
+  }
+]
